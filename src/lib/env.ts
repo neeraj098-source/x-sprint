@@ -51,7 +51,7 @@ function parseJsonEnv<T>(variableName: string): T | undefined {
 
 export const appEnv = {
     nodeEnv: readEnvVariable("NODE_ENV") ?? "development",
-    appUrl: requireEnvVariable("NEXT_PUBLIC_APP_URL"),
+    appUrl: readEnvVariable("NEXT_PUBLIC_APP_URL") ?? (readEnvVariable("VERCEL_PROJECT_PRODUCTION_URL") ? `https://${readEnvVariable("VERCEL_PROJECT_PRODUCTION_URL")}` : (readEnvVariable("VERCEL_URL") ? `https://${readEnvVariable("VERCEL_URL")}` : "http://localhost:3000")),
     isDevelopment: (readEnvVariable("NODE_ENV") ?? "development") === "development",
     isProduction: readEnvVariable("NODE_ENV") === "production",
     allowDevSeed: readEnvVariable("ENABLE_DEV_SEED") === "true",
