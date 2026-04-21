@@ -371,24 +371,26 @@ export function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-xl shadow-lg shadow-brand-blue/20' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-xl shadow-lg shadow-brand-blue/20' : 'bg-transparent'
           }`}
         style={{ animation: 'slideDown 0.6s ease-out' }}
       >
-        <div className="max-w-7xl mx-auto px-1 py-3">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 overflow-visible transition-transform duration-200 hover:scale-105">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+          <div className="relative flex items-center justify-between">
+            {/* Logo - Left */}
+            <Link href="/" className="flex items-center mt-2 gap-2 transition-transform duration-200 hover:scale-105">
               <Image
-                src="/images/logo.png"
+                src="/images/logo1.png"
                 alt="Sprintern logo"
-                width={560}
-                height={560}
-                className="h-10 w-10 scale-600 origin-left object-contain"
+                width={460}
+                height={300}
+                className="h-16 w-52 object-cover"
                 priority
               />
             </Link>
 
-            <div className="hidden md:flex items-center gap-8">
+            {/* Nav Items - Absolutely Centered */}
+            <div className="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2">
               {([
                 { label: 'Home', href: '/' },
                 { label: 'Courses', href: '/#courses' },
@@ -397,7 +399,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5"
+                  className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5 whitespace-nowrap"
                   style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '15px' }}
                 >
                   {item.label}
@@ -406,7 +408,7 @@ export function Navbar() {
               ))}
               <Link
                 href="/verify"
-                className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5"
+                className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5 whitespace-nowrap"
                 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '15px' }}
               >
                 Verify Certificate
@@ -414,6 +416,7 @@ export function Navbar() {
               </Link>
             </div>
 
+            {/* Auth Buttons - Right */}
             <div className="flex items-center gap-4">
               {authedUser ? (
                 <div className="relative" ref={userMenuRef}>
@@ -485,7 +488,7 @@ export function Navbar() {
                   </button>
                   <button
                     onClick={() => openModal('signup')}
-                    className="px-6 py-3 rounded-xl bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/20 hover:shadow-brand-blue/40 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
+                    className="px-4 py-2 rounded-xl bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/20 hover:shadow-brand-blue/40 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
                     style={btnStyle}
                   >
                     Start Free Trial

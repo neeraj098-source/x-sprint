@@ -110,34 +110,10 @@ export function Timeline() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full mb-6 relative group">
-            {/* Enhanced Glassmorphic Badge with Neon */}
-            <div className="absolute inset-0 bg-brand-blue/10 backdrop-blur-xl rounded-full border border-brand-blue/30"
-              style={{ boxShadow: '0 4px 16px rgba(14, 165, 233, 0.1), inset 0 0 15px rgba(14, 165, 233, 0.03)' }}
-            />
-            <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ boxShadow: '0 0 15px rgba(14, 165, 233, 0.2), 0 0 30px rgba(14, 165, 233, 0.1)' }}
-            />
-            <Calendar className="w-5 h-5 text-brand-blue relative z-10" />
-            <span
-              className="bg-brand-blue bg-clip-text text-transparent relative z-10"
-              style={{
-                fontFamily: "'Poppins', sans-serif",
-                fontWeight: 700,
-                fontSize: '13px',
-                letterSpacing: '1px'
-              }}
-            >
-              YOUR LEARNING PATH
-            </span>
-          </div>
-
           <h2
-            className="bg-linear-to-r from-blue-900 via-brand-blue to-blue-900 bg-clip-text text-transparent mb-4"
+            className="text-4xl md:text-5xl font-bold bg-linear-to-r from-blue-900 via-brand-blue to-blue-900 bg-clip-text text-transparent mb-4"
             style={{
               fontFamily: "'Outfit', sans-serif",
-              fontWeight: 800,
-              fontSize: 'clamp(36px, 7vw, 56px)',
               lineHeight: '1.1'
             }}
           >
@@ -407,10 +383,6 @@ export function Timeline() {
                 }}
                 className="relative group/btn inline-block"
               >
-                {/* 3D Shadow layers */}
-                <div className="absolute inset-0 bg-sky-800 rounded-2xl transform translate-y-1 translate-x-1 group-hover/btn:translate-y-2 group-hover/btn:translate-x-2 transition-all duration-300 ease-out" />
-                <div className="absolute inset-0 bg-sky-700 rounded-2xl transform translate-y-0.5 translate-x-0.5 opacity-50" />
-
                 {/* Button */}
                 <div className="relative px-10 py-5 rounded-2xl bg-linear-to-r from-sky-600 via-brand-blue to-sky-600 overflow-hidden group-hover/btn:-translate-y-1 group-hover/btn:-translate-x-1 group-hover/btn:scale-105 transition-all duration-300 ease-out"
                   style={{ boxShadow: '0 4px 16px rgba(14, 165, 233, 0.25), inset 0 -2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2)' }}
