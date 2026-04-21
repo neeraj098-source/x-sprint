@@ -10,7 +10,7 @@ const poppins: React.CSSProperties = { fontFamily: "'Poppins', sans-serif" };
 const outfit: React.CSSProperties = { fontFamily: "'Outfit', sans-serif" };
 
 const inputClass =
-  'w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-gray-900 placeholder:text-gray-400';
+  'w-full px-4 py-3 pr-12 border border-brand-blue/20 rounded-xl focus:outline-none focus:border-brand-blue/30 focus:ring-2 focus:ring-brand-blue transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-black placeholder:text-black';
 
 function PasswordStrength({ password }: { password: string }) {
   const checks = [
@@ -27,9 +27,9 @@ function PasswordStrength({ password }: { password: string }) {
           {c.ok ? (
             <CircleCheck className="w-3.5 h-3.5 text-green-500 shrink-0" />
           ) : (
-            <CircleX className="w-3.5 h-3.5 text-gray-300 shrink-0" />
+            <CircleX className="w-3.5 h-3.5 text-black shrink-0" />
           )}
-          <span className={c.ok ? 'text-green-600' : 'text-gray-400'}>{c.label}</span>
+          <span className={c.ok ? 'text-green-600' : 'text-black'}>{c.label}</span>
         </li>
       ))}
     </ul>
@@ -110,16 +110,16 @@ function ResetPasswordForm() {
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto">
           <CircleCheck className="w-10 h-10 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+        <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
           Password Updated!
         </h2>
-        <p className="text-gray-500 text-sm" style={poppins}>
+        <p className="text-black text-sm" style={poppins}>
           Your password has been reset successfully. You&apos;re now logged in.
           Redirecting to your dashboard…
         </p>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm transition-all hover:shadow-lg hover:scale-105"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white text-sm transition-all hover:shadow-lg hover:scale-105"
           style={{ ...poppins, fontWeight: 600 }}
         >
           Go to Dashboard →
@@ -135,13 +135,13 @@ function ResetPasswordForm() {
         <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mx-auto">
           <CircleX className="w-10 h-10 text-red-500" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+        <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
           Invalid Link
         </h2>
-        <p className="text-gray-500 text-sm" style={poppins}>{errorMsg}</p>
+        <p className="text-black text-sm" style={poppins}>{errorMsg}</p>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm transition-all hover:shadow-lg hover:scale-105"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white text-sm transition-all hover:shadow-lg hover:scale-105"
           style={{ ...poppins, fontWeight: 600 }}
         >
           Back to Login
@@ -155,11 +155,11 @@ function ResetPasswordForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* New Password */}
       <div className="space-y-1">
-        <label className="block text-sm text-gray-700" style={{ ...poppins, fontWeight: 600 }}>
+        <label className="block text-sm text-black" style={{ ...poppins, fontWeight: 600 }}>
           New Password
         </label>
         <div className="relative">
-          <Lock className="absolute left-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+          <Lock className="absolute left-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
           <input
             type={showPassword ? 'text' : 'password'}
             placeholder="Min 8 characters"
@@ -173,7 +173,7 @@ function ResetPasswordForm() {
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-600 transition-colors"
+            className="absolute right-3 top-3.5 text-black hover:text-black transition-colors"
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -183,11 +183,11 @@ function ResetPasswordForm() {
 
       {/* Confirm Password */}
       <div className="space-y-1">
-        <label className="block text-sm text-gray-700" style={{ ...poppins, fontWeight: 600 }}>
+        <label className="block text-sm text-black" style={{ ...poppins, fontWeight: 600 }}>
           Confirm Password
         </label>
         <div className="relative">
-          <Lock className="absolute left-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+          <Lock className="absolute left-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
           <input
             type={showConfirm ? 'text' : 'password'}
             placeholder="Re-enter password"
@@ -205,7 +205,7 @@ function ResetPasswordForm() {
           <button
             type="button"
             onClick={() => setShowConfirm((v) => !v)}
-            className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-600 transition-colors"
+            className="absolute right-3 top-3.5 text-black hover:text-black transition-colors"
           >
             {showConfirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -222,7 +222,7 @@ function ResetPasswordForm() {
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
           <p className="text-red-600 text-sm" style={poppins}>{errorMsg}</p>
           {status === 'error' && (
-            <Link href="/dashboard" className="text-purple-600 text-sm font-semibold mt-1 inline-block" style={poppins}>
+            <Link href="/dashboard" className="text-brand-blue text-sm font-semibold mt-1 inline-block" style={poppins}>
               Request new reset link →
             </Link>
           )}
@@ -232,7 +232,7 @@ function ResetPasswordForm() {
       <button
         type="submit"
         disabled={status === 'loading' || !isValidPassword || password !== confirm}
-        className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         style={{ ...poppins, fontWeight: 600 }}
       >
         {status === 'loading' ? (
@@ -250,10 +250,10 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center px-4 py-16">
+    <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-center justify-center px-4 py-16">
       {/* Subtle background blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" />
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" />
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000" />
       </div>
 
@@ -265,17 +265,17 @@ export default function ResetPasswordPage() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in-up">
+        <div className="bg-white rounded-2xl shadow-xl border border-brand-blue/20 p-8 animate-fade-in-up">
           {/* Header */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br bg-brand-blue flex items-center justify-center flex-shrink-0">
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+              <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                 RESET PASSWORD
               </h1>
-              <p className="text-gray-500 text-sm" style={poppins}>
+              <p className="text-black text-sm" style={poppins}>
                 Set a new password for your account
               </p>
             </div>
@@ -284,7 +284,7 @@ export default function ResetPasswordPage() {
           <Suspense
             fallback={
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+                <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
               </div>
             }
           >
@@ -292,7 +292,7 @@ export default function ResetPasswordPage() {
           </Suspense>
         </div>
 
-        <p className="text-center text-gray-400 text-xs mt-6" style={poppins}>
+        <p className="text-center text-black text-xs mt-6" style={poppins}>
           © 2026 Sprintern. All rights reserved.
         </p>
       </div>

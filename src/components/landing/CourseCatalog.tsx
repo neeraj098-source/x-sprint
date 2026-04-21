@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { Loader2, AlertCircle, Sparkles, Filter } from 'lucide-react';
 import { CourseCard } from '@/components/course/CourseCard';
 import { getCourses, getBranches, type Course, type Branch } from '@/lib/api';
-import StatsLoop from './StatsLoop';
 
 interface CourseCatalogProps {
   initialCourses?: Course[];
@@ -110,25 +109,19 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
 
   return (
     <section id="courses" className="py-24 relative overflow-hidden bg-white">
-      {/* Enhanced Background Effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-purple-50/50 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-blue-50/50 to-transparent" />
-      </div>
-      
       <div className="container mx-auto px-6 relative z-10">
 
         {/* Section Header - Enhanced */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 border border-purple-100 mb-4 animate-fade-in">
-            <Sparkles className="w-4 h-4 text-purple-600" />
-            <span className="text-sm font-semibold text-purple-700 tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 mb-4 animate-fade-in">
+            <Sparkles className="w-4 h-4 text-brand-blue" />
+            <span className="text-sm font-semibold text-slate-900 tracking-wide uppercase">
               Industry-Ready Certification
             </span>
           </div>
 
           <h2
-            className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 mb-6"
+            className="text-4xl md:text-5xl font-bold text-slate-900 mb-6"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Explore Our Course Catalog
@@ -136,10 +129,10 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
           
           {/* Enhanced Filter */}
           <div className="flex flex-wrap items-center justify-center gap-3 animate-fade-in animation-delay-200">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-100">
-              <Filter className="w-4 h-4 text-gray-600" />
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white">
+              <Filter className="w-4 h-4 text-slate-900" />
               <span
-                className="text-gray-600"
+                className="text-slate-900"
                 style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 600,
@@ -153,10 +146,10 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
               <button
                 key={category}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-6 py-2 rounded-lg transition-all duration-300 ${
+                className={`px-6 py-2 rounded-xl transition-all duration-300 ${
                   activeCategory === category
-                    ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-500/30 scale-105'
-                    : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 hover:border-purple-200'
+                    ? 'bg-brand-blue text-white shadow-lg shadow-brand-blue/30 scale-105'
+                    : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
                 }`}
                 style={{
                   fontFamily: "'Poppins', sans-serif",
@@ -170,9 +163,6 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
           </div>
         </div>
 
-        {/* Stats Bar - Animated Loop */}
-        <StatsLoop />
-
         {/* Error State - Enhanced */}
         {error && (
           <div className="flex items-center justify-center gap-2 py-8 text-red-600">
@@ -185,8 +175,8 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
         {loading && (
           <div className="flex items-center justify-center py-20">
             <div className="flex flex-col items-center gap-4">
-              <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
-              <p className="text-gray-500" style={{ fontFamily: "'Poppins', sans-serif" }}>Loading courses...</p>
+              <Loader2 className="w-8 h-8 animate-spin text-brand-blue" />
+              <p className="text-slate-600" style={{ fontFamily: "'Poppins', sans-serif" }}>Loading courses...</p>
             </div>
           </div>
         )}
@@ -209,18 +199,18 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
             {/* Empty State - Enhanced */}
             {filteredCourses.length === 0 && (
               <div className="text-center py-20">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-gray-400" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200">
+                  <Sparkles className="w-8 h-8 text-slate-400" />
                 </div>
-                <p className="text-gray-500 text-lg mb-2">No courses found</p>
-                <p className="text-gray-400 text-sm">Try selecting a different category</p>
+                <p className="text-slate-900 text-lg mb-2">No courses found</p>
+                <p className="text-slate-600 text-sm">Try selecting a different category</p>
               </div>
             )}
 
             {/* Bottom CTA - Enhanced */}
             <div className="text-center animate-fade-in animation-delay-400">
               <p
-                className="text-gray-600 mb-6"
+                className="text-slate-600 mb-6"
                 style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 500,
@@ -230,7 +220,7 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
                 Can't find your specialization? We're constantly adding new courses!
               </p>
               <button
-                className="group px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-purple-500/40 transition-all hover:scale-105 active:scale-95"
+                className="group px-10 py-4 rounded-xl bg-brand-blue text-white shadow-lg shadow-brand-blue/30 hover:shadow-brand-blue/40 transition-all hover:scale-105 active:scale-95"
               >
                 <span
                   className="flex items-center gap-2"
@@ -252,7 +242,7 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
                 <button
                   onClick={() => handlePageChange(page - 1)}
                   disabled={page === 1}
-                  className="px-4 py-2 rounded-lg border border-gray-200 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-brand-blue/20 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
                 >
                   Previous
                 </button>
@@ -262,7 +252,7 @@ export function CourseCatalog({ initialCourses, initialBranches, enrolledCourseI
                 <button
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page === totalPages}
-                  className="px-4 py-2 rounded-lg border border-gray-200 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-brand-blue/20 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
                 >
                   Next
                 </button>

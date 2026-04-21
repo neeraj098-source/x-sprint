@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Wallet, Users, Gift, Star, TrendingUp } from 'lucide-react';
 
 const ReferralSection = () => {
@@ -11,33 +12,33 @@ const ReferralSection = () => {
       icon: Users,
       title: 'Share Your Link',
       description: 'Get a unique referral code after signup. Share it with friends via WhatsApp, email, or social media.',
-      gradient: 'from-blue-400 to-blue-600',
+      gradient: 'from-sky-400 to-sky-600',
       delay: 500,
-      neonColor: 'rgba(59, 130, 246, 0.6)',
-      neonRing: 'rgba(59, 130, 246, 0.3)'
+      neonColor: 'rgba(14, 165, 233, 0.6)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     },
     {
       icon: Wallet,
       title: 'Earn ₹50/Purchase ',
       description: 'Credits automatically added when your friend enrolls. Track your earnings in real-time dashboard.',
-      gradient: 'from-green-400 to-green-600',
+      gradient: 'from-sky-500 to-blue-600',
       delay: 600,
-      neonColor: 'rgba(34, 197, 94, 0.6)',
-      neonRing: 'rgba(34, 197, 94, 0.3)'
+      neonColor: 'rgba(14, 165, 233, 0.6)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     },
     {
       icon: Gift,
       title: 'Unlock Pocket Money',
       description: 'Use accumulated credits to enroll in any track. No hidden charges or expiry dates.',
-      gradient: 'from-yellow-400 to-orange-500',
+      gradient: 'from-brand-blue to-sky-700',
       delay: 700,
-      neonColor: 'rgba(251, 146, 60, 0.6)',
-      neonRing: 'rgba(251, 146, 60, 0.3)'
+      neonColor: 'rgba(14, 165, 233, 0.6)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     }
   ];
 
   return (
-    <section className="relative py-24 bg-gradient-to-br from-purple-600 via-blue-600 to-purple-700 overflow-hidden">
+    <section className="relative py-24 bg-gradient-to-br from-blue-900 via-brand-blue to-blue-900 overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div
@@ -112,7 +113,7 @@ const ReferralSection = () => {
           </p>
 
           <div
-            className="inline-block px-8 py-4 rounded-2xl bg-yellow-400 text-purple-900 mb-12 animate-scale-in animation-delay-400"
+            className="inline-block px-8 py-4 rounded-2xl bg-white text-brand-blue mb-12 animate-scale-in animation-delay-400"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 800,
@@ -146,7 +147,7 @@ const ReferralSection = () => {
                   className={`absolute inset-0 bg-gradient-to-br ${step.gradient} rounded-3xl opacity-30 transition-all duration-500 ease-out`}
                   style={{
                     transform: isHovered
-                      ? 'translate(8px, 8px)'
+                      ? 'translate(4px, 4px)'
                       : 'translate(4px, 4px)'
                   }}
                 />
@@ -181,7 +182,7 @@ const ReferralSection = () => {
                       ? `0 25px 60px ${step.neonRing}, inset 0 0 40px rgba(255, 255, 255, 0.15)`
                       : '0 8px 32px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.1)',
                     transform: isHovered
-                      ? 'translate(-4px, -4px)'
+                      ? 'translate(0, 0)'
                       : 'translate(0, 0)'
                   }}
                 >
@@ -208,7 +209,7 @@ const ReferralSection = () => {
                         ? `0 20px 48px ${step.neonColor}, inset 0 -6px 12px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(255, 255, 255, 0.3)`
                         : `0 12px 32px ${step.neonRing}, inset 0 -4px 8px rgba(0, 0, 0, 0.2)`,
                       transform: isHovered
-                        ? 'scale(1.15) rotate(8deg) translateY(-4px)'
+                        ? 'rotate(8deg) translateY(-4px)'
                         : 'scale(1) rotate(0deg) translateY(0)'
                     }}
                   >
@@ -222,7 +223,7 @@ const ReferralSection = () => {
                       className="w-10 h-10 text-white relative z-10 transition-all duration-500 ease-out"
                       strokeWidth={2.5}
                       style={{
-                        transform: isHovered ? 'scale(1.1) rotate(-8deg)' : 'scale(1) rotate(0deg)'
+                        transform: isHovered ? 'rotate(-8deg)' : 'scale(1) rotate(0deg)'
                       }}
                     />
 
@@ -240,7 +241,7 @@ const ReferralSection = () => {
                       fontSize: '48px',
                       opacity: isHovered ? 0.4 : 0.3,
                       textShadow: isHovered ? `0 0 30px ${step.neonRing}` : 'none',
-                      transform: isHovered ? 'scale(1.1)' : 'scale(1)'
+                      transform: 'scale(1)'
                     }}
                   >
                     {index + 1}
@@ -273,24 +274,7 @@ const ReferralSection = () => {
                     {step.description}
                   </p>
 
-                  {/* Animated progress line at bottom */}
-                  <div
-                    className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${step.gradient} rounded-b-3xl transition-all duration-500 ease-out overflow-hidden`}
-                    style={{
-                      transform: isHovered ? 'scaleX(1)' : 'scaleX(0)',
-                      transformOrigin: 'left',
-                      boxShadow: isHovered ? `0 0 24px ${step.neonColor}` : 'none'
-                    }}
-                  >
-                    {/* Shine on progress line */}
-                    <div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-1000 ease-out"
-                      style={{
-                        transform: isHovered ? 'translateX(100%)' : 'translateX(-100%)'
-                      }}
-                    />
-                  </div>
-
+                  
                   {/* Floating particles on hover */}
                   {isHovered && (
                     <>
@@ -328,7 +312,8 @@ const ReferralSection = () => {
 
         {/* Enhanced CTA Button */}
         <div className="text-center animate-fade-in animation-delay-800">
-          <button
+          <Link
+            href="/dashboard/referrals"
             className="group relative px-12 py-5 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 inline-block"
             style={{
               fontFamily: "'Poppins', sans-serif",
@@ -337,29 +322,29 @@ const ReferralSection = () => {
             }}
           >
             {/* 3D Shadow layers */}
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl transform translate-y-2 group-hover:translate-y-3 transition-all duration-300 ease-out" />
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl transform translate-y-1 opacity-70" />
+            <div className="absolute inset-0 bg-sky-800 rounded-2xl transform translate-y-2 group-hover:translate-y-3 transition-all duration-300 ease-out" />
+            <div className="absolute inset-0 bg-sky-700 rounded-2xl transform translate-y-1 opacity-70" />
 
             {/* Neon glow on hover */}
             <div className="absolute -inset-2 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
-              style={{ background: 'radial-gradient(circle at center, rgba(251, 146, 60, 0.6), transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle at center, rgba(14, 165, 233, 0.6), transparent 70%)' }}
             />
 
             {/* Button gradient */}
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500" />
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-yellow-300 to-orange-400" />
+            <div className="absolute inset-0 bg-gradient-to-r from-sky-400 to-brand-blue" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-sky-500 to-sky-600" />
 
             {/* Shine Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
 
             {/* Inner highlight */}
             <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent rounded-2xl" />
 
-            <span className="relative text-purple-900 z-10 flex items-center justify-center gap-3">
+            <span className="relative text-white z-10 flex items-center justify-center gap-3">
               Get Your Referral Link
               <TrendingUp className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </span>
-          </button>
+          </Link>
 
           <p
             className="text-white/70 mt-4 animate-fade-in animation-delay-1000"

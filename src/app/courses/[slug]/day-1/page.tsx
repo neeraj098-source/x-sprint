@@ -121,10 +121,10 @@ export default function Day1PreviewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
-          <p className="text-gray-500" style={{ ...poppins, fontWeight: 500 }}>Loading Day 1…</p>
+          <Loader2 className="w-10 h-10 text-brand-blue animate-spin" />
+          <p className="text-black" style={{ ...poppins, fontWeight: 500 }}>Loading Day 1…</p>
         </div>
       </div>
     );
@@ -132,18 +132,18 @@ export default function Day1PreviewPage() {
 
   if (error || !content) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-4 text-center max-w-md p-6">
           <AlertCircle className="w-12 h-12 text-red-400" />
-          <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+          <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
             Unable to Load Content
           </h2>
-          <p className="text-gray-500" style={{ ...poppins, fontSize: '15px' }}>
+          <p className="text-black" style={{ ...poppins, fontSize: '15px' }}>
             {error || 'Day 1 content is not available yet.'}
           </p>
           <Link
             href="/courses"
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
+            className="px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg"
             style={{ ...poppins, fontWeight: 600 }}
           >
             Browse Courses
@@ -171,10 +171,10 @@ export default function Day1PreviewPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <Navbar />
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white pt-20">
+      <div className="bg-brand-blue text-white pt-20">
         <div className="max-w-5xl mx-auto px-6 pb-8 pt-4">
           <Link
             href={`/courses/${slug}`}
@@ -215,19 +215,19 @@ export default function Day1PreviewPage() {
         )}
 
         {/* Content */}
-        <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-            <BookOpen className="w-5 h-5 text-purple-600" /> Lesson Content
+        <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm mb-8">
+          <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+            <BookOpen className="w-5 h-5 text-brand-blue" /> Lesson Content
           </h2>
-          <div className="text-gray-600 leading-relaxed whitespace-pre-line" style={{ ...poppins, fontSize: '15px', lineHeight: 1.8 }}>
+          <div className="text-black leading-relaxed whitespace-pre-line" style={{ ...poppins, fontSize: '15px', lineHeight: 1.8 }}>
             {content.description}
           </div>
         </div>
 
         {/* Resources */}
         {content.resources && content.resources.length > 0 && (
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm mb-8">
-            <h2 className="text-lg font-bold text-gray-900 mb-4" style={{ ...outfit, fontWeight: 700 }}>
+          <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm mb-8">
+            <h2 className="text-lg font-bold text-black mb-4" style={{ ...outfit, fontWeight: 700 }}>
               Download Resources
             </h2>
             <div className="space-y-2">
@@ -237,10 +237,10 @@ export default function Day1PreviewPage() {
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-white hover:bg-white transition-colors"
                 >
-                  <Download className="w-5 h-5 text-purple-600" />
-                  <span className="text-gray-700" style={poppins}>{resource.title}</span>
+                  <Download className="w-5 h-5 text-brand-blue" />
+                  <span className="text-black" style={poppins}>{resource.title}</span>
                 </a>
               ))}
             </div>
@@ -249,19 +249,19 @@ export default function Day1PreviewPage() {
 
         {/* Quiz CTA */}
         {content.quiz && (
-          <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-6 border border-purple-100">
+          <div className="bg-gradient-to-r from-brand-blue to-blue-50 rounded-2xl p-6 border border-brand-blue/30">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1" style={{ ...outfit, fontWeight: 700 }}>
+                <h3 className="text-lg font-bold text-black mb-1" style={{ ...outfit, fontWeight: 700 }}>
                   Day 1 Quiz
                 </h3>
-                <p className="text-gray-600" style={{ ...poppins, fontSize: '14px' }}>
+                <p className="text-black" style={{ ...poppins, fontSize: '14px' }}>
                   {content.quiz.questions.length} questions • Pass with {content.quiz.passingScore} correct
                 </p>
               </div>
               <button
                 onClick={() => setQuizMode(true)}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg"
                 style={{ ...poppins, fontWeight: 600 }}
               >
                 Take Quiz <ArrowRight className="w-4 h-4" />
@@ -272,11 +272,11 @@ export default function Day1PreviewPage() {
 
         {/* Purchase CTA */}
         <div className="mt-8 p-6 bg-yellow-50 rounded-2xl border border-yellow-200 text-center">
-          <p className="text-gray-700 mb-4" style={{ ...poppins }}>
+          <p className="text-black mb-4" style={{ ...poppins }}>
             Enjoying Day 1? Unlock all 7 days and get your certificate!
           </p>
           <div className="flex justify-center mt-6">
-            <div className="bg-gray-900 p-6 rounded-2xl shadow-xl max-w-sm w-full border border-gray-800">
+            <div className="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full border border-brand-blue/20">
                 <h4 className="text-white text-lg font-bold mb-4 text-left" style={outfit}>Enroll Now</h4>
                 <BuyButton
                   courseId={content.courseData.id}
@@ -319,8 +319,8 @@ function Day1QuizMode({
 
   if (quizResult) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-6">
-        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-gray-100 p-8 text-center">
+      <div className="min-h-screen flex items-center justify-center bg-white px-6">
+        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-brand-blue/20 p-8 text-center">
           {quizResult.passed ? (
             <>
               <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
@@ -329,21 +329,21 @@ function Day1QuizMode({
               <h2 className="text-2xl font-bold text-green-700 mb-2" style={{ ...outfit, fontWeight: 800 }}>
                 Quiz Passed!
               </h2>
-              <p className="text-gray-500 mb-2" style={poppins}>
+              <p className="text-black mb-2" style={poppins}>
                 Score: {quizResult.score}/{quizResult.totalQuestions}
               </p>
-              <p className="text-purple-600 font-semibold mb-6" style={poppins}>
+              <p className="text-brand-blue font-semibold mb-6" style={poppins}>
                 Day 2-7 unlocked! Purchase to continue.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-4">
                 <button
                   onClick={onBack}
-                  className="px-5 py-4 rounded-xl border-2 border-gray-200 text-gray-700 hover:bg-gray-50 flex items-center w-full sm:w-auto justify-center"
+                  className="px-5 py-4 rounded-xl border-2 border-brand-blue/20 text-black hover:bg-white flex items-center w-full sm:w-auto justify-center"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   Back to Lesson
                 </button>
-                <div className="bg-gray-900 p-4 rounded-2xl shadow-lg w-full sm:w-auto">
+                <div className="bg-white p-4 rounded-2xl shadow-lg w-full sm:w-auto">
                     <BuyButton
                       courseId={content.courseData.id}
                       courseName={content.courseData.name}
@@ -361,20 +361,20 @@ function Day1QuizMode({
               <h2 className="text-2xl font-bold text-red-600 mb-2" style={{ ...outfit, fontWeight: 800 }}>
                 Not Quite!
               </h2>
-              <p className="text-gray-500 mb-6" style={poppins}>
+              <p className="text-black mb-6" style={poppins}>
                 Score: {quizResult.score}/{quizResult.totalQuestions}
               </p>
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={onBack}
-                  className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50"
+                  className="px-5 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white"
                   style={{ ...poppins, fontWeight: 500 }}
                 >
                   Back to Lesson
                 </button>
                 <button
                   onClick={onRetry}
-                  className="px-5 py-2.5 rounded-xl bg-purple-50 text-purple-700"
+                  className="px-5 py-2.5 rounded-xl bg-brand-blue/5 text-brand-blue"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   Try Again
@@ -391,20 +391,20 @@ function Day1QuizMode({
   const allAnswered = content.quiz.questions.every(q => answers[q.id] !== undefined);
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20 pb-16 px-6">
+    <div className="min-h-screen bg-white pt-20 pb-16 px-6">
       <div className="max-w-2xl mx-auto">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 text-sm mb-4"
+          className="inline-flex items-center gap-2 text-black hover:text-brand-blue text-sm mb-4"
           style={{ ...poppins, fontWeight: 500 }}
         >
           <ArrowLeft className="w-4 h-4" /> Back to lesson
         </button>
 
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" style={{ ...outfit, fontWeight: 800 }}>
+        <h1 className="text-2xl md:text-3xl font-bold text-black mb-1" style={{ ...outfit, fontWeight: 800 }}>
           Day 1 Quiz
         </h1>
-        <p className="text-gray-500 mb-6" style={{ ...poppins, fontSize: '14px' }}>
+        <p className="text-black mb-6" style={{ ...poppins, fontSize: '14px' }}>
           {content.quiz.questions.length} questions • Pass with {content.quiz.passingScore} correct
         </p>
 
@@ -416,22 +416,22 @@ function Day1QuizMode({
               onClick={() => onQuestionChange(i)}
               className={`flex-1 h-2 rounded-full transition-all ${
                 i === currentQ
-                  ? 'bg-purple-600'
+                  ? 'bg-brand-blue'
                   : answers[content.quiz!.questions[i].id] !== undefined
                     ? 'bg-green-400'
-                    : 'bg-gray-200'
+                    : 'bg-white'
               }`}
             />
           ))}
         </div>
 
         {/* Question */}
-        <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm mb-6">
-          <p className="text-xs text-purple-600 font-semibold mb-3" style={poppins}>
+        <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm mb-6">
+          <p className="text-xs text-brand-blue font-semibold mb-3" style={poppins}>
             QUESTION {currentQ + 1} OF {content.quiz.questions.length}
           </p>
 
-          <h2 className="text-lg font-bold text-gray-900 mb-6" style={{ ...outfit, fontWeight: 700 }}>
+          <h2 className="text-lg font-bold text-black mb-6" style={{ ...outfit, fontWeight: 700 }}>
             {q.question}
           </h2>
 
@@ -444,13 +444,13 @@ function Day1QuizMode({
                   onClick={() => onAnswer(q.id, i)}
                   className={`w-full text-left px-5 py-4 rounded-xl border-2 transition-all ${
                     isSelected
-                      ? 'border-purple-500 bg-purple-50 text-purple-900'
-                      : 'border-gray-100 bg-white text-gray-700 hover:border-purple-200 hover:bg-purple-50/50'
+                      ? 'border-brand-blue/30 bg-brand-blue/5 text-brand-blue'
+                      : 'border-brand-blue/20 bg-white text-black hover:border-brand-blue/30 hover:bg-brand-blue/5/50'
                   }`}
                   style={{ ...poppins, fontWeight: isSelected ? 600 : 400, fontSize: '15px' }}
                 >
                   <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-sm ${
-                    isSelected ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-500'
+                    isSelected ? 'bg-brand-blue text-white' : 'bg-white text-black'
                   }`} style={{ ...poppins, fontWeight: 700 }}>
                     {String.fromCharCode(65 + i)}
                   </span>
@@ -466,7 +466,7 @@ function Day1QuizMode({
           <button
             onClick={() => onQuestionChange(Math.max(0, currentQ - 1))}
             disabled={currentQ === 0}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-30"
+            className="px-5 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white disabled:opacity-30"
             style={{ ...poppins, fontWeight: 500 }}
           >
             <ArrowLeft className="w-4 h-4 inline mr-1" /> Previous
@@ -475,7 +475,7 @@ function Day1QuizMode({
           {currentQ < content.quiz.questions.length - 1 ? (
             <button
               onClick={() => onQuestionChange(currentQ + 1)}
-              className="px-5 py-2.5 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100"
+              className="px-5 py-2.5 rounded-xl bg-brand-blue/5 text-brand-blue hover:bg-brand-blue"
               style={{ ...poppins, fontWeight: 600 }}
             >
               Next <ArrowRight className="w-4 h-4 inline ml-1" />
@@ -484,7 +484,7 @@ function Day1QuizMode({
             <button
               onClick={onSubmit}
               disabled={!allAnswered}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white disabled:opacity-50 flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl bg-brand-blue text-white disabled:opacity-50 flex items-center gap-2"
               style={{ ...poppins, fontWeight: 600 }}
             >
               Submit Quiz

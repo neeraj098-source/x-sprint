@@ -99,17 +99,17 @@ function ProcessModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
         {/* Header */}
-        <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-center justify-between">
+        <div className="px-6 pt-6 pb-4 border-b border-brand-blue/20 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+            <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
               {step === 'reject_form' ? 'Reject Withdrawal' : 'Process Withdrawal'}
             </h2>
-            <p className="text-sm text-gray-500 mt-0.5" style={poppins}>
+            <p className="text-sm text-black mt-0.5" style={poppins}>
               {withdrawal.userName} · ₹{Number(withdrawal.amount).toFixed(2)}
             </p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
-            <X className="w-4 h-4 text-gray-500" />
+          <button onClick={onClose} className="w-8 h-8 rounded-xl bg-white hover:bg-white flex items-center justify-center transition-colors">
+            <X className="w-4 h-4 text-black" />
           </button>
         </div>
 
@@ -123,13 +123,13 @@ function ProcessModal({
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Student</p>
-                  <p className="font-semibold text-gray-900" style={poppins}>{withdrawal.userName}</p>
+                <div className="bg-white rounded-xl p-3">
+                  <p className="text-black text-xs mb-0.5" style={poppins}>Student</p>
+                  <p className="font-semibold text-black" style={poppins}>{withdrawal.userName}</p>
                 </div>
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Amount</p>
-                  <p className="font-bold text-gray-900 text-lg" style={{ ...outfit, fontWeight: 800 }}>₹{Number(withdrawal.amount).toFixed(2)}</p>
+                <div className="bg-white rounded-xl p-3">
+                  <p className="text-black text-xs mb-0.5" style={poppins}>Amount</p>
+                  <p className="font-bold text-black text-lg" style={{ ...outfit, fontWeight: 800 }}>₹{Number(withdrawal.amount).toFixed(2)}</p>
                 </div>
               </div>
               {error && <p className="text-red-600 text-sm" style={poppins}>{error}</p>}
@@ -171,7 +171,7 @@ function ProcessModal({
                   value={txId}
                   onChange={e => { setTxId(e.target.value); setError(null); }}
                   placeholder="e.g. 428571234567"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none font-mono"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none font-mono"
                   style={poppins}
                 />
               </div>
@@ -182,9 +182,9 @@ function ProcessModal({
                   type="checkbox"
                   checked={confirmed}
                   onChange={e => setConfirmed(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-purple-600 flex-shrink-0"
+                  className="mt-0.5 w-4 h-4 accent-brand-blue flex-shrink-0"
                 />
-                <span className="text-sm text-gray-700 leading-relaxed" style={poppins}>
+                <span className="text-sm text-black leading-relaxed" style={poppins}>
                   I confirm that ₹{Number(withdrawal.amount).toFixed(2)} has been successfully transferred to the student's UPI ID and the transaction ID above is correct.
                 </span>
               </label>
@@ -225,13 +225,13 @@ function ProcessModal({
                   value={rejectReason}
                   onChange={e => { setRejectReason(e.target.value); setError(null); }}
                   placeholder="e.g. UPI ID is invalid, please update your UPI ID and try again."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none resize-none"
                   style={poppins}
                 />
               </div>
               {error && <p className="text-red-600 text-sm" style={poppins}>{error}</p>}
               <div className="flex gap-3">
-                <button onClick={() => setStep('reveal')} className="flex-1 py-3 rounded-xl border border-gray-200 text-gray-600 text-sm hover:bg-gray-50" style={{ ...poppins, fontWeight: 600 }}>
+                <button onClick={() => setStep('reveal')} className="flex-1 py-3 rounded-xl border border-brand-blue/20 text-black text-sm hover:bg-white" style={{ ...poppins, fontWeight: 600 }}>
                   Back
                 </button>
                 <button
@@ -255,7 +255,7 @@ function ProcessModal({
 // ── Main Page ──────────────────────────────────────────────────────────────
 const statusConfig = {
   pending: { bg: 'bg-yellow-100', text: 'text-yellow-700', label: 'Pending' },
-  processing: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Processing' },
+  processing: { bg: 'bg-blue-100', text: 'text-brand-blue', label: 'Processing' },
   completed: { bg: 'bg-green-100', text: 'text-green-700', label: 'Completed' },
   rejected: { bg: 'bg-red-100', text: 'text-red-700', label: 'Rejected' },
 };
@@ -288,9 +288,9 @@ export default function AdminWithdrawalsPage() {
   const statCards = stats ? [
     { label: 'Pending', value: stats.pendingCount ?? 0, color: 'text-yellow-600' },
     { label: 'Pending Amount', value: `₹${Number(stats.pendingAmount ?? 0).toFixed(0)}`, color: 'text-orange-600' },
-    { label: 'Processed Today', value: stats.processedToday ?? 0, color: 'text-blue-600' },
+    { label: 'Processed Today', value: stats.processedToday ?? 0, color: 'text-brand-blue' },
     { label: 'Amount Today', value: `₹${Number(stats.processedAmountToday ?? 0).toFixed(0)}`, color: 'text-green-600' },
-    { label: 'Total Processed', value: `₹${Number(stats.totalProcessed ?? 0).toFixed(0)}`, color: 'text-gray-900' },
+    { label: 'Total Processed', value: `₹${Number(stats.totalProcessed ?? 0).toFixed(0)}`, color: 'text-black' },
   ] : [];
 
   return (
@@ -304,28 +304,28 @@ export default function AdminWithdrawalsPage() {
       )}
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Withdrawals</h1>
-        <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>Process student withdrawal requests</p>
+        <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Withdrawals</h1>
+        <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>Process student withdrawal requests</p>
       </div>
 
       {/* Stats */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           {statCards.map((c, i) => (
-            <div key={i} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+            <div key={i} className="bg-white rounded-xl p-4 border border-brand-blue/20 shadow-sm">
               <p className={`text-2xl font-bold ${c.color}`} style={{ ...outfit, fontWeight: 800 }}>{c.value}</p>
-              <p className="text-sm text-gray-500" style={poppins}>{c.label}</p>
+              <p className="text-sm text-black" style={poppins}>{c.label}</p>
             </div>
           ))}
         </div>
       )}
 
       {/* Filter */}
-      <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6 flex items-center gap-4">
+      <div className="bg-white rounded-2xl p-4 border border-brand-blue/20 shadow-sm mb-6 flex items-center gap-4">
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value as any)}
-          className="px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+          className="px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm"
           style={poppins}
         >
           <option value="">All Status</option>
@@ -342,23 +342,23 @@ export default function AdminWithdrawalsPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
           </div>
         ) : withdrawals.length === 0 ? (
           <div className="text-center py-16">
-            <Wallet className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-400" style={poppins}>No withdrawal requests</p>
+            <Wallet className="w-12 h-12 text-black mx-auto mb-4" />
+            <p className="text-black" style={poppins}>No withdrawal requests</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-100">
+              <thead className="bg-white border-b border-brand-blue/20">
                 <tr>
                   {['User', 'Amount', 'UPI ID', 'Status', 'Requested', 'Actions'].map(h => (
-                    <th key={h} className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>{h}</th>
+                    <th key={h} className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -367,21 +367,21 @@ export default function AdminWithdrawalsPage() {
                   const st = statusConfig[w.status] || statusConfig.pending;
                   const actionable = w.status === 'pending' || w.status === 'processing';
                   return (
-                    <tr key={w.id} className="border-b border-gray-50 hover:bg-gray-50/60 transition-colors">
+                    <tr key={w.id} className="border-b border-brand-blue/20 hover:bg-white/60 transition-colors">
                       <td className="px-6 py-4">
-                        <p className="font-semibold text-gray-900 text-sm" style={poppins}>{w.userName}</p>
-                        <p className="text-xs text-gray-500" style={poppins}>{w.userEmail}</p>
+                        <p className="font-semibold text-black text-sm" style={poppins}>{w.userName}</p>
+                        <p className="text-xs text-black" style={poppins}>{w.userEmail}</p>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="font-bold text-gray-900" style={poppins}>₹{Number(w.amount).toFixed(2)}</p>
+                        <p className="font-bold text-black" style={poppins}>₹{Number(w.amount).toFixed(2)}</p>
                       </td>
                       <td className="px-6 py-4">
                         {w.status === 'processing' && w.upiId ? (
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm text-gray-700">{w.upiId}</span>
+                            <span className="font-mono text-sm text-black">{w.upiId}</span>
                           </div>
                         ) : (
-                          <span className="text-gray-400 text-sm font-mono">{w.status === 'pending' ? '••••••••' : w.upiId || '–'}</span>
+                          <span className="text-black text-sm font-mono">{w.status === 'pending' ? '••••••••' : w.upiId || '–'}</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -389,7 +389,7 @@ export default function AdminWithdrawalsPage() {
                           {st.label}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-gray-500 text-sm" style={poppins}>
+                      <td className="px-6 py-4 text-black text-sm" style={poppins}>
                         {new Date(w.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-6 py-4">
@@ -398,7 +398,7 @@ export default function AdminWithdrawalsPage() {
                             onClick={() => setSelectedWithdrawal(w)}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${w.status === 'processing'
                                 ? 'bg-green-100 text-green-700 hover:bg-green-200'
-                                : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
+                                : 'bg-blue-100 text-brand-blue hover:bg-blue-200'
                               }`}
                             style={poppins}
                           >
@@ -406,7 +406,7 @@ export default function AdminWithdrawalsPage() {
                             {w.status === 'processing' ? 'Complete' : 'Process'}
                           </button>
                         ) : (
-                          <span className="text-gray-400 text-xs" style={poppins}>–</span>
+                          <span className="text-black text-xs" style={poppins}>–</span>
                         )}
                       </td>
                     </tr>

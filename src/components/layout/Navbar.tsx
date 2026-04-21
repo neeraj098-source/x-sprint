@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { X, Mail, Lock, User, Phone, Calendar, ChevronDown, LogOut, Loader2, ArrowRight } from 'lucide-react';
 import { getFirebaseAuth, getGoogleProvider } from '@/lib/firebase-client';
@@ -38,7 +39,7 @@ const STUDY_LEVEL_OPTIONS = [
 ];
 
 const inputClass =
-  'w-full px-4 py-3 pr-10 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-gray-900 placeholder:text-gray-400';
+  'w-full px-4 py-3 pr-10 border border-brand-blue/20 rounded-xl focus:outline-none focus:border-brand-blue/30 focus:ring-2 focus:ring-brand-blue transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-black placeholder:text-black';
 const inputStyle: React.CSSProperties = {
   fontFamily: "'Poppins', sans-serif",
   fontWeight: 400,
@@ -370,17 +371,20 @@ export function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-xl shadow-lg shadow-purple-500/10' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-xl shadow-lg shadow-brand-blue/20' : 'bg-transparent'
           }`}
         style={{ animation: 'slideDown 0.6s ease-out' }}
       >
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-1 py-3">
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 transition-transform duration-200 hover:scale-105">
-              <img
+            <Link href="/" className="flex items-center gap-2 overflow-visible transition-transform duration-200 hover:scale-105">
+              <Image
                 src="/images/logo.png"
-                alt="Logo"
-                className="h-10 w-auto"
+                alt="Sprintern logo"
+                width={560}
+                height={560}
+                className="h-10 w-10 scale-600 origin-left object-contain"
+                priority
               />
             </Link>
 
@@ -393,20 +397,20 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-gray-700 hover:text-purple-600 transition-all duration-200 relative group hover:-translate-y-0.5"
+                  className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5"
                   style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '15px' }}
                 >
                   {item.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-linear-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue group-hover:w-full transition-all duration-300" />
                 </Link>
               ))}
               <Link
                 href="/verify"
-                className="text-gray-700 hover:text-purple-600 transition-all duration-200 relative group hover:-translate-y-0.5"
+                className="text-slate-900 hover:text-brand-blue transition-all duration-200 relative group hover:-translate-y-0.5"
                 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '15px' }}
               >
                 Verify Certificate
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-linear-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue group-hover:w-full transition-all duration-300" />
               </Link>
             </div>
 
@@ -415,25 +419,25 @@ export function Navbar() {
                 <div className="relative" ref={userMenuRef}>
                   <button
                     onClick={() => setUserMenuOpen((o) => !o)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-purple-50 transition-all duration-200 group"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-brand-blue/5 transition-all duration-200 group"
                     style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                   >
-                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-linear-to-br bg-brand-blue flex items-center justify-center text-white text-sm font-bold shrink-0">
                       {authedUser.name.charAt(0).toUpperCase()}
                     </div>
-                    <span className="hidden sm:block text-gray-700 group-hover:text-purple-600 transition-colors text-sm max-w-[120px] truncate">
+                    <span className="hidden sm:block text-black group-hover:text-brand-blue transition-colors text-sm max-w-[120px] truncate">
                       {authedUser.name}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-black transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50 animate-scale-up origin-top-right">
-                      <div className="px-4 py-3 border-b border-gray-100">
-                        <p className="text-sm font-semibold text-gray-900 truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-brand-blue/20 py-1 z-50 animate-scale-up origin-top-right">
+                      <div className="px-4 py-3 border-b border-brand-blue/20">
+                        <p className="text-sm font-semibold text-black truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
                           {authedUser.name}
                         </p>
-                        <p className="text-xs text-gray-500 truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                        <p className="text-xs text-black truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
                           {authedUser.email}
                         </p>
                         {!authedUser.emailVerified && (
@@ -445,7 +449,7 @@ export function Navbar() {
                       <Link
                         href="/dashboard"
                         onClick={() => setUserMenuOpen(false)}
-                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-colors"
                         style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                       >
                         My Dashboard
@@ -453,12 +457,12 @@ export function Navbar() {
                       <Link
                         href="/dashboard/wallet"
                         onClick={() => setUserMenuOpen(false)}
-                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                        className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-colors"
                         style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                       >
                         Wallet &amp; Referrals
                       </Link>
-                      <div className="border-t border-gray-100 my-1" />
+                      <div className="border-t border-brand-blue/20 my-1" />
                       <button
                         onClick={handleLogout}
                         className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
@@ -474,19 +478,17 @@ export function Navbar() {
                 <>
                   <button
                     onClick={() => openModal('login')}
-                    className="text-gray-700 hover:text-purple-600 transition-all duration-200 hover:scale-105"
+                    className="text-black hover:text-brand-blue transition-all duration-200 hover:scale-105"
                     style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '15px' }}
                   >
                     LOGIN
                   </button>
                   <button
                     onClick={() => openModal('signup')}
-                    className="relative px-6 py-3 rounded-xl overflow-hidden group transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
+                    className="px-6 py-3 rounded-xl bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/20 hover:shadow-brand-blue/40 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
                     style={btnStyle}
                   >
-                    <div className="absolute inset-0 bg-linear-to-r from-purple-600 via-blue-600 to-purple-600 bg-size-[200%_100%] animate-gradient" />
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-linear-to-r from-purple-500 via-blue-500 to-purple-500" />
-                    <span className="relative text-white z-10">Start Free Trial</span>
+                    Start Free Trial
                   </button>
 
                 </>
@@ -500,7 +502,7 @@ export function Navbar() {
         <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-scale-up max-h-[92vh] overflow-y-auto">
             <div className="flex justify-end p-6 pb-0">
-              <button onClick={closeModal} className="text-gray-400 hover:text-gray-600 transition-all">
+              <button onClick={closeModal} className="text-black hover:text-black transition-all">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -510,10 +512,10 @@ export function Navbar() {
               {view === 'login' && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                    <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                       WELCOME BACK, ENGINEER.
                     </h2>
-                    <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                    <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                       Continue your sprint exactly where you left off.
                     </p>
                   </div>
@@ -522,7 +524,7 @@ export function Navbar() {
                     type="button"
                     onClick={handleGoogleSignIn}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 shadow-sm text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
+                    className="w-full flex items-center justify-center gap-2 bg-white border border-brand-blue/20 shadow-sm text-black font-semibold py-3 rounded-xl hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
                     style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}
                   >
                     {isLoading ? (
@@ -539,13 +541,13 @@ export function Navbar() {
                   </button>
 
                   <div className="flex items-center gap-4 -my-1">
-                    <div className="flex-1 border-t border-gray-200"></div>
-                    <span className="text-xs text-gray-400 font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR</span>
-                    <div className="flex-1 border-t border-gray-200"></div>
+                    <div className="flex-1 border-t border-brand-blue/20"></div>
+                    <span className="text-xs text-black font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR</span>
+                    <div className="flex-1 border-t border-brand-blue/20"></div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>Enter Registered Email</label>
+                    <label className="block text-sm text-black" style={labelStyle}>Enter Registered Email</label>
                     <div className="relative">
                       <input
                         type="email"
@@ -556,13 +558,13 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="email" />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>Password</label>
+                    <label className="block text-sm text-black" style={labelStyle}>Password</label>
                     <div className="relative">
                       <input
                         type="password"
@@ -574,7 +576,7 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <Lock className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Lock className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="password" />
                   </div>
@@ -582,7 +584,7 @@ export function Navbar() {
                   <div className="text-right -mt-2">
                     <button
                       onClick={() => switchView('forgot')}
-                      className="text-purple-600 text-sm hover:text-purple-700 transition-all"
+                      className="text-brand-blue text-sm hover:text-brand-blue transition-all"
                       style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                     >
                       Forgot password?
@@ -594,16 +596,16 @@ export function Navbar() {
                   <button
                     onClick={handleLogin}
                     disabled={isLoading}
-                    className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                    className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     style={btnStyle}
                   >
                     {isLoading ? 'LOGGING IN...' : 'LOGIN'}
                   </button>
 
                   <div className="text-center">
-                    <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                    <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                       First time here?{' '}
-                      <button onClick={() => switchView('signup')} className="text-purple-600 font-semibold hover:text-purple-700 transition-all" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
+                      <button onClick={() => switchView('signup')} className="text-brand-blue font-semibold hover:text-brand-blue transition-all" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
                         START 14-DAY SPRINT →
                       </button>
                     </p>
@@ -614,10 +616,10 @@ export function Navbar() {
               {view === 'signup' && (
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                    <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                       {googleUser?.idToken ? 'CONFIRM SIGNUP' : 'SETUP YOUR PROFILE'}
                     </h2>
-                    <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                    <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                       {googleUser?.idToken
                         ? 'Your Google account will be linked to complete signup.'
                         : 'Join 500+ core engineers mastering industry tools.'}
@@ -626,13 +628,13 @@ export function Navbar() {
 
                   {googleUser?.idToken ? (
                     /* Google account info banner */
-                    <div className="p-3 bg-purple-50 border border-purple-100 rounded-lg flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
-                        <User className="w-5 h-5 text-purple-600" />
+                    <div className="p-3 bg-brand-blue/5 border border-brand-blue/30 rounded-lg flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center">
+                        <User className="w-5 h-5 text-brand-blue" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-gray-900" style={inputStyle}>{googleUser.name}</p>
-                        <p className="text-xs text-gray-500" style={inputStyle}>{googleUser.email}</p>
+                        <p className="text-sm font-medium text-black" style={inputStyle}>{googleUser.name}</p>
+                        <p className="text-xs text-black" style={inputStyle}>{googleUser.email}</p>
                       </div>
                     </div>
                   ) : (
@@ -640,7 +642,7 @@ export function Navbar() {
                       type="button"
                       onClick={handleGoogleSignIn}
                       disabled={isLoading}
-                      className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 shadow-sm text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
+                      className="w-full flex items-center justify-center gap-2 bg-white border border-brand-blue/20 shadow-sm text-black font-semibold py-3 rounded-xl hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
                       style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}
                     >
                       {isLoading ? (
@@ -658,13 +660,13 @@ export function Navbar() {
                   )}
 
                   <div className="flex items-center gap-4 -my-1">
-                    <div className="flex-1 border-t border-gray-200"></div>
-                    <span className="text-xs text-gray-400 font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR EMAIL</span>
-                    <div className="flex-1 border-t border-gray-200"></div>
+                    <div className="flex-1 border-t border-brand-blue/20"></div>
+                    <span className="text-xs text-black font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR EMAIL</span>
+                    <div className="flex-1 border-t border-brand-blue/20"></div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>Full Name</label>
+                    <label className="block text-sm text-black" style={labelStyle}>Full Name</label>
                     <div className="relative">
                       <input
                         type="text"
@@ -675,13 +677,13 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <User className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <User className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="name" />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>College Email Address</label>
+                    <label className="block text-sm text-black" style={labelStyle}>College Email Address</label>
                     <div className="relative">
                       <input
                         type="email"
@@ -692,14 +694,14 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="email" />
                   </div>
 
                   {!googleUser?.idToken && (
                     <div className="space-y-1">
-                      <label className="block text-sm text-gray-700" style={labelStyle}>Password</label>
+                      <label className="block text-sm text-black" style={labelStyle}>Password</label>
                       <div className="relative">
                         <input
                           type="password"
@@ -710,15 +712,15 @@ export function Navbar() {
                           className={inputClass}
                           style={inputStyle}
                         />
-                        <Lock className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                        <Lock className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                       </div>
                       <FieldError name="password" />
                     </div>
                   )}
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>
-                      Phone Number <span className="text-gray-400 font-normal">(Optional)</span>
+                    <label className="block text-sm text-black" style={labelStyle}>
+                      Phone Number <span className="text-black font-normal">(Optional)</span>
                     </label>
                     <div className="relative">
                       <input
@@ -730,14 +732,14 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <Phone className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Phone className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="phone" />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>
-                      Date of Birth <span className="text-gray-400 font-normal">(Optional)</span>
+                    <label className="block text-sm text-black" style={labelStyle}>
+                      Date of Birth <span className="text-black font-normal">(Optional)</span>
                     </label>
                     <div className="relative">
                       <input
@@ -749,14 +751,14 @@ export function Navbar() {
                         style={inputStyle}
                         max="2010-01-01"
                       />
-                      <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="dob" />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>
-                      Study Level <span className="text-gray-400 font-normal">(Optional)</span>
+                    <label className="block text-sm text-black" style={labelStyle}>
+                      Study Level <span className="text-black font-normal">(Optional)</span>
                     </label>
                     <div className="relative">
                       <select
@@ -771,14 +773,14 @@ export function Navbar() {
                           <option key={opt.value} value={opt.value}>{opt.label}</option>
                         ))}
                       </select>
-                      <ChevronDown className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <ChevronDown className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="studyLevel" />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>
-                      Referral Code <span className="text-gray-400 font-normal">(Optional)</span>
+                    <label className="block text-sm text-black" style={labelStyle}>
+                      Referral Code <span className="text-black font-normal">(Optional)</span>
                     </label>
                     <input
                       type="text"
@@ -789,7 +791,7 @@ export function Navbar() {
                       className={inputClass}
                       style={inputStyle}
                     />
-                    <p className="text-gray-400 text-xs" style={inputStyle}>
+                    <p className="text-black text-xs" style={inputStyle}>
                       Have a code? Enter to get ₹50 cashback later.
                     </p>
                     <FieldError name="referralCode" />
@@ -800,16 +802,16 @@ export function Navbar() {
                   <button
                     onClick={handleSignUp}
                     disabled={isLoading}
-                    className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                    className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     style={btnStyle}
                   >
                     {isLoading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT'}
                   </button>
 
                   <div className="text-center">
-                    <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                    <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                       Already have an account?{' '}
-                      <button onClick={() => switchView('login')} className="text-purple-600 font-semibold hover:text-purple-700 transition-all" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
+                      <button onClick={() => switchView('login')} className="text-brand-blue font-semibold hover:text-brand-blue transition-all" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
                         LOGIN HERE
                       </button>
                     </p>
@@ -820,16 +822,16 @@ export function Navbar() {
               {view === 'forgot' && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                    <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                       RESET PASSWORD
                     </h2>
-                    <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                    <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                       Enter your registered email and we&apos;ll send you a reset link.
                     </p>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-sm text-gray-700" style={labelStyle}>Registered Email</label>
+                    <label className="block text-sm text-black" style={labelStyle}>Registered Email</label>
                     <div className="relative">
                       <input
                         type="email"
@@ -841,7 +843,7 @@ export function Navbar() {
                         className={inputClass}
                         style={inputStyle}
                       />
-                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                      <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                     </div>
                     <FieldError name="email" />
                   </div>
@@ -851,14 +853,14 @@ export function Navbar() {
                   <button
                     onClick={handleForgotPassword}
                     disabled={isLoading || !!successMessage}
-                    className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                    className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     style={btnStyle}
                   >
                     {isLoading ? 'SENDING...' : 'SEND RESET LINK'}
                   </button>
 
                   <div className="text-center">
-                    <button onClick={() => switchView('login')} className="text-purple-600 font-semibold hover:text-purple-700 transition-all text-sm" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
+                    <button onClick={() => switchView('login')} className="text-brand-blue font-semibold hover:text-brand-blue transition-all text-sm" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
                       ← Back to Login
                     </button>
                   </div>

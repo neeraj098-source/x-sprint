@@ -91,12 +91,12 @@ export function VideoPlayer({
 
       {isFreePreview && videoEnded && (
         <div className="absolute inset-0 bg-black/80 flex items-center justify-center z-20 animate-fade-in">
-          <div className="bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-2xl border border-purple-200 flex flex-col items-center gap-6 max-w-md text-center">
+          <div className="bg-white/95 backdrop-blur-sm p-8 rounded-2xl shadow-2xl border border-brand-blue/30 flex flex-col items-center gap-6 max-w-md text-center">
             <div>
-              <p className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>Preview Completed</p>
-              <p className="text-base text-gray-600" style={{ fontFamily: "'Poppins', sans-serif" }}>Enroll now to access all 15 days of content, quizzes, and your certificate!</p>
+              <p className="text-2xl font-bold text-black mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>Preview Completed</p>
+              <p className="text-base text-black" style={{ fontFamily: "'Poppins', sans-serif" }}>Enroll now to access all 15 days of content, quizzes, and your certificate!</p>
             </div>
-            <a href="/pricing" className="px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl text-lg font-semibold hover:shadow-lg hover:scale-105 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            <a href="/pricing" className="px-8 py-3 bg-brand-blue text-white rounded-xl text-lg font-semibold hover:shadow-lg hover:scale-105 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
               Enroll Now
             </a>
           </div>

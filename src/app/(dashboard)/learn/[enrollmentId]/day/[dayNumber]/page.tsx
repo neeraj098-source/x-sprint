@@ -87,8 +87,8 @@ export default function LearnDayPage() {
     return (
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
-          <p className="text-gray-500" style={{ ...poppins, fontWeight: 500 }}>Loading Day {dayNumber}…</p>
+          <Loader2 className="w-10 h-10 text-brand-blue animate-spin" />
+          <p className="text-black" style={{ ...poppins, fontWeight: 500 }}>Loading Day {dayNumber}…</p>
         </div>
       </div>
     );
@@ -99,9 +99,9 @@ export default function LearnDayPage() {
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="flex flex-col items-center gap-4 text-center max-w-md">
           <AlertCircle className="w-12 h-12 text-red-400" />
-          <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Can't Access This Day</h2>
-          <p className="text-gray-500" style={{ ...poppins, fontSize: '15px' }}>{error || 'Content not found'}</p>
-          <Link href="/dashboard" className="px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all" style={{ ...poppins, fontWeight: 600 }}>
+          <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Can't Access This Day</h2>
+          <p className="text-black" style={{ ...poppins, fontSize: '15px' }}>{error || 'Content not found'}</p>
+          <Link href="/dashboard" className="px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all" style={{ ...poppins, fontWeight: 600 }}>
             Back to Dashboard
           </Link>
         </div>
@@ -130,7 +130,7 @@ export default function LearnDayPage() {
       )}
 
       <aside className={`
-        fixed top-20 left-0 h-[calc(100vh-80px)] w-64 bg-white border-r border-gray-100 shadow-lg z-40
+        fixed top-20 left-0 h-[calc(100vh-80px)] w-64 bg-white border-r border-brand-blue/20 shadow-lg z-40
         transition-transform duration-300 overflow-y-auto
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0 lg:shadow-none
@@ -138,13 +138,13 @@ export default function LearnDayPage() {
         <div className="p-4">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 text-sm mb-5 transition-colors"
+            className="inline-flex items-center gap-2 text-black hover:text-brand-blue text-sm mb-5 transition-colors"
             style={{ ...poppins, fontWeight: 500 }}
           >
             <ArrowLeft className="w-4 h-4" /> Dashboard
           </Link>
 
-          <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3" style={poppins}>
+          <h3 className="text-xs font-bold text-black uppercase tracking-widest mb-3" style={poppins}>
             Course Progress
           </h3>
 
@@ -158,16 +158,16 @@ export default function LearnDayPage() {
                   onClick={() => !isLocked && navigateDay(d.dayNumber)}
                   disabled={isLocked}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${isCurrent
-                      ? 'bg-linear-to-r from-purple-600 to-blue-600 text-white shadow-md'
+                      ? 'bg-brand-blue text-white shadow-md'
                       : isLocked
-                        ? 'text-gray-300 cursor-not-allowed'
-                        : 'text-gray-700 hover:bg-purple-50 hover:text-purple-700'
+                        ? 'text-black cursor-not-allowed'
+                        : 'text-black hover:bg-brand-blue/5 hover:text-brand-blue'
                     }`}
                 >
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${isCurrent ? 'bg-white/20 text-white'
                       : d.isCompleted ? 'bg-green-100 text-green-600'
-                        : isLocked ? 'bg-gray-100 text-gray-300'
-                          : 'bg-purple-100 text-purple-600'
+                        : isLocked ? 'bg-white text-black'
+                          : 'bg-brand-blue text-brand-blue'
                     }`}>
                     {d.isCompleted && !isCurrent ? (
                       <CheckCircle2 className="w-4 h-4" />
@@ -190,10 +190,10 @@ export default function LearnDayPage() {
 
           {/* Submit Project link after final day */}
           {sidebarDays.find(d => d.dayNumber === totalDays)?.quizPassed && (
-            <div className="mt-4 pt-4 border-t border-gray-100">
+            <div className="mt-4 pt-4 border-t border-brand-blue/20">
               <Link
                 href={`/dashboard/submit?enrollmentId=${enrollmentId}`}
-                className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-purple-50 text-purple-700 text-xs hover:bg-purple-100 transition-colors"
+                className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-brand-blue/5 text-brand-blue text-xs hover:bg-brand-blue transition-colors"
                 style={{ ...poppins, fontWeight: 600 }}
               >
                 <ArrowRight className="w-4 h-4" /> Submit Project
@@ -207,7 +207,7 @@ export default function LearnDayPage() {
       <div className="flex-1 lg:ml-64 min-w-0">
 
         {/* Top Banner */}
-        <div className="bg-linear-to-r from-purple-600 to-blue-600 text-white">
+        <div className="bg-brand-blue text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex items-center gap-4">
             {/* Mobile menu toggle */}
             <button
@@ -240,21 +240,21 @@ export default function LearnDayPage() {
           {day.videoUrl && <VideoPlayer videoUrl={day.videoUrl} title={day.title} />}
 
           {/* Lesson Content */}
-          <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm">
-            <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-              <BookOpen className="w-5 h-5 text-purple-600" /> Lesson Content
+          <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm">
+            <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+              <BookOpen className="w-5 h-5 text-brand-blue" /> Lesson Content
             </h2>
-            <div className="text-gray-600 leading-relaxed prose prose-sm max-w-none" style={{ ...poppins, fontSize: '15px', lineHeight: 1.85 }}>
+            <div className="text-black leading-relaxed prose prose-sm max-w-none" style={{ ...poppins, fontSize: '15px', lineHeight: 1.85 }}>
               {day.content || day.description}
             </div>
           </div>
 
           {day.transcriptText && (
-            <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+            <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm">
+              <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
                 <FileText className="w-5 h-5 text-emerald-600" /> Transcript
               </h2>
-              <pre className="whitespace-pre-wrap text-gray-600 leading-relaxed text-sm" style={{ ...poppins, lineHeight: 1.85 }}>
+              <pre className="whitespace-pre-wrap text-black leading-relaxed text-sm" style={{ ...poppins, lineHeight: 1.85 }}>
                 {day.transcriptText}
               </pre>
             </div>
@@ -263,7 +263,7 @@ export default function LearnDayPage() {
           {/* Downloadable Resources */}
           {day.resources && day.resources.length > 0 && (
             <div>
-              <h3 className="text-sm font-bold text-gray-500 mb-3 uppercase tracking-wider" style={poppins}>Downloads</h3>
+              <h3 className="text-sm font-bold text-black mb-3 uppercase tracking-wider" style={poppins}>Downloads</h3>
               <div className="space-y-2">
                 {day.resources.map((resource, idx) => (
                   <a
@@ -271,15 +271,15 @@ export default function LearnDayPage() {
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 hover:border-purple-300 hover:shadow-sm transition-all group"
+                    className="flex items-center gap-4 p-4 bg-white rounded-xl border border-brand-blue/20 hover:border-brand-blue/30 hover:shadow-sm transition-all group"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-purple-100 group-hover:bg-purple-200 flex items-center justify-center transition-colors">
-                      <Download className="w-5 h-5 text-purple-600" />
+                    <div className="w-10 h-10 rounded-xl bg-brand-blue group-hover:bg-brand-blue flex items-center justify-center transition-colors">
+                      <Download className="w-5 h-5 text-brand-blue" />
                     </div>
-                    <p className="text-sm font-semibold text-gray-800 group-hover:text-purple-700 transition-colors" style={poppins}>
+                    <p className="text-sm font-semibold text-black group-hover:text-brand-blue transition-colors" style={poppins}>
                       {resource.title}
                     </p>
-                    <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-purple-500 ml-auto transition-colors" />
+                    <ArrowRight className="w-4 h-4 text-black group-hover:text-brand-blue ml-auto transition-colors" />
                   </a>
                 ))}
               </div>
@@ -287,16 +287,16 @@ export default function LearnDayPage() {
           )}
 
           {/* Quiz Section */}
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-              <HelpCircle className="w-5 h-5 text-purple-600" /> Day {day.dayNumber} Quiz
+          <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+            <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+              <HelpCircle className="w-5 h-5 text-brand-blue" /> Day {day.dayNumber} Quiz
             </h3>
 
             {day.isLocked ? (
               <div className="flex flex-col items-center text-center py-6">
-                <Lock className="w-12 h-12 text-gray-300 mb-3" />
-                <p className="text-gray-600 font-semibold" style={poppins}>Complete Previous Day First</p>
-                <p className="text-sm text-gray-500 mt-1" style={poppins}>
+                <Lock className="w-12 h-12 text-black mb-3" />
+                <p className="text-black font-semibold" style={poppins}>Complete Previous Day First</p>
+                <p className="text-sm text-black mt-1" style={poppins}>
                   Pass the quiz for Day {day.dayNumber - 1} to unlock this content.
                 </p>
               </div>
@@ -307,7 +307,7 @@ export default function LearnDayPage() {
                 {dayNumber < totalDays && (
                   <button
                     onClick={() => navigateDay(dayNumber + 1)}
-                    className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-50 text-purple-700 text-sm hover:bg-purple-100 transition-colors"
+                    className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue/5 text-brand-blue text-sm hover:bg-brand-blue transition-colors"
                     style={{ ...poppins, fontWeight: 600 }}
                   >
                     Continue to Day {dayNumber + 1} <ArrowRight className="w-4 h-4" />
@@ -316,7 +316,7 @@ export default function LearnDayPage() {
                 {dayNumber === totalDays && (
                   <Link
                     href={`/dashboard/submit?enrollmentId=${enrollmentId}`}
-                    className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm hover:shadow-lg transition-all"
+                    className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue text-white text-sm hover:shadow-lg transition-all"
                     style={{ ...poppins, fontWeight: 600 }}
                   >
                     Submit Your Project <ArrowRight className="w-4 h-4" />
@@ -325,14 +325,14 @@ export default function LearnDayPage() {
               </div>
             ) : (
               <div className="flex flex-col items-center text-center py-6">
-                <HelpCircle className="w-12 h-12 text-purple-300 mb-3" />
-                <p className="text-gray-700 font-semibold mb-1" style={{ ...poppins, fontWeight: 600 }}>Ready to test your knowledge?</p>
-                <p className="text-sm text-gray-500 mb-5" style={poppins}>
+                <HelpCircle className="w-12 h-12 text-brand-blue mb-3" />
+                <p className="text-black font-semibold mb-1" style={{ ...poppins, fontWeight: 600 }}>Ready to test your knowledge?</p>
+                <p className="text-sm text-black mb-5" style={poppins}>
                   Pass with ≥ 4/5 to unlock Day {dayNumber < totalDays ? dayNumber + 1 : 'submission'}.
                 </p>
                 <Link
                   href={`/quiz/${dayNumber}?enrollmentId=${enrollmentId}`}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all hover:scale-[1.02] active:scale-95"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all hover:scale-[1.02] active:scale-95"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   <HelpCircle className="w-4 h-4" /> Start Quiz
@@ -346,7 +346,7 @@ export default function LearnDayPage() {
             {dayNumber > 1 && (
               <button
                 onClick={() => navigateDay(dayNumber - 1)}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 text-sm transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-brand-blue/20 text-black hover:bg-white text-sm transition-colors"
                 style={{ ...poppins, fontWeight: 500 }}
               >
                 <ArrowLeft className="w-4 h-4" /> Day {dayNumber - 1}
@@ -357,8 +357,8 @@ export default function LearnDayPage() {
                 onClick={() => navigateDay(dayNumber + 1)}
                 disabled={!day.quiz.passed && dayNumber < totalDays}
                 className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm transition-all ${day.quiz.passed
-                    ? 'bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-md'
-                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    ? 'bg-brand-blue text-white hover:shadow-md'
+                    : 'bg-white text-black cursor-not-allowed'
                   }`}
                 style={{ ...poppins, fontWeight: 600 }}
               >

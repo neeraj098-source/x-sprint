@@ -44,7 +44,7 @@ function MiniBarChart({ data, color, valueKey }: {
 }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-48 text-gray-400" style={poppins}>
+      <div className="flex items-center justify-center h-48 text-black" style={poppins}>
         <p className="text-sm">No data available yet</p>
       </div>
     );
@@ -56,7 +56,7 @@ function MiniBarChart({ data, color, valueKey }: {
   return (
     <div className="relative h-48">
       {/* Y-axis labels */}
-      <div className="absolute left-0 top-0 bottom-6 w-10 flex flex-col justify-between text-[10px] text-gray-400" style={poppins}>
+      <div className="absolute left-0 top-0 bottom-6 w-10 flex flex-col justify-between text-[10px] text-black" style={poppins}>
         <span>₹{maxVal.toLocaleString()}</span>
         <span>₹{Math.round(maxVal / 2).toLocaleString()}</span>
         <span>₹0</span>
@@ -74,7 +74,7 @@ function MiniBarChart({ data, color, valueKey }: {
                 title={`${dateStr}: ₹${values[i].toLocaleString()}`}
               />
               {/* Tooltip */}
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 pointer-events-none">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 pointer-events-none">
                 {dateStr}: ₹{values[i].toLocaleString()}
               </div>
             </div>
@@ -82,7 +82,7 @@ function MiniBarChart({ data, color, valueKey }: {
         })}
       </div>
       {/* X-axis labels */}
-      <div className="ml-12 flex justify-between text-[9px] text-gray-400" style={poppins}>
+      <div className="ml-12 flex justify-between text-[9px] text-black" style={poppins}>
         {data.length > 0 && <span>{new Date(data[0].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>}
         {data.length > 1 && <span>{new Date(data[data.length - 1].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>}
       </div>
@@ -97,7 +97,7 @@ function MiniLineChart({ data, color, valueKey }: {
 }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-48 text-gray-400" style={poppins}>
+      <div className="flex items-center justify-center h-48 text-black" style={poppins}>
         <p className="text-sm">No data available yet</p>
       </div>
     );
@@ -123,7 +123,7 @@ function MiniLineChart({ data, color, valueKey }: {
 
   return (
     <div className="relative h-48">
-      <div className="absolute left-0 top-0 bottom-6 w-8 flex flex-col justify-between text-[10px] text-gray-400" style={poppins}>
+      <div className="absolute left-0 top-0 bottom-6 w-8 flex flex-col justify-between text-[10px] text-black" style={poppins}>
         <span>{maxVal}</span>
         <span>{Math.round(maxVal / 2)}</span>
         <span>0</span>
@@ -144,7 +144,7 @@ function MiniLineChart({ data, color, valueKey }: {
           })}
         </svg>
       </div>
-      <div className="ml-10 flex justify-between text-[9px] text-gray-400" style={poppins}>
+      <div className="ml-10 flex justify-between text-[9px] text-black" style={poppins}>
         {data.length > 0 && <span>{new Date(data[0].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>}
         {data.length > 1 && <span>{new Date(data[data.length - 1].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>}
       </div>
@@ -156,28 +156,28 @@ function MiniLineChart({ data, color, valueKey }: {
 function DashboardSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="h-8 w-48 bg-gray-200 rounded-lg mb-2" />
-      <div className="h-4 w-72 bg-gray-100 rounded mb-8" />
+      <div className="h-8 w-48 bg-white rounded-lg mb-2" />
+      <div className="h-4 w-72 bg-white rounded mb-8" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100">
+          <div key={i} className="bg-white rounded-2xl p-6 border border-brand-blue/20">
             <div className="flex justify-between mb-4">
-              <div className="w-12 h-12 bg-gray-200 rounded-xl" />
-              <div className="w-16 h-6 bg-gray-100 rounded-full" />
+              <div className="w-12 h-12 bg-white rounded-xl" />
+              <div className="w-16 h-6 bg-white rounded-full" />
             </div>
-            <div className="h-8 w-24 bg-gray-200 rounded mb-2" />
-            <div className="h-4 w-32 bg-gray-100 rounded" />
+            <div className="h-8 w-24 bg-white rounded mb-2" />
+            <div className="h-4 w-32 bg-white rounded" />
           </div>
         ))}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        {[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-white rounded-2xl border border-gray-100" />)}
+        {[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-white rounded-2xl border border-brand-blue/20" />)}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {[...Array(2)].map((_, i) => <div key={i} className="h-72 bg-white rounded-2xl border border-gray-100" />)}
+        {[...Array(2)].map((_, i) => <div key={i} className="h-72 bg-white rounded-2xl border border-brand-blue/20" />)}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {[...Array(2)].map((_, i) => <div key={i} className="h-64 bg-white rounded-2xl border border-gray-100" />)}
+        {[...Array(2)].map((_, i) => <div key={i} className="h-64 bg-white rounded-2xl border border-brand-blue/20" />)}
       </div>
     </div>
   );
@@ -231,10 +231,10 @@ export default function AdminDashboardPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertCircle className="w-12 h-12 text-red-400 mx-auto mb-4" />
-          <p className="text-gray-600" style={poppins}>{error}</p>
+          <p className="text-black" style={poppins}>{error}</p>
           <button
             onClick={() => { setError(null); setLoading(true); window.location.reload(); }}
-            className="mt-4 px-4 py-2 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors"
+            className="mt-4 px-4 py-2 bg-brand-blue text-white rounded-xl hover:bg-brand-blue transition-colors"
             style={poppins}
           >
             Retry
@@ -260,8 +260,8 @@ export default function AdminDashboardPage() {
       value: kpis?.totalEnrollments?.toLocaleString() || '0',
       subtext: `${kpis?.paidEnrollments || 0} paid`,
       positive: true,
-      gradient: 'from-purple-500 to-pink-500',
-      bg: 'bg-purple-50',
+      gradient: 'from-brand-blue to-pink-500',
+      bg: 'bg-brand-blue/5',
     },
     {
       icon: DollarSign,
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
 
   const statusColors: Record<string, string> = {
     pending: 'bg-yellow-100 text-yellow-700',
-    under_review: 'bg-blue-100 text-blue-700',
+    under_review: 'bg-blue-100 text-brand-blue',
     approved: 'bg-green-100 text-green-700',
     rejected: 'bg-red-100 text-red-700',
   };
@@ -339,10 +339,10 @@ export default function AdminDashboardPage() {
       <div className="mb-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+            <h1 className="text-2xl md:text-3xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
               Admin Dashboard
             </h1>
-            <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>
+            <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>
               Overview of your platform performance
             </p>
           </div>
@@ -362,20 +362,20 @@ export default function AdminDashboardPage() {
         {statCards.map((card, i) => {
           const Icon = card.icon;
           return (
-            <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+            <div key={i} className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-center justify-between mb-4">
                 <div className={`w-12 h-12 rounded-xl bg-linear-to-br ${card.gradient} flex items-center justify-center`}>
                   <Icon className="w-6 h-6 text-white" />
                 </div>
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 ${card.positive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`} style={poppins}>
+                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 ${card.positive ? 'bg-green-100 text-green-700' : 'bg-white text-black'}`} style={poppins}>
                   {card.positive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                   {card.subtext}
                 </span>
               </div>
-              <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+              <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                 {card.value}
               </p>
-              <p className="text-sm text-gray-500 mt-1" style={poppins}>{card.label}</p>
+              <p className="text-sm text-black mt-1" style={poppins}>{card.label}</p>
             </div>
           );
         })}
@@ -383,39 +383,39 @@ export default function AdminDashboardPage() {
 
       {/* Quick Stats Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-xl p-4 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center gap-3">
-            <GraduationCap className="w-5 h-5 text-purple-600" />
+            <GraduationCap className="w-5 h-5 text-brand-blue" />
             <div>
-              <p className="text-xs text-gray-500" style={poppins}>Courses</p>
-              <p className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>{kpis?.totalCourses || 0}</p>
+              <p className="text-xs text-black" style={poppins}>Courses</p>
+              <p className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>{kpis?.totalCourses || 0}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-xl p-4 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center gap-3">
             <Award className="w-5 h-5 text-emerald-600" />
             <div>
-              <p className="text-xs text-gray-500" style={poppins}>Paid Enrollments</p>
-              <p className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>{kpis?.paidEnrollments || 0}</p>
+              <p className="text-xs text-black" style={poppins}>Paid Enrollments</p>
+              <p className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>{kpis?.paidEnrollments || 0}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-xl p-4 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center gap-3">
-            <UserPlus className="w-5 h-5 text-blue-600" />
+            <UserPlus className="w-5 h-5 text-brand-blue" />
             <div>
-              <p className="text-xs text-gray-500" style={poppins}>Users Today</p>
-              <p className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>{kpis?.newUsersToday || 0}</p>
+              <p className="text-xs text-black" style={poppins}>Users Today</p>
+              <p className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>{kpis?.newUsersToday || 0}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-xl p-4 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center gap-3">
             <Clock className="w-5 h-5 text-orange-600" />
             <div>
-              <p className="text-xs text-gray-500" style={poppins}>Users This Month</p>
-              <p className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>{kpis?.newUsersMonth || 0}</p>
+              <p className="text-xs text-black" style={poppins}>Users This Month</p>
+              <p className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>{kpis?.newUsersMonth || 0}</p>
             </div>
           </div>
         </div>
@@ -429,20 +429,20 @@ export default function AdminDashboardPage() {
             <Link
               key={i}
               href={card.href}
-              className={`bg-white rounded-2xl p-6 border ${card.value > 0 ? card.borderColor : 'border-gray-100'} shadow-sm hover:shadow-md transition-all flex items-center justify-between group`}
+              className={`bg-white rounded-2xl p-6 border ${card.value > 0 ? card.borderColor : 'border-brand-blue/20'} shadow-sm hover:shadow-md transition-all flex items-center justify-between group`}
             >
               <div className="flex items-center gap-4">
                 <div className={`w-12 h-12 rounded-xl ${card.iconBg} flex items-center justify-center`}>
                   <Icon className={`w-6 h-6 ${card.iconColor}`} />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+                  <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                     {card.value}
                   </p>
-                  <p className="text-sm text-gray-500" style={poppins}>{card.label}</p>
+                  <p className="text-sm text-black" style={poppins}>{card.label}</p>
                 </div>
               </div>
-              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="w-5 h-5 text-black group-hover:text-brand-blue group-hover:translate-x-1 transition-all" />
             </Link>
           );
         })}
@@ -451,20 +451,20 @@ export default function AdminDashboardPage() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Revenue Chart */}
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>
+              <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>
                 Revenue
               </h2>
-              <p className="text-xs text-gray-500 mt-0.5" style={poppins}>Daily revenue trend</p>
+              <p className="text-xs text-black mt-0.5" style={poppins}>Daily revenue trend</p>
             </div>
-            <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+            <div className="flex gap-1 bg-white rounded-lg p-1">
               {[7, 14, 30].map(d => (
                 <button
                   key={d}
                   onClick={() => setChartDays(d)}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${chartDays === d ? 'bg-white text-purple-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${chartDays === d ? 'bg-white text-brand-blue shadow-sm' : 'text-black hover:text-black'}`}
                   style={poppins}
                 >
                   {d}d
@@ -476,18 +476,18 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Signups Chart */}
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>
+              <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>
                 User Signups
               </h2>
-              <p className="text-xs text-gray-500 mt-0.5" style={poppins}>New registrations trend</p>
+              <p className="text-xs text-black mt-0.5" style={poppins}>New registrations trend</p>
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-                <span className="text-xs text-gray-500" style={poppins}>New Users</span>
+                <span className="text-xs text-black" style={poppins}>New Users</span>
               </div>
             </div>
           </div>
@@ -498,39 +498,39 @@ export default function AdminDashboardPage() {
       {/* Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Enrollments */}
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-purple-600" />
+              <div className="w-8 h-8 rounded-lg bg-brand-blue flex items-center justify-center">
+                <BookOpen className="w-4 h-4 text-brand-blue" />
               </div>
-              <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>
+              <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>
                 Recent Enrollments
               </h2>
             </div>
-            <Link href="/admin/courses" className="text-sm text-purple-600 hover:underline font-medium" style={poppins}>
+            <Link href="/admin/courses" className="text-sm text-brand-blue hover:underline font-medium" style={poppins}>
               View All
             </Link>
           </div>
 
           {recentEnrollments.length === 0 ? (
             <div className="text-center py-8">
-              <BookOpen className="w-10 h-10 text-gray-200 mx-auto mb-3" />
-              <p className="text-gray-400 text-sm" style={poppins}>No recent enrollments</p>
+              <BookOpen className="w-10 h-10 text-black mx-auto mb-3" />
+              <p className="text-black text-sm" style={poppins}>No recent enrollments</p>
             </div>
           ) : (
             <div className="space-y-1">
               {recentEnrollments.slice(0, 5).map((enrollment: any, i: number) => (
-                <div key={enrollment.id || i} className="flex items-center justify-between py-3 px-3 -mx-3 rounded-xl hover:bg-gray-50 transition-colors">
+                <div key={enrollment.id || i} className="flex items-center justify-between py-3 px-3 -mx-3 rounded-xl hover:bg-white transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-linear-to-br bg-brand-blue flex items-center justify-center text-white text-sm font-bold shrink-0">
                       {getEnrollmentUserName(enrollment).charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 truncate" style={poppins}>
+                      <p className="text-sm font-semibold text-black truncate" style={poppins}>
                         {getEnrollmentUserName(enrollment)}
                       </p>
-                      <p className="text-xs text-gray-500 truncate" style={poppins}>
+                      <p className="text-xs text-black truncate" style={poppins}>
                         {getEnrollmentCourseName(enrollment)}
                       </p>
                     </div>
@@ -539,7 +539,7 @@ export default function AdminDashboardPage() {
                     <p className="text-sm font-bold text-green-600" style={poppins}>
                       ₹{getEnrollmentAmount(enrollment).toLocaleString()}
                     </p>
-                    <p className="text-xs text-gray-400" style={poppins}>
+                    <p className="text-xs text-black" style={poppins}>
                       {getEnrollmentDate(enrollment) ? new Date(getEnrollmentDate(enrollment)).toLocaleDateString() : '—'}
                     </p>
                   </div>
@@ -550,55 +550,55 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Submissions */}
-        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-                <FileCheck className="w-4 h-4 text-blue-600" />
+                <FileCheck className="w-4 h-4 text-brand-blue" />
               </div>
-              <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>
+              <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>
                 Recent Submissions
               </h2>
             </div>
-            <Link href="/admin/submissions" className="text-sm text-purple-600 hover:underline font-medium" style={poppins}>
+            <Link href="/admin/submissions" className="text-sm text-brand-blue hover:underline font-medium" style={poppins}>
               View All
             </Link>
           </div>
 
           {recentSubmissions.length === 0 ? (
             <div className="text-center py-8">
-              <FileCheck className="w-10 h-10 text-gray-200 mx-auto mb-3" />
-              <p className="text-gray-400 text-sm" style={poppins}>No recent submissions</p>
+              <FileCheck className="w-10 h-10 text-black mx-auto mb-3" />
+              <p className="text-black text-sm" style={poppins}>No recent submissions</p>
             </div>
           ) : (
             <div className="space-y-1">
               {recentSubmissions.slice(0, 5).map((submission: any, i: number) => {
                 const status = getSubmissionStatus(submission);
                 return (
-                  <div key={submission.id || i} className="flex items-center justify-between py-3 px-3 -mx-3 rounded-xl hover:bg-gray-50 transition-colors">
+                  <div key={submission.id || i} className="flex items-center justify-between py-3 px-3 -mx-3 rounded-xl hover:bg-white transition-colors">
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                         status === 'pending' ? 'bg-yellow-100 text-yellow-600' :
                         status === 'approved' ? 'bg-green-100 text-green-600' :
                         status === 'rejected' ? 'bg-red-100 text-red-600' :
-                        'bg-blue-100 text-blue-600'
+                        'bg-blue-100 text-brand-blue'
                       }`}>
                         <FileCheck className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-gray-900 truncate" style={poppins}>
+                        <p className="text-sm font-semibold text-black truncate" style={poppins}>
                           {getSubmissionUserName(submission)}
                         </p>
-                        <p className="text-xs text-gray-500 truncate" style={poppins}>
+                        <p className="text-xs text-black truncate" style={poppins}>
                           {getSubmissionCourseName(submission)}
                         </p>
                       </div>
                     </div>
                     <div className="text-right shrink-0 ml-3">
-                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${statusColors[status] || 'bg-gray-100 text-gray-600'}`} style={poppins}>
+                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${statusColors[status] || 'bg-white text-black'}`} style={poppins}>
                         {status.replace(/_/g, ' ')}
                       </span>
-                      <p className="text-xs text-gray-400 mt-1" style={poppins}>
+                      <p className="text-xs text-black mt-1" style={poppins}>
                         {getSubmissionDate(submission) ? new Date(getSubmissionDate(submission)).toLocaleDateString() : '—'}
                       </p>
                     </div>

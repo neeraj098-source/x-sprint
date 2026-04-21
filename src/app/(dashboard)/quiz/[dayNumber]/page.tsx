@@ -163,8 +163,8 @@ export default function QuizPage() {
     return (
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
-          <p className="text-gray-500" style={{ ...poppins, fontWeight: 500 }}>Loading quiz…</p>
+          <Loader2 className="w-10 h-10 text-brand-blue animate-spin" />
+          <p className="text-black" style={{ ...poppins, fontWeight: 500 }}>Loading quiz…</p>
         </div>
       </div>
     );
@@ -175,13 +175,13 @@ export default function QuizPage() {
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="flex flex-col items-center gap-4 text-center max-w-md p-6">
           <AlertCircle className="w-12 h-12 text-red-400" />
-          <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+          <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
             Quiz Unavailable
           </h2>
-          <p className="text-gray-500" style={{ ...poppins, fontSize: '15px' }}>{error}</p>
+          <p className="text-black" style={{ ...poppins, fontSize: '15px' }}>{error}</p>
           <button
             onClick={() => router.back()}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all hover:scale-105"
+            className="px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all hover:scale-105"
             style={{ ...poppins, fontWeight: 600 }}
           >
             Go Back
@@ -194,7 +194,7 @@ export default function QuizPage() {
   if (result) {
     return (
       <div className="min-h-screen flex items-center justify-center pt-24 px-6">
-        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-gray-100 p-8 text-center">
+        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-brand-blue/20 p-8 text-center">
           {result.passed ? (
             <>
               <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
@@ -203,18 +203,18 @@ export default function QuizPage() {
               <h2 className="text-2xl font-bold text-green-700 mb-2" style={{ ...outfit, fontWeight: 800 }}>
                 Quiz Passed!
               </h2>
-              <p className="text-gray-500 mb-4" style={poppins}>
+              <p className="text-black mb-4" style={poppins}>
                 Score: {result.score} — {result.percentage}%
               </p>
               {result.nextDayUnlocked && (
-                <p className="text-purple-600 font-semibold mb-6" style={poppins}>
+                <p className="text-brand-blue font-semibold mb-6" style={poppins}>
                   Day {result.dayNumber + 1} has been unlocked!
                 </p>
               )}
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={() => router.push(`/learn/${enrollmentId}/day/${result.dayNumber}`)}
-                  className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm"
+                  className="px-5 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white text-sm"
                   style={{ ...poppins, fontWeight: 500 }}
                 >
                   <ArrowLeft className="w-4 h-4 inline mr-1" /> Back to Day {result.dayNumber}
@@ -222,7 +222,7 @@ export default function QuizPage() {
                 {result.nextDayUnlocked && (
                   <button
                     onClick={() => router.push(`/learn/${enrollmentId}/day/${result.dayNumber + 1}`)}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm hover:shadow-lg"
+                    className="px-5 py-2.5 rounded-xl bg-brand-blue text-white text-sm hover:shadow-lg"
                     style={{ ...poppins, fontWeight: 600 }}
                   >
                     Day {result.dayNumber + 1} <ArrowRight className="w-4 h-4 inline ml-1" />
@@ -238,10 +238,10 @@ export default function QuizPage() {
               <h2 className="text-2xl font-bold text-red-600 mb-2" style={{ ...outfit, fontWeight: 800 }}>
                 Not Quite!
               </h2>
-              <p className="text-gray-500 mb-2" style={poppins}>
+              <p className="text-black mb-2" style={poppins}>
                 Score: {result.score} — {result.percentage}%
               </p>
-              <p className="text-sm text-gray-400 mb-6" style={poppins}>
+              <p className="text-sm text-black mb-6" style={poppins}>
                 Attempt #{result.attemptNumber}
                 {result.cooldownUntil && (
                   <>
@@ -253,7 +253,7 @@ export default function QuizPage() {
               </p>
               <button
                 onClick={() => router.push(`/learn/${enrollmentId}/day/${result.dayNumber}`)}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
+                className="px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg"
                 style={{ ...poppins, fontWeight: 600 }}
               >
                 <ArrowLeft className="w-4 h-4 inline mr-1" /> Back to Lesson
@@ -276,16 +276,16 @@ export default function QuizPage() {
         <div className="mb-8">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 transition-colors text-sm mb-4"
+            className="inline-flex items-center gap-2 text-black hover:text-brand-blue transition-colors text-sm mb-4"
             style={{ ...poppins, fontWeight: 500 }}
           >
             <ArrowLeft className="w-4 h-4" /> Back to lesson
           </button>
 
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1" style={{ ...outfit, fontWeight: 800 }}>
+          <h1 className="text-2xl md:text-3xl font-bold text-black mb-1" style={{ ...outfit, fontWeight: 800 }}>
             Day {quiz.dayNumber} Quiz
           </h1>
-          <p className="text-gray-500" style={{ ...poppins, fontSize: '14px' }}>
+          <p className="text-black" style={{ ...poppins, fontSize: '14px' }}>
             {quiz.questions.length} question{quiz.questions.length !== 1 ? 's' : ''}
           </p>
         </div>
@@ -297,21 +297,21 @@ export default function QuizPage() {
               onClick={() => setCurrentQ(i)}
               className={`flex-1 h-2 rounded-full transition-all ${
                 i === currentQ
-                  ? 'bg-purple-600'
+                  ? 'bg-brand-blue'
                   : answers[quiz.questions[i].id] !== undefined
                     ? 'bg-green-400'
-                    : 'bg-gray-200'
+                    : 'bg-white'
               }`}
             />
           ))}
         </div>
 
-        <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm mb-6">
-          <p className="text-xs text-purple-600 font-semibold mb-3" style={poppins}>
+        <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm mb-6">
+          <p className="text-xs text-brand-blue font-semibold mb-3" style={poppins}>
             QUESTION {currentQ + 1} OF {quiz.questions.length}
           </p>
 
-          <h2 className="text-lg font-bold text-gray-900 mb-6" style={{ ...outfit, fontWeight: 700 }}>
+          <h2 className="text-lg font-bold text-black mb-6" style={{ ...outfit, fontWeight: 700 }}>
             {q.question}
           </h2>
 
@@ -324,13 +324,13 @@ export default function QuizPage() {
                   onClick={() => handleAnswer(q.id, i)}
                   className={`w-full text-left px-5 py-4 rounded-xl border-2 transition-all ${
                     isSelected
-                      ? 'border-purple-500 bg-purple-50 text-purple-900'
-                      : 'border-gray-100 bg-white text-gray-700 hover:border-purple-200 hover:bg-purple-50/50'
+                      ? 'border-brand-blue/30 bg-brand-blue/5 text-brand-blue'
+                      : 'border-brand-blue/20 bg-white text-black hover:border-brand-blue/30 hover:bg-brand-blue/5/50'
                   }`}
                   style={{ ...poppins, fontWeight: isSelected ? 600 : 400, fontSize: '15px' }}
                 >
                   <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-sm ${
-                    isSelected ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-500'
+                    isSelected ? 'bg-brand-blue text-white' : 'bg-white text-black'
                   }`} style={{ ...poppins, fontWeight: 700 }}>
                     {String.fromCharCode(65 + i)}
                   </span>
@@ -351,7 +351,7 @@ export default function QuizPage() {
           <button
             onClick={() => setCurrentQ(Math.max(0, currentQ - 1))}
             disabled={currentQ === 0}
-            className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white text-sm disabled:opacity-30 disabled:cursor-not-allowed"
             style={{ ...poppins, fontWeight: 500 }}
           >
             <ArrowLeft className="w-4 h-4 inline mr-1" /> Previous
@@ -360,7 +360,7 @@ export default function QuizPage() {
           {currentQ < quiz.questions.length - 1 ? (
             <button
               onClick={() => setCurrentQ(currentQ + 1)}
-              className="px-5 py-2.5 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100 text-sm"
+              className="px-5 py-2.5 rounded-xl bg-brand-blue/5 text-brand-blue hover:bg-brand-blue text-sm"
               style={{ ...poppins, fontWeight: 600 }}
             >
               Next <ArrowRight className="w-4 h-4 inline ml-1" />
@@ -369,7 +369,7 @@ export default function QuizPage() {
             <button
               onClick={handleSubmit}
               disabled={submitting || !allAnswered}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl bg-brand-blue text-white text-sm hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               style={{ ...poppins, fontWeight: 600 }}
             >
               {submitting ? (

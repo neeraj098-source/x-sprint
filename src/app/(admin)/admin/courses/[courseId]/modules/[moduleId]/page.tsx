@@ -228,10 +228,10 @@ export default function AdminModuleEditorPage({
   if (loading) {
     return (
       <div className="animate-pulse">
-        <div className="h-5 w-32 bg-gray-200 rounded mb-8" />
-        <div className="h-8 w-64 bg-gray-200 rounded mb-6" />
-        <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm space-y-4">
-          {[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-gray-100 rounded-xl" />)}
+        <div className="h-5 w-32 bg-white rounded mb-8" />
+        <div className="h-8 w-64 bg-white rounded mb-6" />
+        <div className="bg-white rounded-2xl p-8 border border-brand-blue/20 shadow-sm space-y-4">
+          {[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-white rounded-xl" />)}
         </div>
       </div>
     );
@@ -241,8 +241,8 @@ export default function AdminModuleEditorPage({
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-4">
         <AlertCircle className="w-12 h-12 text-red-400" />
-        <p className="text-gray-500" style={poppins}>Module not found</p>
-        <Link href={`/admin/courses/${courseId}`} className="text-purple-600 hover:underline text-sm" style={poppins}>Back to Course</Link>
+        <p className="text-black" style={poppins}>Module not found</p>
+        <Link href={`/admin/courses/${courseId}`} className="text-brand-blue hover:underline text-sm" style={poppins}>Back to Course</Link>
       </div>
     );
   }
@@ -258,31 +258,31 @@ export default function AdminModuleEditorPage({
         </div>
       )}
 
-      <Link href={`/admin/courses/${courseId}`} className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 text-sm mb-6 transition-colors" style={poppins}>
+      <Link href={`/admin/courses/${courseId}`} className="inline-flex items-center gap-2 text-black hover:text-brand-blue text-sm mb-6 transition-colors" style={poppins}>
         <ArrowLeft className="w-4 h-4" /> Back to {courseName || 'Course'}
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-bold shrink-0" style={outfit}>
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br bg-brand-blue flex items-center justify-center text-white font-bold shrink-0" style={outfit}>
               {module.dayNumber}
             </div>
-            <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+            <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
               {module.title || `Day ${module.dayNumber}`}
             </h1>
           </div>
-          <p className="text-gray-500 text-sm" style={poppins}>{courseName} · Day {module.dayNumber} of {courseTotalDays}</p>
+          <p className="text-black text-sm" style={poppins}>{courseName} · Day {module.dayNumber} of {courseTotalDays}</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        <div className="flex border-b border-gray-100 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
+        <div className="flex border-b border-brand-blue/20 overflow-x-auto">
           {TABS.map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-6 py-4 text-sm whitespace-nowrap border-b-2 transition-all ${tab === t ? 'border-purple-600 text-purple-700 bg-purple-50/50' : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'}`}
+              className={`px-6 py-4 text-sm whitespace-nowrap border-b-2 transition-all ${tab === t ? 'border-brand-blue/30 text-brand-blue bg-brand-blue/5/50' : 'border-transparent text-black hover:text-black hover:bg-white'}`}
               style={{ ...poppins, fontWeight: tab === t ? 600 : 400 }}
             >{t}</button>
           ))}
@@ -293,16 +293,16 @@ export default function AdminModuleEditorPage({
             <form onSubmit={handleSaveBasic} className="space-y-5 max-w-2xl">
               <div className="grid sm:grid-cols-3 gap-5">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5" style={poppins}>Day #</label>
+                  <label className="block text-sm font-semibold text-black mb-1.5" style={poppins}>Day #</label>
                   <input type="number" value={form.dayNumber} min={1} max={courseTotalDays}
                     onChange={e => { setForm(f => ({ ...f, dayNumber: parseInt(e.target.value) || 1 })); setDirty(true); }}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900" style={poppins} />
+                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black" style={poppins} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5" style={poppins}>Module Title</label>
+                  <label className="block text-sm font-semibold text-black mb-1.5" style={poppins}>Module Title</label>
                   <input type="text" value={form.title}
                     onChange={e => { setForm(f => ({ ...f, title: e.target.value })); setDirty(true); }}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900" style={poppins} />
+                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black" style={poppins} />
                 </div>
               </div>
 
@@ -312,26 +312,26 @@ export default function AdminModuleEditorPage({
                     type="checkbox"
                     checked={form.isFreePreview}
                     onChange={e => { setForm(f => ({ ...f, isFreePreview: e.target.checked })); setDirty(true); }}
-                    className="w-5 h-5 rounded accent-purple-600"
+                    className="w-5 h-5 rounded accent-brand-blue"
                   />
                   <div>
-                    <span className="text-sm font-semibold text-gray-700" style={poppins}>Free Preview</span>
-                    <p className="text-xs text-gray-500" style={poppins}>Students can access this module without enrolling</p>
+                    <span className="text-sm font-semibold text-black" style={poppins}>Free Preview</span>
+                    <p className="text-xs text-black" style={poppins}>Students can access this module without enrolling</p>
                   </div>
                 </label>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5" style={poppins}>Content (shown to students)</label>
+                <label className="block text-sm font-semibold text-black mb-1.5" style={poppins}>Content (shown to students)</label>
                 <textarea rows={6} value={form.contentText}
                   onChange={e => { setForm(f => ({ ...f, contentText: e.target.value })); setDirty(true); }}
                   placeholder="Instructions, reference material, or brief for this day…"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900 resize-none font-mono" style={poppins} />
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black resize-none font-mono" style={poppins} />
               </div>
 
               <div className="flex justify-end">
                 <button type="submit" disabled={saving || !dirty}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50 transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50 transition-all"
                   style={{ ...poppins, fontWeight: 600 }}>
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {saving ? 'Saving…' : 'Save Changes'}
@@ -345,14 +345,14 @@ export default function AdminModuleEditorPage({
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <Youtube className="w-5 h-5 text-red-500" />
-                  <label className="text-sm font-semibold text-gray-700" style={poppins}>YouTube Video URL</label>
+                  <label className="text-sm font-semibold text-black" style={poppins}>YouTube Video URL</label>
                 </div>
                 <input type="url" value={form.youtubeUrl}
                   onChange={e => { setForm(f => ({ ...f, youtubeUrl: e.target.value })); setDirty(true); }}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900" style={poppins} />
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black" style={poppins} />
                 {videoId && (
-                  <div className="mt-3 rounded-xl overflow-hidden border border-gray-200 max-w-md aspect-video bg-black">
+                  <div className="mt-3 rounded-xl overflow-hidden border border-brand-blue/20 max-w-md aspect-video bg-black">
                     <iframe
                       src={`https://www.youtube.com/embed/${videoId}`}
                       className="w-full h-full"
@@ -368,16 +368,16 @@ export default function AdminModuleEditorPage({
 
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <FileText className="w-5 h-5 text-blue-500" />
-                  <label className="text-sm font-semibold text-gray-700" style={poppins}>Notes PDF URL</label>
+                  <FileText className="w-5 h-5 text-brand-blue" />
+                  <label className="text-sm font-semibold text-black" style={poppins}>Notes PDF URL</label>
                 </div>
                 <input type="url" value={form.notesPdfUrl}
                   onChange={e => { setForm(f => ({ ...f, notesPdfUrl: e.target.value })); setDirty(true); }}
                   placeholder="https://example.com/notes.pdf"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900" style={poppins} />
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black" style={poppins} />
                 {form.notesPdfUrl && (
                   <a href={form.notesPdfUrl} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-purple-600 hover:underline mt-1" style={poppins}>
+                    className="inline-flex items-center gap-1 text-xs text-brand-blue hover:underline mt-1" style={poppins}>
                     Open PDF <span className="font-mono ml-1">{form.notesPdfUrl.substring(0, 40)}…</span>
                   </a>
                 )}
@@ -386,27 +386,27 @@ export default function AdminModuleEditorPage({
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <FileText className="w-5 h-5 text-emerald-500" />
-                  <label className="text-sm font-semibold text-gray-700" style={poppins}>Transcript Text</label>
+                  <label className="text-sm font-semibold text-black" style={poppins}>Transcript Text</label>
                 </div>
                 <textarea rows={8} value={form.transcriptText}
                   onChange={e => { setForm(f => ({ ...f, transcriptText: e.target.value })); setDirty(true); }}
                   placeholder="Plain-text transcript for this day's YouTube lesson..."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900 resize-y font-mono" style={poppins} />
-                <p className="text-xs text-gray-400 mt-1" style={poppins}>Stored separately from lesson content so students can read it cleanly.</p>
+                  className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black resize-y font-mono" style={poppins} />
+                <p className="text-xs text-black mt-1" style={poppins}>Stored separately from lesson content so students can read it cleanly.</p>
               </div>
 
               <div className="flex gap-3 items-center">
-                <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${form.youtubeUrl ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500'}`} style={poppins}>
+                <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${form.youtubeUrl ? 'bg-red-100 text-red-700' : 'bg-white text-black'}`} style={poppins}>
                   {form.youtubeUrl ? 'Video ✓' : 'No Video'}
                 </span>
-                <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${form.notesPdfUrl ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`} style={poppins}>
+                <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${form.notesPdfUrl ? 'bg-blue-100 text-brand-blue' : 'bg-white text-black'}`} style={poppins}>
                   {form.notesPdfUrl ? 'Notes ✓' : 'No Notes'}
                 </span>
               </div>
 
               <div className="flex justify-end">
                 <button type="submit" disabled={saving}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50 transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50 transition-all"
                   style={{ ...poppins, fontWeight: 600 }}>
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {saving ? 'Saving…' : 'Save Media & Transcript'}
@@ -419,11 +419,11 @@ export default function AdminModuleEditorPage({
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-gray-700" style={poppins}>5 Questions · 4 Options each</p>
-                  <p className="text-xs text-gray-500" style={poppins}>Exactly 1 correct answer per question · Click the circle to mark correct</p>
+                  <p className="text-sm font-semibold text-black" style={poppins}>5 Questions · 4 Options each</p>
+                  <p className="text-xs text-black" style={poppins}>Exactly 1 correct answer per question · Click the circle to mark correct</p>
                 </div>
                 <button onClick={handleSaveQuiz} disabled={saving}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50 transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50 transition-all"
                   style={{ ...poppins, fontWeight: 600 }}>
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Save Quiz
@@ -432,15 +432,15 @@ export default function AdminModuleEditorPage({
 
               <div className="space-y-5">
                 {quizQuestions.map((q, qi) => (
-                  <div key={qi} className="bg-gray-50 rounded-2xl border border-gray-100 p-5 space-y-3">
+                  <div key={qi} className="bg-white rounded-2xl border border-brand-blue/20 p-5 space-y-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-purple-600 text-white text-xs font-bold flex items-center justify-center shrink-0" style={outfit}>
+                      <span className="w-7 h-7 rounded-lg bg-brand-blue text-white text-xs font-bold flex items-center justify-center shrink-0" style={outfit}>
                         {qi + 1}
                       </span>
                       <input type="text" value={q.question}
                         onChange={e => updateQuizQuestion(qi, 'question', 0, e.target.value)}
                         placeholder={`Question ${qi + 1}…`}
-                        className="flex-1 px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-sm text-gray-900" style={poppins} />
+                        className="flex-1 px-3 py-2 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-sm text-black" style={poppins} />
                     </div>
                     <div className="grid sm:grid-cols-2 gap-2">
                       {q.options.map((opt, oi) => (
@@ -448,14 +448,14 @@ export default function AdminModuleEditorPage({
                           <button
                             type="button"
                             onClick={() => setCorrectAnswer(qi, oi)}
-                            className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${opt.isCorrect ? 'border-green-500 bg-green-500 text-white' : 'border-gray-300 hover:border-purple-400'}`}
+                            className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${opt.isCorrect ? 'border-green-500 bg-green-500 text-white' : 'border-brand-blue/20 hover:border-brand-blue/30'}`}
                           >
                             {opt.isCorrect && <Check className="w-3 h-3" />}
                           </button>
                           <input type="text" value={opt.text}
                             onChange={e => updateQuizQuestion(qi, 'optionText', oi, e.target.value)}
                             placeholder={`Option ${['A', 'B', 'C', 'D'][oi]}…`}
-                            className={`flex-1 px-3 py-2 rounded-xl border outline-none text-sm ${opt.isCorrect ? 'border-green-300 bg-green-50 text-green-900' : 'border-gray-200 focus:ring-2 focus:ring-purple-500 text-gray-900'}`}
+                            className={`flex-1 px-3 py-2 rounded-xl border outline-none text-sm ${opt.isCorrect ? 'border-green-300 bg-green-50 text-green-900' : 'border-brand-blue/20 focus:ring-2 focus:ring-brand-blue text-black'}`}
                             style={poppins} />
                         </div>
                       ))}
@@ -466,7 +466,7 @@ export default function AdminModuleEditorPage({
 
               <div className="flex justify-end">
                 <button onClick={handleSaveQuiz} disabled={saving}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50 transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50 transition-all"
                   style={{ ...poppins, fontWeight: 600 }}>
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {saving ? 'Saving…' : 'Save Quiz'}

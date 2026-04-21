@@ -96,8 +96,8 @@ export default function AdminSubmissionsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Submissions</h1>
-        <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>Review and manage project submissions</p>
+        <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Submissions</h1>
+        <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>Review and manage project submissions</p>
       </div>
 
       {/* Stats */}
@@ -106,48 +106,48 @@ export default function AdminSubmissionsPage() {
           <button
             key={i}
             onClick={() => setStatusFilter(tab.value as any)}
-            className={`bg-white rounded-xl p-4 border ${statusFilter === tab.value ? 'border-purple-500 ring-2 ring-purple-100' : 'border-gray-100'} shadow-sm transition-all`}
+            className={`bg-white rounded-xl p-4 border ${statusFilter === tab.value ? 'border-brand-blue/30 ring-2 ring-brand-blue' : 'border-brand-blue/20'} shadow-sm transition-all`}
           >
-            <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>{tab.count}</p>
-            <p className="text-sm text-gray-500" style={poppins}>{tab.label}</p>
+            <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>{tab.count}</p>
+            <p className="text-sm text-black" style={poppins}>{tab.label}</p>
           </button>
         ))}
       </div>
 
       {/* Submissions List */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
           </div>
         ) : submissions.length === 0 ? (
           <div className="text-center py-12">
-            <FileCheck className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-400" style={poppins}>No submissions found</p>
+            <FileCheck className="w-12 h-12 text-black mx-auto mb-4" />
+            <p className="text-black" style={poppins}>No submissions found</p>
           </div>
         ) : (
           <div className="divide-y divide-gray-50">
             {submissions.map((submission) => (
-              <div key={submission.id} className="p-6 flex items-center justify-between hover:bg-gray-50">
+              <div key={submission.id} className="p-6 flex items-center justify-between hover:bg-white">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${submission.status === 'pending' ? 'bg-yellow-100 text-yellow-600' :
                       submission.status === 'approved' ? 'bg-green-100 text-green-600' :
                         submission.status === 'rejected' ? 'bg-red-100 text-red-600' :
-                          'bg-blue-100 text-blue-600'
+                          'bg-blue-100 text-brand-blue'
                     }`}>
                     <FileCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900" style={poppins}>{submission.userName}</p>
-                    <p className="text-sm text-gray-500" style={poppins}>{submission.courseName}</p>
-                    <p className="text-xs text-gray-400" style={poppins}>{submission.userEmail}</p>
+                    <p className="font-semibold text-black" style={poppins}>{submission.userName}</p>
+                    <p className="text-sm text-black" style={poppins}>{submission.courseName}</p>
+                    <p className="text-xs text-black" style={poppins}>{submission.userEmail}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${submission.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
                       submission.status === 'approved' ? 'bg-green-100 text-green-700' :
                         submission.status === 'rejected' ? 'bg-red-100 text-red-700' :
-                          'bg-blue-100 text-blue-700'
+                          'bg-blue-100 text-brand-blue'
                     }`} style={poppins}>
                     {submission.status.replace('_', ' ')}
                   </span>
@@ -172,9 +172,9 @@ export default function AdminSubmissionsPage() {
                     )}
                     <Link
                       href={`/admin/submissions/${submission.id}`}
-                      className="p-2 hover:bg-gray-100 rounded-lg inline-flex items-center"
+                      className="p-2 hover:bg-white rounded-lg inline-flex items-center"
                     >
-                      <Eye className="w-4 h-4 text-gray-600" />
+                      <Eye className="w-4 h-4 text-black" />
                     </Link>
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export default function AdminSubmissionsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6">
             <h2 className="text-xl font-bold mb-4" style={{ ...outfit, fontWeight: 800 }}>Reject Submission</h2>
-            <p className="text-gray-600 mb-4" style={poppins}>
+            <p className="text-black mb-4" style={poppins}>
               Please provide feedback for the student:
             </p>
             <textarea
@@ -197,13 +197,13 @@ export default function AdminSubmissionsPage() {
               onChange={(e) => setRejectNotes(e.target.value)}
               placeholder="Explain what needs to be fixed..."
               rows={4}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent"
               style={poppins}
             />
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => { setRejectModal(false); setRejectNotes(''); }}
-                className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-brand-blue/20 text-black"
                 style={poppins}
               >
                 Cancel

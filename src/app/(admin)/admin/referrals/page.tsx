@@ -49,50 +49,50 @@ export default function AdminReferralsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Referrals</h1>
-        <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>Track referral program performance</p>
+        <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Referrals</h1>
+        <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>Track referral program performance</p>
       </div>
 
       {/* Stats */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div className="bg-white rounded-xl p-6 border border-brand-blue/20 shadow-sm">
             <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
-              <Gift className="w-6 h-6 text-blue-600" />
+              <Gift className="w-6 h-6 text-brand-blue" />
             </div>
-            <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>{stats.totalReferrals}</p>
-            <p className="text-sm text-gray-500" style={poppins}>Total Referrals</p>
+            <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>{stats.totalReferrals}</p>
+            <p className="text-sm text-black" style={poppins}>Total Referrals</p>
           </div>
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div className="bg-white rounded-xl p-6 border border-brand-blue/20 shadow-sm">
             <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mb-4">
               <TrendingUp className="w-6 h-6 text-green-600" />
             </div>
-            <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>{stats.completedReferrals}</p>
-            <p className="text-sm text-gray-500" style={poppins}>Completed</p>
+            <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>{stats.completedReferrals}</p>
+            <p className="text-sm text-black" style={poppins}>Completed</p>
           </div>
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-4">
-              <TrendingUp className="w-6 h-6 text-purple-600" />
+          <div className="bg-white rounded-xl p-6 border border-brand-blue/20 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-brand-blue flex items-center justify-center mb-4">
+              <TrendingUp className="w-6 h-6 text-brand-blue" />
             </div>
-            <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>{stats.conversionRate}%</p>
-            <p className="text-sm text-gray-500" style={poppins}>Conversion Rate</p>
+            <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>{stats.conversionRate}%</p>
+            <p className="text-sm text-black" style={poppins}>Conversion Rate</p>
           </div>
-          <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div className="bg-white rounded-xl p-6 border border-brand-blue/20 shadow-sm">
             <div className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
               <DollarSign className="w-6 h-6 text-orange-600" />
             </div>
-            <p className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>₹{stats.totalPayouts}</p>
-            <p className="text-sm text-gray-500" style={poppins}>Total Payouts</p>
+            <p className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>₹{stats.totalPayouts}</p>
+            <p className="text-sm text-black" style={poppins}>Total Payouts</p>
           </div>
         </div>
       )}
 
       {/* Filter */}
-      <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6">
+      <div className="bg-white rounded-2xl p-4 border border-brand-blue/20 shadow-sm mb-6">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as any)}
-          className="px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue"
           style={poppins}
         >
           <option value="">All Status</option>
@@ -102,39 +102,39 @@ export default function AdminReferralsPage() {
       </div>
 
       {/* Referrals List */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
           </div>
         ) : referrals.length === 0 ? (
           <div className="text-center py-12">
-            <Gift className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <p className="text-gray-400" style={poppins}>No referrals found</p>
+            <Gift className="w-12 h-12 text-black mx-auto mb-4" />
+            <p className="text-black" style={poppins}>No referrals found</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-100">
+              <thead className="bg-white border-b border-brand-blue/20">
                 <tr>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Referrer</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Referee</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Bonus</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Status</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Created</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Converted</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Referrer</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Referee</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Bonus</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Status</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Created</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Converted</th>
                 </tr>
               </thead>
               <tbody>
                 {referrals.map((ref) => (
-                  <tr key={ref.id} className="border-b border-gray-50 hover:bg-gray-50">
+                  <tr key={ref.id} className="border-b border-brand-blue/20 hover:bg-white">
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-gray-900" style={poppins}>{ref.referrerName}</p>
-                      <p className="text-xs text-gray-500" style={poppins}>{ref.referrerEmail}</p>
+                      <p className="font-semibold text-black" style={poppins}>{ref.referrerName}</p>
+                      <p className="text-xs text-black" style={poppins}>{ref.referrerEmail}</p>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-gray-900" style={poppins}>{ref.refereeName}</p>
-                      <p className="text-xs text-gray-500" style={poppins}>{ref.refereeEmail}</p>
+                      <p className="font-semibold text-black" style={poppins}>{ref.refereeName}</p>
+                      <p className="text-xs text-black" style={poppins}>{ref.refereeEmail}</p>
                     </td>
                     <td className="px-6 py-4 font-bold text-green-600" style={poppins}>
                       ₹{ref.bonusAmount}
@@ -143,15 +143,15 @@ export default function AdminReferralsPage() {
                       <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
                         ref.status === 'completed' ? 'bg-green-100 text-green-700' :
                         ref.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
-                        'bg-gray-100 text-gray-700'
+                        'bg-white text-black'
                       }`} style={poppins}>
                         {ref.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-gray-500" style={poppins}>
+                    <td className="px-6 py-4 text-black" style={poppins}>
                       {new Date(ref.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 text-gray-500" style={poppins}>
+                    <td className="px-6 py-4 text-black" style={poppins}>
                       {ref.convertedAt ? new Date(ref.convertedAt).toLocaleDateString() : '-'}
                     </td>
                   </tr>

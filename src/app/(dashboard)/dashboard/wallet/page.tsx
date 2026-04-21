@@ -111,25 +111,25 @@ export default function WalletPage() {
     return (
       <div className="min-h-screen pt-24 pb-16 px-6">
         <div className="max-w-4xl mx-auto animate-pulse">
-          <div className="h-4 w-24 bg-gray-100 rounded mb-6" />
-          <div className="h-9 w-36 bg-gray-200 rounded-lg mb-8" />
+          <div className="h-4 w-24 bg-white rounded mb-6" />
+          <div className="h-9 w-36 bg-white rounded-lg mb-8" />
           {/* Balance hero skeleton */}
-          <div className="bg-gray-200 rounded-2xl h-36 mb-8" />
+          <div className="bg-white rounded-2xl h-36 mb-8" />
           {/* Content grid skeleton */}
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm space-y-4">
-              <div className="h-5 w-32 bg-gray-200 rounded" />
+            <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm space-y-4">
+              <div className="h-5 w-32 bg-white rounded" />
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="space-y-2">
-                  <div className="h-3.5 w-20 bg-gray-100 rounded" />
-                  <div className="h-11 bg-gray-100 rounded-xl" />
+                  <div className="h-3.5 w-20 bg-white rounded" />
+                  <div className="h-11 bg-white rounded-xl" />
                 </div>
               ))}
-              <div className="h-12 bg-gray-200 rounded-xl" />
+              <div className="h-12 bg-white rounded-xl" />
             </div>
             <div className="space-y-4">
-              <div className="bg-gray-100 rounded-2xl h-40" />
-              <div className="bg-white rounded-2xl p-5 border border-gray-100 h-20" />
+              <div className="bg-white rounded-2xl h-40" />
+              <div className="bg-white rounded-2xl p-5 border border-brand-blue/20 h-20" />
             </div>
           </div>
         </div>
@@ -142,8 +142,8 @@ export default function WalletPage() {
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="flex flex-col items-center gap-4 text-center max-w-md">
           <AlertCircle className="w-12 h-12 text-red-400" />
-          <p className="text-gray-500" style={poppins}>{error}</p>
-          <Link href="/" className="px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white" style={{ ...poppins, fontWeight: 600 }}>Back</Link>
+          <p className="text-black" style={poppins}>{error}</p>
+          <Link href="/" className="px-6 py-3 rounded-xl bg-brand-blue text-white" style={{ ...poppins, fontWeight: 600 }}>Back</Link>
         </div>
       </div>
     );
@@ -152,15 +152,15 @@ export default function WalletPage() {
   return (
     <div className="min-h-screen pt-24 pb-16 px-6">
       <div className="max-w-4xl mx-auto">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 text-sm mb-6" style={{ ...poppins, fontWeight: 500 }}>
+        <Link href="/dashboard" className="inline-flex items-center gap-2 text-black hover:text-brand-blue text-sm mb-6" style={{ ...poppins, fontWeight: 500 }}>
           <ArrowLeft className="w-4 h-4" /> My Learning
         </Link>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8" style={{ ...outfit, fontWeight: 800 }}>
+        <h1 className="text-3xl md:text-4xl font-bold text-black mb-8" style={{ ...outfit, fontWeight: 800 }}>
           My Wallet
         </h1>
 
-        <div className="bg-linear-to-r from-purple-600 to-blue-600 rounded-2xl p-8 text-white mb-8">
+        <div className="bg-brand-blue rounded-2xl p-8 text-white mb-8">
           <p className="text-white/70 text-sm mb-1" style={poppins}>Available Balance</p>
           <p className="text-4xl md:text-5xl" style={{ ...outfit, fontWeight: 800 }}>₹{(balance?.totalBalance ?? 0).toFixed(2)}</p>
           <div className="flex gap-6 mt-4">
@@ -202,15 +202,15 @@ export default function WalletPage() {
         )}
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-              <ArrowUpRight className="w-5 h-5 text-purple-600" /> Withdraw Funds
+          <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+            <h2 className="text-lg font-bold text-black mb-6 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+              <ArrowUpRight className="w-5 h-5 text-brand-blue" /> Withdraw Funds
             </h2>
 
             {balance?.hasPendingWithdrawal ? (
               <div className="text-center py-8">
                 <CheckCircle2 className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-                <p className="text-sm text-gray-600" style={poppins}>
+                <p className="text-sm text-black" style={poppins}>
                   A withdrawal request is already in progress. You can submit a new one once this is processed.
                 </p>
               </div>
@@ -218,7 +218,7 @@ export default function WalletPage() {
               <form onSubmit={handleWithdraw} className="space-y-5">
 
                 <div>
-                  <label className="block text-sm text-gray-700 mb-1.5" style={{ ...poppins, fontWeight: 600 }}>
+                  <label className="block text-sm text-black mb-1.5" style={{ ...poppins, fontWeight: 600 }}>
                     UPI ID
                   </label>
                   <input
@@ -227,13 +227,13 @@ export default function WalletPage() {
                     onChange={e => setUpiId(e.target.value)}
                     required
                     placeholder="yourname@upi"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm"
+                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none text-sm"
                     style={poppins}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-700 mb-1.5" style={{ ...poppins, fontWeight: 600 }}>
+                  <label className="block text-sm text-black mb-1.5" style={{ ...poppins, fontWeight: 600 }}>
                     Amount (₹)
                   </label>
                   <input
@@ -244,7 +244,7 @@ export default function WalletPage() {
                     min="100"
                     max={balance?.availableBalance ?? undefined}
                     placeholder="Min ₹100"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm"
+                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none text-sm"
                     style={poppins}
                   />
                 </div>
@@ -259,7 +259,7 @@ export default function WalletPage() {
                 <button
                   type="submit"
                   disabled={withdrawing || (balance?.availableBalance ?? 0) < 100}
-                  className="w-full py-3.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   {withdrawing ? (
@@ -273,11 +273,11 @@ export default function WalletPage() {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-purple-50 rounded-2xl p-6">
-              <h3 className="text-sm font-bold text-purple-900 mb-3" style={{ ...outfit, fontWeight: 700 }}>
+            <div className="bg-brand-blue/5 rounded-2xl p-6">
+              <h3 className="text-sm font-bold text-brand-blue mb-3" style={{ ...outfit, fontWeight: 700 }}>
                 How it works
               </h3>
-              <ul className="space-y-2.5 text-sm text-purple-700" style={poppins}>
+              <ul className="space-y-2.5 text-sm text-brand-blue" style={poppins}>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                   Earn ₹50 for each successful referral
@@ -299,14 +299,14 @@ export default function WalletPage() {
 
             <Link
               href="/dashboard/referrals"
-              className="block bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+              className="block bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-gray-900" style={poppins}>Earn more credits</p>
-                  <p className="text-xs text-gray-500 mt-0.5" style={poppins}>Share your referral code with friends</p>
+                  <p className="text-sm font-semibold text-black" style={poppins}>Earn more credits</p>
+                  <p className="text-xs text-black mt-0.5" style={poppins}>Share your referral code with friends</p>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-purple-600" />
+                <ArrowUpRight className="w-5 h-5 text-brand-blue" />
               </div>
             </Link>
           </div>
@@ -314,20 +314,20 @@ export default function WalletPage() {
 
         <div className="mt-8">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>
+            <h2 className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>
               Activity
             </h2>
             <div className="flex gap-2">
               <button
                 onClick={() => setShowWithdrawals(false)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${!showWithdrawals ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${!showWithdrawals ? 'bg-brand-blue text-white shadow-md' : 'bg-white text-black hover:bg-brand-blue/5 hover:text-brand-blue'}`}
                 style={poppins}
               >
                 Transactions
               </button>
               <button
                 onClick={() => setShowWithdrawals(true)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${showWithdrawals ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${showWithdrawals ? 'bg-brand-blue text-white shadow-md' : 'bg-white text-black hover:bg-brand-blue/5 hover:text-brand-blue'}`}
                 style={poppins}
               >
                 My Withdrawals ({withdrawals?.length || 0})
@@ -336,28 +336,28 @@ export default function WalletPage() {
           </div>
 
           {loading ? (
-            <div className="bg-white rounded-2xl border border-gray-100 p-8 flex items-center justify-center">
-              <Loader2 className="w-6 h-6 text-purple-600 animate-spin" />
+            <div className="bg-white rounded-2xl border border-brand-blue/20 p-8 flex items-center justify-center">
+              <Loader2 className="w-6 h-6 text-brand-blue animate-spin" />
             </div>
           ) : !showWithdrawals ? (
-            <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-brand-blue/20 overflow-hidden">
               {!transactions || transactions.length === 0 ? (
                 <div className="text-center py-10">
-                  <p className="text-gray-400" style={poppins}>No transactions yet</p>
+                  <p className="text-black" style={poppins}>No transactions yet</p>
                 </div>
               ) : (
                 transactions.map((tx, i) => (
-                  <div key={tx.id} className={`flex items-center justify-between p-4 ${i > 0 ? 'border-t border-gray-100' : ''}`}>
+                  <div key={tx.id} className={`flex items-center justify-between p-4 ${i > 0 ? 'border-t border-brand-blue/20' : ''}`}>
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tx.type === 'withdrawal' ? 'bg-red-100' : 'bg-green-100'
                         }`}>
                         <ArrowUpRight className={`w-5 h-5 ${tx.type === 'withdrawal' ? 'text-red-600' : 'text-green-600'}`} />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-gray-900" style={poppins}>
+                        <p className="text-sm font-semibold text-black" style={poppins}>
                           {txTypeLabels[tx.type] || tx.type}
                         </p>
-                        <p className="text-xs text-gray-500" style={poppins}>
+                        <p className="text-xs text-black" style={poppins}>
                           {new Date(tx.createdAt).toLocaleDateString()}
                         </p>
                       </div>
@@ -377,18 +377,18 @@ export default function WalletPage() {
               )}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-brand-blue/20 overflow-hidden">
               {!withdrawals || withdrawals.length === 0 ? (
                 <div className="text-center py-10">
-                  <CreditCard className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-                  <p className="text-gray-400" style={poppins}>No withdrawal requests yet</p>
+                  <CreditCard className="w-10 h-10 text-black mx-auto mb-3" />
+                  <p className="text-black" style={poppins}>No withdrawal requests yet</p>
                 </div>
               ) : (
                 <div className="divide-y divide-gray-50">
                   {withdrawals.map((w) => {
                     const statusConfig: Record<string, { bg: string; text: string; label: string }> = {
                       pending: { bg: 'bg-amber-50', text: 'text-amber-700', label: 'Pending' },
-                      processing: { bg: 'bg-blue-50', text: 'text-blue-700', label: 'Processing' },
+                      processing: { bg: 'bg-blue-50', text: 'text-brand-blue', label: 'Processing' },
                       completed: { bg: 'bg-green-50', text: 'text-green-700', label: 'Completed' },
                       rejected: { bg: 'bg-red-50', text: 'text-red-700', label: 'Rejected' },
                     };
@@ -397,10 +397,10 @@ export default function WalletPage() {
                       <div key={w.id} className="p-4">
                         <div className="flex items-start justify-between mb-3">
                           <div>
-                            <p className="text-lg font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+                            <p className="text-lg font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                               ₹{Number(w.amount).toFixed(2)}
                             </p>
-                            <p className="text-xs text-gray-500" style={poppins}>
+                            <p className="text-xs text-black" style={poppins}>
                               Requested on {new Date(w.requestedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </p>
                           </div>
@@ -409,20 +409,20 @@ export default function WalletPage() {
                           </span>
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-sm">
-                          <div className="bg-gray-50 rounded-lg p-2.5">
-                            <p className="text-xs text-gray-500 mb-0.5" style={poppins}>UPI ID</p>
-                            <p className="font-mono text-gray-800 text-xs" style={poppins}>{w.upiId || '—'}</p>
+                          <div className="bg-white rounded-lg p-2.5">
+                            <p className="text-xs text-black mb-0.5" style={poppins}>UPI ID</p>
+                            <p className="font-mono text-black text-xs" style={poppins}>{w.upiId || '—'}</p>
                           </div>
                           {w.transactionId && (
-                            <div className="bg-gray-50 rounded-lg p-2.5">
-                              <p className="text-xs text-gray-500 mb-0.5" style={poppins}>UTR / Transaction ID</p>
-                              <p className="font-mono text-gray-800 text-xs" style={poppins}>{w.transactionId}</p>
+                            <div className="bg-white rounded-lg p-2.5">
+                              <p className="text-xs text-black mb-0.5" style={poppins}>UTR / Transaction ID</p>
+                              <p className="font-mono text-black text-xs" style={poppins}>{w.transactionId}</p>
                             </div>
                           )}
                           {w.processedAt && (
-                            <div className="bg-gray-50 rounded-lg p-2.5">
-                              <p className="text-xs text-gray-500 mb-0.5" style={poppins}>Processed On</p>
-                              <p className="text-gray-800 text-xs" style={poppins}>{new Date(w.processedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                            <div className="bg-white rounded-lg p-2.5">
+                              <p className="text-xs text-black mb-0.5" style={poppins}>Processed On</p>
+                              <p className="text-black text-xs" style={poppins}>{new Date(w.processedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                             </div>
                           )}
                         </div>

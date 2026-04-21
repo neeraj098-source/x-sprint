@@ -33,17 +33,17 @@ const BRANCHES = ['Chemical', 'Civil', 'Mechanical', 'Electrical', 'ECE', 'CS_IT
 const branchColors: Record<string, string> = {
   Chemical: 'bg-pink-100 text-pink-700',
   Civil: 'bg-emerald-100 text-emerald-700',
-  Mechanical: 'bg-purple-100 text-purple-700',
-  Electrical: 'bg-blue-100 text-blue-700',
+  Mechanical: 'bg-brand-blue text-brand-blue',
+  Electrical: 'bg-blue-100 text-brand-blue',
   ECE: 'bg-red-100 text-red-700',
   'CS/IT': 'bg-green-100 text-green-700',
   'CS_IT': 'bg-green-100 text-green-700',
 };
 
 function getBranchColor(branch: string | undefined): string {
-  if (!branch) return 'bg-gray-100 text-gray-700';
+  if (!branch) return 'bg-white text-black';
   const normalized = branch.replace('_', '/');
-  return branchColors[normalized] || branchColors[branch] || 'bg-gray-100 text-gray-700';
+  return branchColors[normalized] || branchColors[branch] || 'bg-white text-black';
 }
 
 export default function CourseManager() {
@@ -238,12 +238,12 @@ export default function CourseManager() {
 
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Courses</h1>
-          <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>Manage your course catalog</p>
+          <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Courses</h1>
+          <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>Manage your course catalog</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all"
           style={{ ...poppins, fontWeight: 600 }}
         >
           <Plus className="w-4 h-4" /> Add Course
@@ -251,23 +251,23 @@ export default function CourseManager() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6">
+      <div className="bg-white rounded-2xl p-4 border border-brand-blue/20 shadow-sm mb-6">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
             <input
               type="text"
               placeholder="Search courses..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm text-gray-900 placeholder-gray-400"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm text-black placeholder-gray-400"
               style={poppins}
             />
           </div>
           <select
             value={branchFilter}
             onChange={(e) => setBranchFilter(e.target.value)}
-            className="px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm text-gray-900"
+            className="px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm text-black"
             style={poppins}
           >
             <option value="">All Branches</option>
@@ -278,7 +278,7 @@ export default function CourseManager() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue"
             style={poppins}
           >
             <option value="all">All Status</option>
@@ -289,51 +289,51 @@ export default function CourseManager() {
       </div>
 
       {/* Courses Table */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
           </div>
         ) : courses.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-gray-400" style={poppins}>No courses found</p>
+            <p className="text-black" style={poppins}>No courses found</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-100">
+              <thead className="bg-white border-b border-brand-blue/20">
                 <tr>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Course</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Branch</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Price</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Enrollments</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Status</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-700" style={poppins}>Actions</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Course</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Branch</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Price</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Enrollments</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Status</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {courses.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-12 text-center text-gray-400" style={poppins}>No courses found</td>
+                    <td colSpan={6} className="px-6 py-12 text-center text-black" style={poppins}>No courses found</td>
                   </tr>
                 ) : courses.map((course) => {
                   const branchKey = Object.keys(branchColors).find(k => course.branch?.toLowerCase().includes(k.toLowerCase())) || '';
                   return (
-                    <tr key={course.id} className="border-b border-gray-50 hover:bg-gray-50">
+                    <tr key={course.id} className="border-b border-brand-blue/20 hover:bg-white">
                       <td className="px-6 py-4">
-                        <p className="font-semibold text-gray-900" style={poppins}>{course.courseName || 'Unknown'}</p>
-                        <p className="text-xs text-gray-400" style={poppins}>{course.slug || ''}</p>
+                        <p className="font-semibold text-black" style={poppins}>{course.courseName || 'Unknown'}</p>
+                        <p className="text-xs text-black" style={poppins}>{course.slug || ''}</p>
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getBranchColor(course.branch)}`} style={poppins}>
                           {course.branch || 'Unknown'}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-gray-900" style={poppins}>₹{Number(course.price || 0).toLocaleString()}</td>
-                      <td className="px-6 py-4 text-gray-600" style={poppins}>{course.enrollmentsCount ?? 0}</td>
+                      <td className="px-6 py-4 text-black" style={poppins}>₹{Number(course.price || 0).toLocaleString()}</td>
+                      <td className="px-6 py-4 text-black" style={poppins}>{course.enrollmentsCount ?? 0}</td>
                       <td className="px-6 py-4">
                           {course.deletedAt ? (
-                            <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-gray-200 text-gray-600" style={poppins}>
+                            <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-white text-black" style={poppins}>
                               Deleted
                             </span>
                           ) : (
@@ -365,8 +365,8 @@ export default function CourseManager() {
                           ) : (
                             // Course is not deleted - show archive/unarchive and delete
                             <>
-                              <Link href={`/admin/courses/${course.courseId}`} className="p-2 hover:bg-gray-100 rounded-lg">
-                                <Eye className="w-4 h-4 text-gray-600" />
+                              <Link href={`/admin/courses/${course.courseId}`} className="p-2 hover:bg-white rounded-lg">
+                                <Eye className="w-4 h-4 text-black" />
                               </Link>
                               <button
                                 onClick={() => handleArchive(course)}
@@ -412,11 +412,11 @@ export default function CourseManager() {
                   <Trash2 className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900" style={outfit}>Delete Course</h2>
-                  <p className="text-sm text-gray-500" style={poppins}>This action cannot be undone</p>
+                  <h2 className="text-lg font-bold text-black" style={outfit}>Delete Course</h2>
+                  <p className="text-sm text-black" style={poppins}>This action cannot be undone</p>
                 </div>
               </div>
-              <p className="text-gray-700 mb-1" style={poppins}>
+              <p className="text-black mb-1" style={poppins}>
                 Are you sure you want to delete <strong>"{deleteCourse.courseName}"</strong>?
               </p>
               {((deleteCourse as any).enrollmentsCount ?? 0) > 0 && (
@@ -424,13 +424,13 @@ export default function CourseManager() {
                   Warning: {((deleteCourse as any).enrollmentsCount)} student(s) are enrolled in this course.
                 </p>
               )}
-              <p className="text-sm text-gray-500 mb-6" style={poppins}>
+              <p className="text-sm text-black mb-6" style={poppins}>
                 The course will be soft-deleted and hidden from students. You can restore it later from the admin panel.
               </p>
               <div className="flex gap-3">
                 <button
                   onClick={() => setDeleteCourse(null)}
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white font-medium"
                   style={poppins}
                 >
                   Cancel
@@ -455,29 +455,29 @@ export default function CourseManager() {
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center p-6 border-b">
               <h2 className="text-xl font-bold" style={{ ...outfit, fontWeight: 800 }}>Create Course</h2>
-              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-gray-600">
+              <button onClick={() => setShowModal(false)} className="text-black hover:text-black">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleCreateCourse} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Course Name</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Course Name</label>
                 <input
                   type="text"
                   value={newCourse.courseName}
                   onChange={(e) => setNewCourse({ ...newCourse, courseName: e.target.value })}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent"
                   style={poppins}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Branch</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Branch</label>
                 <select
                   value={newCourse.affiliatedBranch}
                   onChange={(e) => setNewCourse({ ...newCourse, affiliatedBranch: e.target.value })}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm text-gray-900"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent text-sm text-black"
                   style={poppins}
                 >
                   <option value="">Select Branch</option>
@@ -487,19 +487,19 @@ export default function CourseManager() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Price (₹)</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Price (₹)</label>
                 <input
                   type="number"
                   value={newCourse.coursePrice}
                   onChange={(e) => setNewCourse({ ...newCourse, coursePrice: parseInt(e.target.value) || 0 })}
                   required
                   min="0"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent"
                   style={poppins}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Total Days</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Total Days</label>
                 <input
                   type="number"
                   value={newCourse.totalDays}
@@ -507,59 +507,59 @@ export default function CourseManager() {
                   required
                   min="1"
                   max="365"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent"
                   style={poppins}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Thumbnail URL</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Thumbnail URL</label>
                 <input
                   type="url"
                   value={newCourse.courseThumbnail}
                   onChange={(e) => setNewCourse({ ...newCourse, courseThumbnail: e.target.value })}
                   required
                   placeholder="https://..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent"
                   style={poppins}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Description</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Description</label>
                 <textarea
                   value={newCourse.courseDescription}
                   onChange={(e) => setNewCourse({ ...newCourse, courseDescription: e.target.value })}
                   required
                   rows={3}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent resize-none"
                   style={poppins}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Problem Statement</label>
+                <label className="block text-sm font-medium text-black mb-1" style={poppins}>Problem Statement</label>
                 <textarea
                   value={newCourse.problemStatementText}
                   onChange={(e) => setNewCourse({ ...newCourse, problemStatementText: e.target.value })}
                   required
                   rows={3}
                   placeholder="Describe the engineering problem students will solve..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue focus:border-transparent resize-none"
                   style={poppins}
                 />
               </div>
-              <label className="flex items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 cursor-pointer">
+              <label className="flex items-center gap-3 rounded-xl border border-brand-blue/20 px-4 py-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={newCourse.isActive}
                   onChange={(e) => setNewCourse({ ...newCourse, isActive: e.target.checked })}
-                  className="w-4 h-4 rounded accent-purple-600"
+                  className="w-4 h-4 rounded accent-brand-blue"
                 />
-                <span className="text-sm text-gray-700" style={poppins}>Publish course immediately</span>
+                <span className="text-sm text-black" style={poppins}>Publish course immediately</span>
               </label>
               <div className="flex gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-brand-blue/20 text-black hover:bg-white"
                   style={poppins}
                 >
                   Cancel
@@ -567,7 +567,7 @@ export default function CourseManager() {
                 <button 
                   type="submit"
                   disabled={saving}
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white disabled:opacity-50"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-brand-blue text-white disabled:opacity-50"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Create Course'}

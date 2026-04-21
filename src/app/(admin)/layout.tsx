@@ -93,21 +93,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div
-      className="min-h-screen bg-gray-50 flex"
+      className="min-h-screen bg-white flex"
       style={{ colorScheme: 'light', ['--foreground' as any]: '#111827', ['--background' as any]: '#ffffff' }}
     >
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 bg-linear-to-b from-gray-900 to-gray-800 transform transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        <div className="flex items-center justify-between p-4 border-b border-gray-700">
+        <div className="flex items-center justify-between p-4 border-b border-brand-blue/20">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-linear-to-r from-purple-600 to-blue-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-brand-blue flex items-center justify-center">
               <span className="text-white font-bold text-sm">S</span>
             </div>
             <span className="text-white font-bold" style={{ ...outfit, fontWeight: 800 }}>Sprintern</span>
           </Link>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-gray-400 hover:text-white">
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-black hover:text-white">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -124,12 +124,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             return (
               <div key={item.href}>
                 {showDivider && adminUser?.role === 'super_admin' && (
-                  <div className="border-t border-gray-700 my-2" />
+                  <div className="border-t border-brand-blue/20 my-2" />
                 )}
                 <Link
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-linear-to-r from-purple-600 to-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'}`}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-brand-blue text-white' : 'text-black hover:bg-white hover:text-white'}`}
                   style={{ ...poppins, fontWeight: 500, fontSize: '14px' }}
                 >
                   <div className="flex items-center gap-3">
@@ -147,10 +147,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-brand-blue/20">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-gray-300 hover:bg-gray-700 hover:text-red-400 transition-all"
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-black hover:bg-white hover:text-red-400 transition-all"
             style={{ ...poppins, fontWeight: 500, fontSize: '14px' }}
           >
             <LogOut className="w-5 h-5" />
@@ -162,18 +162,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main content */}
       <div className="flex-1 lg:ml-64">
         {/* Top bar */}
-        <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <header className="bg-white border-b border-brand-blue/20 sticky top-0 z-40">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center gap-4">
-              <button onClick={() => setSidebarOpen(true)} className="lg:hidden text-gray-600 hover:text-gray-900">
+              <button onClick={() => setSidebarOpen(true)} className="lg:hidden text-black hover:text-black">
                 <Menu className="w-6 h-6" />
               </button>
               <div className="relative hidden sm:block">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                 <input
                   type="text"
                   placeholder="Search..."
-                  className="pl-10 pr-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm text-gray-900"
+                  className="pl-10 pr-4 py-2 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent text-sm text-black"
                   style={poppins}
                 />
               </div>
@@ -193,22 +193,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <div className="relative">
                   <button
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-gray-50 transition-colors"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white text-sm font-bold">
+                    <div className="w-8 h-8 rounded-full bg-linear-to-br bg-brand-blue flex items-center justify-center text-white text-sm font-bold">
                       {adminUser.email.charAt(0).toUpperCase()}
                     </div>
-                    <span className="hidden sm:block text-sm text-gray-700" style={{ ...poppins, fontWeight: 500 }}>
+                    <span className="hidden sm:block text-sm text-black" style={{ ...poppins, fontWeight: 500 }}>
                       {adminUser.email}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-black transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
-                      <div className="px-4 py-3 border-b border-gray-100">
-                        <p className="text-sm font-semibold text-gray-900" style={poppins}>{adminUser.email}</p>
-                        <p className="text-xs text-gray-500" style={poppins}>{adminUser.email}</p>
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-brand-blue/20 py-1 z-50">
+                      <div className="px-4 py-3 border-b border-brand-blue/20">
+                        <p className="text-sm font-semibold text-black" style={poppins}>{adminUser.email}</p>
+                        <p className="text-xs text-black" style={poppins}>{adminUser.email}</p>
                       </div>
                       <button
                         onClick={handleLogout}

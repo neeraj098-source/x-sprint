@@ -13,10 +13,10 @@ const HeroSection = () => {
   const imgRef = useRef<HTMLDivElement | null>(null);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-purple-50 via-white to-blue-50 pt-24 pb-20">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white pt-24 pb-20">
       {/* Animated Background Elements */}
       <BackgroundEffect variant="gradient" />
-      <FloatingParticles count={15} color="#a855f7" />
+      <FloatingParticles count={15} color="#4CAEF1" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -24,18 +24,11 @@ const HeroSection = () => {
           <div className="animate-fade-in-up">
             {/* Badge */}
             <div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 animate-fade-in animation-delay-300 relative group"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 animate-fade-in animation-delay-300 relative group bg-slate-100 border border-slate-200"
             >
-              {/* Enhanced Glassmorphic Badge */}
-              <div className="absolute inset-0 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-purple-500/10 backdrop-blur-xl rounded-full border border-purple-300/50"
-                style={{ boxShadow: '0 8px 32px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.1)' }}
-              />
-              <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ boxShadow: '0 0 30px rgba(139, 92, 246, 0.3)' }}
-              />
-              <Sparkles className="w-4 h-4 text-purple-600 relative z-10" />
+              <Sparkles className="w-4 h-4 text-brand-blue" />
               <span 
-                className="text-purple-700 relative z-10"
+                className="text-slate-900"
                 style={{ 
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 600,
@@ -47,7 +40,7 @@ const HeroSection = () => {
             </div>
 
             <h1
-              className="mb-6 bg-linear-to-r from-purple-900 via-blue-900 to-purple-900 bg-clip-text text-transparent animate-fade-in animation-delay-400"
+              className="mb-6 text-slate-900 animate-fade-in animation-delay-400"
               style={{ 
                 fontFamily: "'Outfit', sans-serif",
                 fontWeight: 800,
@@ -56,16 +49,16 @@ const HeroSection = () => {
               }}
             >
               Get Industrial Experience in{' '}
-              <span className="relative inline-block">
+              <span className="relative inline-block text-brand-blue">
                 14 Days
                 <div
-                  className="absolute -bottom-2 left-0 right-0 h-3 bg-linear-to-r from-purple-400 to-blue-400 opacity-30 rounded animate-expand-width animation-delay-1000"
+                  className="absolute -bottom-2 left-0 right-0 h-2 bg-brand-blue/20 rounded animate-expand-width animation-delay-1000"
                 />
               </span>
             </h1>
 
             <p
-              className="text-gray-600 mb-8 animate-fade-in animation-delay-500"
+              className="text-slate-600 mb-8 animate-fade-in animation-delay-500"
               style={{ 
                 fontFamily: "'Poppins', sans-serif",
                 fontWeight: 400,
@@ -74,8 +67,8 @@ const HeroSection = () => {
               }}
             >
               Tool-specific virtual internships for Core Engineers.{' '}
-              <span className="font-semibold text-purple-700"> Verified by Faculty.</span>
-              <span className="font-semibold text-blue-700"> Accepted by Industry.</span>
+              <span className="font-semibold text-brand-blue"> Verified by Faculty.</span>
+              <span className="font-semibold text-brand-blue"> Accepted by Industry.</span>
             </p>
 
             <div
@@ -83,34 +76,29 @@ const HeroSection = () => {
             >
               <button
                 onClick={() => document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' })}
-                className="relative px-8 py-4 rounded-xl overflow-hidden group shadow-lg shadow-purple-500/30 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
+                className="px-8 py-4 rounded-xl bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/20 transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95 flex items-center gap-2"
                 style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 600,
                   fontSize: '16px'
                 }}
               >
-                <div className="absolute inset-0 bg-linear-to-r from-purple-600 to-blue-600" />
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-linear-to-r from-purple-500 to-blue-500" />
-                <span className="relative text-white z-10 flex items-center gap-2">
-                  Explore Internships
-                  <TrendingUp className="w-5 h-5" />
-                </span>
+                Explore Internships
+                <TrendingUp className="w-5 h-5 text-white" />
               </button>
 
 
               <Link
-                href="/courses/full-stack-web-development/day-1"
-                className="px-8 py-4 rounded-xl border-2 border-purple-200 bg-white hover:bg-purple-50 transition-all shadow-sm flex items-center gap-2 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
+                href="/courses"
+                className="px-8 py-4 rounded-xl border-2 border-brand-blue bg-white text-brand-blue font-semibold hover:bg-brand-blue/5 transition-all flex items-center gap-2 hover:scale-105 hover:-translate-y-0.5 active:scale-95"
                 style={{ 
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 600,
-                  fontSize: '16px',
-                  color: '#7C3AED'
+                  fontSize: '16px'
                 }}
               >
                 Try Free
-                <ArrowRight className="w-4 h-4 ml-1" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -125,10 +113,10 @@ const HeroSection = () => {
               ].map((stat, index) => (
                 <div key={index} className="text-center">
                   <div className="flex items-center justify-center mb-2">
-                    <stat.icon className="w-5 h-5 text-purple-600" />
+                    <stat.icon className="w-5 h-5 text-brand-blue" />
                   </div>
                   <div 
-                    className="text-purple-900 mb-1"
+                    className="text-slate-900 mb-1"
                     style={{ 
                       fontFamily: "'Outfit', sans-serif",
                       fontWeight: 700,
@@ -138,7 +126,7 @@ const HeroSection = () => {
                     {stat.value}
                   </div>
                   <div 
-                    className="text-gray-600"
+                    className="text-slate-600"
                     style={{ 
                       fontFamily: "'Poppins', sans-serif",
                       fontWeight: 400,
@@ -183,10 +171,10 @@ const HeroSection = () => {
                 >
                   <div
                     ref={imgRef}
-                    className="relative rounded-2xl overflow-hidden shadow-2xl shadow-purple-500/20 transition-transform duration-500"
+                    className="relative rounded-2xl overflow-hidden shadow-2xl shadow-brand-blue/20 transition-transform duration-500"
                     style={{ transformStyle: 'preserve-3d' }}
                   >
-                    <div className="absolute inset-0 bg-linear-to-br from-purple-600/20 to-blue-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
+                    <div className="absolute inset-0 bg-linear-to-br from-brand-blue/20 to-blue-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
                     <Image
                       src={item.img}
                       alt="Engineering Software"
@@ -200,13 +188,6 @@ const HeroSection = () => {
               ))}
             </div>
 
-            {/* Floating Elements */}
-            <div
-              className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-linear-to-br from-yellow-400 to-orange-500 shadow-lg shadow-orange-500/50 flex items-center justify-center animate-float"
-              style={{ boxShadow: '0 0 30px rgba(251, 191, 36, 0.6)' }}
-            >
-              <Sparkles className="w-10 h-10 text-white" />
-            </div>
           </div>
         </div>
       </div>

@@ -58,7 +58,7 @@ const STUDY_LEVEL_OPTIONS = [
   { value: 'GRADUATED', label: 'Graduated' },
 ];
 
-const inputClass = 'w-full px-4 py-3 pr-10 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-gray-900 placeholder:text-gray-400';
+const inputClass = 'w-full px-4 py-3 pr-10 border border-brand-blue/20 rounded-xl focus:outline-none focus:border-brand-blue/30 focus:ring-2 focus:ring-brand-blue transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-black placeholder:text-gray-400';
 const inputStyle: React.CSSProperties = { fontFamily: "'Poppins', sans-serif", fontWeight: 400, fontSize: '14px', color: '#1f2937' };
 const labelStyle: React.CSSProperties = { fontFamily: "'Poppins', sans-serif", fontWeight: 600, color: '#374151' };
 const btnStyle: React.CSSProperties = { fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '15px' };
@@ -110,11 +110,11 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl shadow-lg shadow-purple-500/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl shadow-lg shadow-brand-blue/20">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 transition-transform duration-200 hover:scale-105">
-            <img src="/images/logo.png" alt="Logo" className="h-10 w-auto" />
+            <img src="/images/logo.png" alt="Sprintern Logo" className="h-14 w-auto scale-400" />
           </Link>
 
           <div className="hidden md:flex items-center gap-2">
@@ -122,7 +122,7 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-all"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-all"
                 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '14px' }}
               >
                 <item.icon className="w-4 h-4" />
@@ -132,8 +132,8 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link href="/dashboard/notifications" className="relative p-2 rounded-xl hover:bg-purple-50 transition-colors">
-              <Bell className="w-5 h-5 text-gray-600" />
+            <Link href="/dashboard/notifications" className="relative p-2 rounded-xl hover:bg-brand-blue/5 transition-colors">
+              <Bell className="w-5 h-5 text-black" />
               {unreadCount !== undefined && unreadCount > 0 && (
                 <span className="absolute top-0 right-0 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                   {unreadCount > 9 ? '9+' : unreadCount}
@@ -145,24 +145,24 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setUserMenuOpen((o) => !o)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-purple-50 transition-all duration-200 group"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-brand-blue/5 transition-all duration-200 group"
                 >
-                  <div className="w-8 h-8 rounded-full bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-linear-to-br bg-brand-blue flex items-center justify-center text-white text-sm font-bold shrink-0">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
-                  <span className="hidden sm:block text-gray-700 group-hover:text-purple-600 transition-colors text-sm max-w-[120px] truncate">
+                  <span className="hidden sm:block text-black group-hover:text-brand-blue transition-colors text-sm max-w-[120px] truncate">
                     {user.name}
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-black transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50 animate-scale-up origin-top-right">
-                    <div className="px-4 py-3 border-b border-gray-100">
-                      <p className="text-sm font-semibold text-gray-900 truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-brand-blue/20 py-1 z-50 animate-scale-up origin-top-right">
+                    <div className="px-4 py-3 border-b border-brand-blue/20">
+                      <p className="text-sm font-semibold text-black truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
                         {user.name}
                       </p>
-                      <p className="text-xs text-gray-500 truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                      <p className="text-xs text-black truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
                         {user.email}
                       </p>
                       {!user.emailVerified && (
@@ -197,7 +197,7 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
                     <Link
                       href="/dashboard/certificates"
                       onClick={() => setUserMenuOpen(false)}
-                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-colors"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     >
                       <Award className="w-4 h-4" />
@@ -206,7 +206,7 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
                     <Link
                       href="/dashboard/submit"
                       onClick={() => setUserMenuOpen(false)}
-                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-colors"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     >
                       <FileCheck className="w-4 h-4" />
@@ -215,12 +215,12 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
                     <Link
                       href="/dashboard/profile"
                       onClick={() => setUserMenuOpen(false)}
-                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-black hover:bg-brand-blue/5 hover:text-brand-blue transition-colors"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     >
                       <User className="w-4 h-4" /> Profile & Settings
                     </Link>
-                    <div className="border-t border-gray-100 mt-1" />
+                    <div className="border-t border-brand-blue/20 mt-1" />
                     <button
                       onClick={async () => {
                         setUserMenuOpen(false);
@@ -238,7 +238,7 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
             ) : (
               <button
                 onClick={() => onShowAuth('login')}
-                className="px-5 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all hover:scale-105"
+                className="px-5 py-2.5 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all hover:scale-105"
                 style={{ ...btnStyle, fontSize: '14px' }}
               >
                 LOGIN
@@ -469,7 +469,7 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
       <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/40 backdrop-blur-sm">
         <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-scale-up max-h-[92vh] overflow-y-auto">
           <div className="flex justify-end p-6 pb-0">
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-all">
+            <button onClick={onClose} className="text-black hover:text-black transition-all">
               <X className="w-6 h-6" />
             </button>
           </div>
@@ -478,50 +478,50 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
             <div className="space-y-5">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br bg-brand-blue flex items-center justify-center">
                     <Sparkles className="w-4 h-4 text-white" />
                   </div>
-                  <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <span className="text-xs font-semibold text-brand-blue bg-brand-blue/5 px-2 py-0.5 rounded-full" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     ALMOST DONE
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                   COMPLETE YOUR PROFILE
                 </h2>
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                   Welcome {googleUser.name || googleUser.email}! Please fill in a few more details.
                 </p>
               </div>
 
               {/* Google account info */}
-              <div className="mb-4 p-3 bg-gray-50 rounded-lg flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
-                  <User className="w-5 h-5 text-purple-600" />
+              <div className="mb-4 p-3 bg-white rounded-lg flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center">
+                  <User className="w-5 h-5 text-brand-blue" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900" style={inputStyle}>{googleUser.name}</p>
-                  <p className="text-xs text-gray-500" style={inputStyle}>{googleUser.email}</p>
+                  <p className="text-sm font-medium text-black" style={inputStyle}>{googleUser.name}</p>
+                  <p className="text-xs text-black" style={inputStyle}>{googleUser.email}</p>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Phone <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Phone <span className="text-black font-normal">(Optional)</span></label>
                 <div className="relative">
                   <input type="tel" placeholder="+91 9876543210" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Date of Birth <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Date of Birth <span className="text-black font-normal">(Optional)</span></label>
                 <div className="relative">
                   <input type="date" placeholder="YYYY-MM-DD" value={dob} onChange={(e) => setDob(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Study Level <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Study Level <span className="text-black font-normal">(Optional)</span></label>
                 <select value={studyLevel} onChange={(e) => setStudyLevel(e.target.value)} disabled={isLoading} className={`${inputClass} appearance-none bg-white`} style={inputStyle}>
                   <option value="">Select your level</option>
                   {STUDY_LEVEL_OPTIONS.map((opt) => (<option key={opt.value} value={opt.value}>{opt.label}</option>))}
@@ -529,17 +529,17 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Referral Code <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Referral Code <span className="text-black font-normal">(Optional)</span></label>
                 <input type="text" placeholder="FRIEND2025" value={referralCode} onChange={(e) => setReferralCode(e.target.value.toUpperCase())} disabled={isLoading} className={inputClass} style={{ ...inputStyle, letterSpacing: '0.05em' }} />
               </div>
 
               {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3"><p className="text-red-600 text-sm" style={inputStyle}>{error}</p></div>}
 
-              <button onClick={handleGoogleProfileSubmit} disabled={isLoading} className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2" style={btnStyle}>
+              <button onClick={handleGoogleProfileSubmit} disabled={isLoading} className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2" style={btnStyle}>
                 {isLoading ? <><Loader2 className="w-5 h-5 animate-spin" /> COMPLETING…</> : <><ArrowRight className="w-5 h-5" /> COMPLETE SIGNUP</>}
               </button>
 
-              <button onClick={() => { setShowProfileForm(false); setGoogleUser(null); setError(''); }} className="w-full text-gray-500 text-sm hover:text-gray-700 transition-colors text-center" style={inputStyle}>
+              <button onClick={() => { setShowProfileForm(false); setGoogleUser(null); setError(''); }} className="w-full text-black text-sm hover:text-black transition-colors text-center" style={inputStyle}>
                 ← Back to signup options
               </button>
             </div>
@@ -553,7 +553,7 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
     <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/40 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-scale-up max-h-[92vh] overflow-y-auto">
         <div className="flex justify-end p-6 pb-0">
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-all">
+          <button onClick={onClose} className="text-black hover:text-black transition-all">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -562,10 +562,10 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
           {view === 'login' && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                   WELCOME BACK
                 </h2>
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                   Continue your sprint exactly where you left off.
                 </p>
               </div>
@@ -574,7 +574,7 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
                 type="button"
                 onClick={() => handleGoogleSignIn(false)}
                 disabled={isLoading || isGoogleLoading}
-                className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 shadow-sm text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2 bg-white border border-brand-blue/20 shadow-sm text-black font-semibold py-3 rounded-xl hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}
               >
                 {isGoogleLoading ? (
@@ -591,31 +591,31 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
               </button>
 
               <div className="flex items-center gap-4 -my-1">
-                <div className="flex-1 border-t border-gray-200"></div>
-                <span className="text-xs text-gray-400 font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR IGNOU MAIL</span>
-                <div className="flex-1 border-t border-gray-200"></div>
+                <div className="flex-1 border-t border-brand-blue/20"></div>
+                <span className="text-xs text-black font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR IGNOU MAIL</span>
+                <div className="flex-1 border-t border-brand-blue/20"></div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Email</label>
+                <label className="block text-sm text-black" style={labelStyle}>Email</label>
                 <div className="relative">
-                  <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <input type="email" placeholder="username@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
+                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
                 <FieldError name="email" />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Password</label>
+                <label className="block text-sm text-black" style={labelStyle}>Password</label>
                 <div className="relative">
                   <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleLogin()} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Lock className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Lock className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
                 <FieldError name="password" />
               </div>
 
               <div className="text-right -mt-2">
-                <button onClick={() => setView('forgot')} className="text-purple-600 text-sm hover:text-purple-700" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}>
+                <button onClick={() => setView('forgot')} className="text-brand-blue text-sm hover:text-brand-blue" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}>
                   Forgot password?
                 </button>
               </div>
@@ -623,14 +623,14 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
               {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3"><p className="text-red-600 text-sm" style={inputStyle}>{error}</p></div>}
               {successMessage && <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3"><p className="text-green-700 text-sm font-semibold" style={inputStyle}>{successMessage}</p></div>}
 
-              <button onClick={handleLogin} disabled={isLoading} className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={btnStyle}>
+              <button onClick={handleLogin} disabled={isLoading} className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={btnStyle}>
                 {isLoading ? 'LOGGING IN...' : 'LOGIN'}
               </button>
 
               <div className="text-center">
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                   New here?{' '}
-                  <button onClick={() => setView('signup')} className="text-purple-600 font-semibold">START FREE TRIAL</button>
+                  <button onClick={() => setView('signup')} className="text-brand-blue font-semibold">START FREE TRIAL</button>
                 </p>
               </div>
             </div>
@@ -639,10 +639,10 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
           {view === 'signup' && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                   CREATE ACCOUNT
                 </h2>
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
                   Join 500+ core engineers mastering industry tools.
                 </p>
               </div>
@@ -651,7 +651,7 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
                 type="button"
                 onClick={() => handleGoogleSignIn(true)}
                 disabled={isLoading || isGoogleLoading}
-                className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 shadow-sm text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2 bg-white border border-brand-blue/20 shadow-sm text-black font-semibold py-3 rounded-xl hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}
               >
                 {isGoogleLoading ? (
@@ -668,48 +668,48 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
               </button>
 
               <div className="flex items-center gap-4 -my-1">
-                <div className="flex-1 border-t border-gray-200"></div>
-                <span className="text-xs text-gray-400 font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR EMAIL</span>
-                <div className="flex-1 border-t border-gray-200"></div>
+                <div className="flex-1 border-t border-brand-blue/20"></div>
+                <span className="text-xs text-black font-medium tracking-wider" style={{ fontFamily: "'Poppins', sans-serif" }}>OR EMAIL</span>
+                <div className="flex-1 border-t border-brand-blue/20"></div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Full Name</label>
+                <label className="block text-sm text-black" style={labelStyle}>Full Name</label>
                 <div className="relative">
                   <input type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <User className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <User className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
                 <FieldError name="name" />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Email</label>
+                <label className="block text-sm text-black" style={labelStyle}>Email</label>
                 <div className="relative">
-                  <input type="email" placeholder="you@college.edu" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <input type="email" placeholder="username@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
+                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
                 <FieldError name="email" />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Password</label>
+                <label className="block text-sm text-black" style={labelStyle}>Password</label>
                 <div className="relative">
                   <input type="password" placeholder="Min 8 chars" value={password} onChange={(e) => setPassword(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Lock className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Lock className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
                 <FieldError name="password" />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Phone <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Phone <span className="text-black font-normal">(Optional)</span></label>
                 <div className="relative">
                   <input type="tel" placeholder="+91 9876543210" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Study Level <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Study Level <span className="text-black font-normal">(Optional)</span></label>
                 <select value={studyLevel} onChange={(e) => setStudyLevel(e.target.value)} disabled={isLoading} className={`${inputClass} appearance-none bg-white`} style={inputStyle}>
                   <option value="">Select level</option>
                   {STUDY_LEVEL_OPTIONS.map((opt) => (<option key={opt.value} value={opt.value}>{opt.label}</option>))}
@@ -717,20 +717,20 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Referral Code <span className="text-gray-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm text-black" style={labelStyle}>Referral Code <span className="text-black font-normal">(Optional)</span></label>
                 <input type="text" placeholder="FRIEND2025" value={referralCode} onChange={(e) => setReferralCode(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
               </div>
 
               {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3"><p className="text-red-600 text-sm" style={inputStyle}>{error}</p></div>}
               {successMessage && <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3"><p className="text-green-700 text-sm font-semibold" style={inputStyle}>{successMessage}</p></div>}
 
-              <button onClick={handleSignUp} disabled={isLoading} className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={btnStyle}>
+              <button onClick={handleSignUp} disabled={isLoading} className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={btnStyle}>
                 {isLoading ? 'CREATING...' : 'CREATE ACCOUNT'}
               </button>
 
               <div className="text-center">
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>
-                  Already have an account? <button onClick={() => setView('login')} className="text-purple-600 font-semibold">LOGIN</button>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>
+                  Already have an account? <button onClick={() => setView('login')} className="text-brand-blue font-semibold">LOGIN</button>
                 </p>
               </div>
             </div>
@@ -739,29 +739,29 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
           {view === 'forgot' && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
+                <h2 className="text-2xl font-bold text-black mb-1" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
                   RESET PASSWORD
                 </h2>
-                <p className="text-gray-600" style={{ ...inputStyle, fontSize: '14px' }}>Enter your registered email and we'll send you a reset link.</p>
+                <p className="text-black" style={{ ...inputStyle, fontSize: '14px' }}>Enter your registered email and we'll send you a reset link.</p>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700" style={labelStyle}>Email</label>
+                <label className="block text-sm text-black" style={labelStyle}>Email</label>
                 <div className="relative">
                   <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading} className={inputClass} style={inputStyle} />
-                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3"><p className="text-red-600 text-sm" style={inputStyle}>{error}</p></div>}
               {successMessage && <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3"><p className="text-green-700 text-sm font-semibold" style={inputStyle}>{successMessage}</p></div>}
 
-              <button onClick={handleForgotPassword} disabled={isLoading} className="w-full bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all disabled:opacity-60" style={btnStyle}>
+              <button onClick={handleForgotPassword} disabled={isLoading} className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all disabled:opacity-60" style={btnStyle}>
                 {isLoading ? 'SENDING...' : 'SEND RESET LINK'}
               </button>
 
               <div className="text-center">
-                <button onClick={() => setView('login')} className="text-purple-600 font-semibold text-sm">← Back to Login</button>
+                <button onClick={() => setView('login')} className="text-brand-blue font-semibold text-sm">← Back to Login</button>
               </div>
             </div>
           )}
@@ -790,27 +790,27 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   // Show a lean full-page skeleton while loading (only on first load)
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-white">
         {/* Skeleton navbar */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl shadow-lg shadow-purple-500/10">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl shadow-lg shadow-brand-blue/20">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div className="h-10 w-32 bg-gray-200 animate-pulse rounded-lg" />
+            <div className="h-10 w-32 bg-white animate-pulse rounded-lg" />
             <div className="hidden md:flex gap-2">
-              {[...Array(4)].map((_, i) => <div key={i} className="h-9 w-24 bg-gray-100 animate-pulse rounded-xl" />)}
+              {[...Array(4)].map((_, i) => <div key={i} className="h-9 w-24 bg-white animate-pulse rounded-xl" />)}
             </div>
-            <div className="h-9 w-9 bg-gray-200 animate-pulse rounded-full" />
+            <div className="h-9 w-9 bg-white animate-pulse rounded-full" />
           </div>
         </div>
         {/* Page content placeholder */}
         <div className="pt-28 px-6 max-w-5xl mx-auto">
-          <div className="h-8 w-48 bg-gray-200 animate-pulse rounded-lg mb-8" />
+          <div className="h-8 w-48 bg-white animate-pulse rounded-lg mb-8" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm animate-pulse">
-                <div className="w-12 h-12 rounded-xl bg-gray-200 mb-4" />
-                <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
-                <div className="h-3 bg-gray-100 rounded w-1/2 mb-4" />
-                <div className="h-2 bg-gray-100 rounded-full" />
+              <div key={i} className="bg-white rounded-2xl border border-brand-blue/20 p-5 shadow-sm animate-pulse">
+                <div className="w-12 h-12 rounded-xl bg-white mb-4" />
+                <div className="h-4 bg-white rounded w-3/4 mb-2" />
+                <div className="h-3 bg-white rounded w-1/2 mb-4" />
+                <div className="h-2 bg-white rounded-full" />
               </div>
             ))}
           </div>
@@ -826,7 +826,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <DashboardNavbar
         onShowAuth={(v) => { setAuthView(v); setShowAuthModal(true); }}
       />

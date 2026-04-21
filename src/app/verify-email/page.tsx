@@ -94,13 +94,13 @@ function VerifyEmailContent() {
   if (status === 'verifying') {
     return (
       <div className="text-center space-y-4">
-        <div className="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center mx-auto">
-          <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
+        <div className="w-20 h-20 rounded-full bg-brand-blue flex items-center justify-center mx-auto">
+          <Loader2 className="w-10 h-10 text-brand-blue animate-spin" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+        <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
           Verifying Your Email…
         </h2>
-        <p className="text-gray-500 text-sm" style={poppins}>
+        <p className="text-black text-sm" style={poppins}>
           Please wait while we confirm your email address.
         </p>
       </div>
@@ -114,16 +114,16 @@ function VerifyEmailContent() {
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto">
           <CircleCheck className="w-10 h-10 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+        <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
           Email Verified! 🎉
         </h2>
-        <p className="text-gray-500 text-sm" style={poppins}>
+        <p className="text-black text-sm" style={poppins}>
           Your email address has been successfully verified.
           Redirecting you to your dashboard in a moment…
         </p>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm transition-all hover:shadow-lg hover:scale-105"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white text-sm transition-all hover:shadow-lg hover:scale-105"
           style={{ ...poppins, fontWeight: 600 }}
         >
           Go to Dashboard →
@@ -138,20 +138,20 @@ function VerifyEmailContent() {
       <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mx-auto">
         <CircleX className="w-10 h-10 text-red-500" />
       </div>
-      <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+      <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
         Verification Failed
       </h2>
-      <p className="text-gray-500 text-sm" style={poppins}>{errorMsg}</p>
+      <p className="text-black text-sm" style={poppins}>{errorMsg}</p>
 
       {/* Resend Section */}
       <div className="pt-2">
-        <p className="text-gray-400 text-xs mb-3" style={poppins}>
+        <p className="text-black text-xs mb-3" style={poppins}>
           Need a new verification link?
         </p>
         <button
           onClick={handleResend}
           disabled={resendLoading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-purple-200 text-purple-600 hover:bg-purple-50 transition-all text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-brand-blue/30 text-brand-blue hover:bg-brand-blue/5 transition-all text-sm disabled:opacity-60 disabled:cursor-not-allowed"
           style={{ ...poppins, fontWeight: 600 }}
         >
           {resendLoading ? (
@@ -172,7 +172,7 @@ function VerifyEmailContent() {
       </div>
 
       <div className="pt-2">
-        <Link href="/dashboard" className="text-purple-600 text-sm font-semibold hover:text-purple-700" style={poppins}>
+        <Link href="/dashboard" className="text-brand-blue text-sm font-semibold hover:text-brand-blue" style={poppins}>
           ← Back to Login
         </Link>
       </div>
@@ -182,10 +182,10 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center px-4 py-16">
+    <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-center justify-center px-4 py-16">
       {/* Background blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" />
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob" />
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000" />
       </div>
 
@@ -197,17 +197,17 @@ export default function VerifyEmailPage() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="bg-white rounded-2xl shadow-xl border border-brand-blue/20 p-8">
           {/* Header */}
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br bg-brand-blue flex items-center justify-center flex-shrink-0">
               <Mail className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+              <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                 EMAIL VERIFICATION
               </h1>
-              <p className="text-gray-500 text-sm" style={poppins}>
+              <p className="text-black text-sm" style={poppins}>
                 Confirming your identity
               </p>
             </div>
@@ -216,10 +216,10 @@ export default function VerifyEmailPage() {
           <Suspense
             fallback={
               <div className="text-center space-y-4">
-                <div className="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center mx-auto">
-                  <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
+                <div className="w-20 h-20 rounded-full bg-brand-blue flex items-center justify-center mx-auto">
+                  <Loader2 className="w-10 h-10 text-brand-blue animate-spin" />
                 </div>
-                <p className="text-gray-500 text-sm" style={poppins}>Loading…</p>
+                <p className="text-black text-sm" style={poppins}>Loading…</p>
               </div>
             }
           >
@@ -227,7 +227,7 @@ export default function VerifyEmailPage() {
           </Suspense>
         </div>
 
-        <p className="text-center text-gray-400 text-xs mt-6" style={poppins}>
+        <p className="text-center text-black text-xs mt-6" style={poppins}>
           © 2026 Sprintern. All rights reserved.
         </p>
       </div>

@@ -12,7 +12,7 @@ export function Skeleton({ className }: SkeletonProps) {
   return (
     <div
       className={cn(
-        'animate-pulse rounded-lg bg-gray-200',
+        'animate-pulse rounded-lg bg-white',
         className
       )}
     />
@@ -22,7 +22,7 @@ export function Skeleton({ className }: SkeletonProps) {
 /** A full card placeholder */
 export function SkeletonCard({ className }: SkeletonProps) {
   return (
-    <div className={cn('bg-white rounded-2xl border border-gray-100 p-5 shadow-sm', className)}>
+    <div className={cn('bg-white rounded-2xl border border-brand-blue/20 p-5 shadow-sm', className)}>
       <div className="flex items-center gap-4 mb-4">
         <Skeleton className="w-12 h-12 rounded-xl shrink-0" />
         <div className="flex-1 space-y-2">
@@ -42,7 +42,7 @@ export function SkeletonCard({ className }: SkeletonProps) {
 /** A horizontal list item placeholder */
 export function SkeletonRow({ className }: SkeletonProps) {
   return (
-    <div className={cn('flex items-center justify-between p-4 border-b border-gray-100 last:border-0', className)}>
+    <div className={cn('flex items-center justify-between p-4 border-b border-brand-blue/20 last:border-0', className)}>
       <div className="flex items-center gap-3">
         <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
         <div className="space-y-2">
@@ -58,7 +58,7 @@ export function SkeletonRow({ className }: SkeletonProps) {
 /** Stat card placeholder — a gradient box with number+label */
 export function SkeletonStat({ className }: SkeletonProps) {
   return (
-    <div className={cn('bg-white rounded-2xl border border-gray-100 p-5 shadow-sm', className)}>
+    <div className={cn('bg-white rounded-2xl border border-brand-blue/20 p-5 shadow-sm', className)}>
       <Skeleton className="w-10 h-10 rounded-xl mb-3" />
       <Skeleton className="h-7 w-16 mb-2" />
       <Skeleton className="h-3 w-24" />
@@ -82,7 +82,7 @@ export function SkeletonProfile() {
           </div>
         </div>
       </div>
-      <div className="border-t border-gray-100" />
+      <div className="border-t border-brand-blue/20" />
       {/* Fields grid */}
       <div className="grid sm:grid-cols-2 gap-5">
         {[...Array(4)].map((_, i) => (

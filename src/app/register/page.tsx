@@ -17,7 +17,7 @@ const poppins: React.CSSProperties = { fontFamily: "'Poppins', sans-serif" };
 const outfit: React.CSSProperties = { fontFamily: "'Outfit', sans-serif" };
 
 const inputBase =
-  'w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-gray-900 placeholder:text-gray-400';
+  'w-full px-4 py-3 border border-brand-blue/20 rounded-xl focus:outline-none focus:border-brand-blue/30 focus:ring-2 focus:ring-brand-blue transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white text-black placeholder:text-gray-400';
 
 const STUDY_LEVEL_OPTIONS = [
   { value: 'NINTH', label: '9th Grade' },
@@ -220,21 +220,21 @@ function RegisterForm() {
   /* ─── Success State ─── */
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-center justify-center px-4">
         <div className="text-center space-y-4 animate-fade-in-up">
           <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto">
             <CircleCheck className="w-10 h-10 text-green-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+          <h2 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
             Account Created! 🎉
           </h2>
-          <p className="text-gray-500 text-sm" style={poppins}>
+          <p className="text-black text-sm" style={poppins}>
             Welcome to Sprintern! Check your inbox for a verification email.<br />
             Redirecting to your dashboard…
           </p>
           <Link
             href={redirectUrl}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold transition-all hover:shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue text-white text-sm font-semibold transition-all hover:shadow-lg"
             style={poppins}
           >
             Continue →
@@ -247,9 +247,9 @@ function RegisterForm() {
   /* ─── Profile Completion Form (Google Signup) ─── */
   if (showProfileForm && googleUser) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-start justify-center px-4 py-10">
+      <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-start justify-center px-4 py-10">
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob" />
+          <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob" />
           <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob animation-delay-2000" />
         </div>
 
@@ -260,40 +260,40 @@ function RegisterForm() {
             </Link>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in-up">
+          <div className="bg-white rounded-2xl shadow-xl border border-brand-blue/20 p-8 animate-fade-in-up">
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br bg-brand-blue flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full" style={poppins}>
+                <span className="text-xs font-semibold text-brand-blue bg-brand-blue/5 px-2 py-0.5 rounded-full" style={poppins}>
                   ALMOST DONE
                 </span>
               </div>
-              <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+              <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                 COMPLETE YOUR PROFILE
               </h1>
-              <p className="text-gray-500 text-sm mt-1" style={poppins}>
+              <p className="text-black text-sm mt-1" style={poppins}>
                 Welcome {googleUser.name || googleUser.email}! Please fill in a few more details.
               </p>
             </div>
 
             {/* Google account info */}
-            <div className="mb-6 p-3 bg-gray-50 rounded-lg flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
-                <User className="w-5 h-5 text-purple-600" />
+            <div className="mb-6 p-3 bg-white rounded-lg flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center">
+                <User className="w-5 h-5 text-brand-blue" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-900" style={poppins}>{googleUser.name}</p>
-                <p className="text-xs text-gray-500" style={poppins}>{googleUser.email}</p>
+                <p className="text-sm font-medium text-black" style={poppins}>{googleUser.name}</p>
+                <p className="text-xs text-black" style={poppins}>{googleUser.email}</p>
               </div>
             </div>
 
             <form onSubmit={handleProfileSubmit} className="space-y-4">
               {/* Phone (Optional) */}
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                  Phone <span className="text-gray-400 font-normal">(Optional)</span>
+                <label className="block text-sm text-black font-semibold" style={poppins}>
+                  Phone <span className="text-black font-normal">(Optional)</span>
                 </label>
                 <div className="relative">
                   <input
@@ -305,14 +305,14 @@ function RegisterForm() {
                     className={inputBase + ' pr-10'}
                     style={{ ...poppins, fontSize: '14px' }}
                   />
-                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Phone className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               {/* DOB (Optional) */}
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                  Date of Birth <span className="text-gray-400 font-normal">(Optional)</span>
+                <label className="block text-sm text-black font-semibold" style={poppins}>
+                  Date of Birth <span className="text-black font-normal">(Optional)</span>
                 </label>
                 <div className="relative">
                   <input
@@ -323,14 +323,14 @@ function RegisterForm() {
                     className={inputBase + ' pr-10'}
                     style={{ ...poppins, fontSize: '14px' }}
                   />
-                  <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                  <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
                 </div>
               </div>
 
               {/* Study Level */}
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                  Study Level <span className="text-gray-400 font-normal">(Optional)</span>
+                <label className="block text-sm text-black font-semibold" style={poppins}>
+                  Study Level <span className="text-black font-normal">(Optional)</span>
                 </label>
                 <select
                   value={studyLevel}
@@ -348,8 +348,8 @@ function RegisterForm() {
 
               {/* Referral Code */}
               <div className="space-y-1">
-                <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                  Referral Code <span className="text-gray-400 font-normal">(Optional)</span>
+                <label className="block text-sm text-black font-semibold" style={poppins}>
+                  Referral Code <span className="text-black font-normal">(Optional)</span>
                 </label>
                 <input
                   type="text"
@@ -371,7 +371,7 @@ function RegisterForm() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+                className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg hover:shadow-brand-blue/30 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
                 style={{ ...poppins, fontWeight: 600, fontSize: '15px' }}
               >
                 {isLoading ? (
@@ -388,7 +388,7 @@ function RegisterForm() {
                   setGoogleUser(null)
                   setError('')
                 }}
-                className="w-full text-gray-500 text-sm hover:text-gray-700 transition-colors"
+                className="w-full text-black text-sm hover:text-black transition-colors"
                 style={poppins}
               >
                 ← Back to signup options
@@ -402,10 +402,10 @@ function RegisterForm() {
 
   /* ─── Main Register Form ─── */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-start justify-center px-4 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-start justify-center px-4 py-10">
       {/* Background blobs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-blob animation-delay-2000" />
       </div>
 
@@ -417,21 +417,21 @@ function RegisterForm() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in-up">
+        <div className="bg-white rounded-2xl shadow-xl border border-brand-blue/20 p-8 animate-fade-in-up">
           {/* Header */}
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br bg-brand-blue flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full" style={poppins}>
+              <span className="text-xs font-semibold text-brand-blue bg-brand-blue/5 px-2 py-0.5 rounded-full" style={poppins}>
                 FREE TRIAL
               </span>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+            <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
               CREATE ACCOUNT
             </h1>
-            <p className="text-gray-500 text-sm mt-1" style={poppins}>
+            <p className="text-black text-sm mt-1" style={poppins}>
               Join 500+ core engineers mastering industry tools in 14 days.
             </p>
           </div>
@@ -440,7 +440,7 @@ function RegisterForm() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isLoading}
-            className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 shadow-sm text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all hover:-translate-y-0.5 active:scale-95 mb-4 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 bg-white border border-brand-blue/20 shadow-sm text-black font-semibold py-3 rounded-xl hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95 mb-4 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ ...poppins, fontSize: '15px' }}
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -453,15 +453,15 @@ function RegisterForm() {
           </button>
 
           <div className="flex items-center gap-4 mb-4">
-            <div className="flex-1 border-t border-gray-200"></div>
-            <span className="text-xs text-gray-400 font-medium tracking-wider" style={poppins}>OR EMAIL</span>
-            <div className="flex-1 border-t border-gray-200"></div>
+            <div className="flex-1 border-t border-brand-blue/20"></div>
+            <span className="text-xs text-black font-medium tracking-wider" style={poppins}>OR EMAIL</span>
+            <div className="flex-1 border-t border-brand-blue/20"></div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Full Name */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
                 Full Name
               </label>
               <div className="relative">
@@ -475,20 +475,20 @@ function RegisterForm() {
                   style={{ ...poppins, fontSize: '14px' }}
                   required
                 />
-                <User className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                <User className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
               </div>
               <FieldError errors={fieldErrors.name} />
             </div>
 
             {/* Email */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
                 Email
               </label>
               <div className="relative">
                 <input
                   type="email"
-                  placeholder="you@college.edu"
+                  placeholder="username@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={isLoading}
@@ -496,14 +496,14 @@ function RegisterForm() {
                   style={{ ...poppins, fontSize: '14px' }}
                   required
                 />
-                <Mail className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                <Mail className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
               </div>
               <FieldError errors={fieldErrors.email} />
             </div>
 
             {/* Password */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
                 Password
               </label>
               <div className="relative">
@@ -520,7 +520,7 @@ function RegisterForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-600 transition-colors"
+                  className="absolute right-3 top-3.5 text-black hover:text-black transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -531,8 +531,8 @@ function RegisterForm() {
 
             {/* Phone (Optional) */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                Phone <span className="text-gray-400 font-normal">(Optional)</span>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
+                Phone <span className="text-black font-normal">(Optional)</span>
               </label>
               <div className="relative">
                 <input
@@ -544,15 +544,15 @@ function RegisterForm() {
                   className={inputBase + ' pr-10'}
                   style={{ ...poppins, fontSize: '14px' }}
                 />
-                <Phone className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                <Phone className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
               </div>
               <FieldError errors={fieldErrors.phone} />
             </div>
 
             {/* DOB (Optional) */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                Date of Birth <span className="text-gray-400 font-normal">(Optional)</span>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
+                Date of Birth <span className="text-black font-normal">(Optional)</span>
               </label>
               <div className="relative">
                 <input
@@ -563,15 +563,15 @@ function RegisterForm() {
                   className={inputBase + ' pr-10'}
                   style={{ ...poppins, fontSize: '14px' }}
                 />
-                <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                <Calendar className="absolute right-3 top-3.5 w-5 h-5 text-black pointer-events-none" />
               </div>
               <FieldError errors={fieldErrors.dob} />
             </div>
 
             {/* Study Level */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                Study Level <span className="text-gray-400 font-normal">(Optional)</span>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
+                Study Level <span className="text-black font-normal">(Optional)</span>
               </label>
               <select
                 value={studyLevel}
@@ -589,8 +589,8 @@ function RegisterForm() {
 
             {/* Referral Code */}
             <div className="space-y-1">
-              <label className="block text-sm text-gray-700 font-semibold" style={poppins}>
-                Referral Code <span className="text-gray-400 font-normal">(Optional)</span>
+              <label className="block text-sm text-black font-semibold" style={poppins}>
+                Referral Code <span className="text-black font-normal">(Optional)</span>
               </label>
               <input
                 type="text"
@@ -615,7 +615,7 @@ function RegisterForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 rounded-xl hover:shadow-lg hover:shadow-purple-500/30 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+              className="w-full bg-brand-blue text-white font-semibold py-3 rounded-xl hover:shadow-lg hover:shadow-brand-blue/30 transition-all hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
               style={{ ...poppins, fontWeight: 600, fontSize: '15px' }}
             >
               {isLoading ? (
@@ -626,18 +626,18 @@ function RegisterForm() {
             </button>
 
             {/* Link to login */}
-            <p className="text-center text-gray-600 text-sm pt-1" style={poppins}>
+            <p className="text-center text-black text-sm pt-1" style={poppins}>
               Already have an account?{' '}
-              <Link href="/login" className="text-purple-600 font-semibold hover:text-purple-700 transition-colors">
+              <Link href="/login" className="text-brand-blue font-semibold hover:text-brand-blue transition-colors">
                 LOGIN
               </Link>
             </p>
           </form>
         </div>
 
-        <p className="text-center text-gray-400 text-xs mt-6" style={poppins}>
+        <p className="text-center text-black text-xs mt-6" style={poppins}>
           © 2026 Sprintern. All rights reserved.{' '}
-          <Link href="/dashboard" className="hover:text-purple-500 transition-colors">Privacy</Link>
+          <Link href="/dashboard" className="hover:text-brand-blue transition-colors">Privacy</Link>
         </p>
       </div>
     </div>
@@ -648,8 +648,8 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+      <div className="min-h-screen bg-gradient-to-br from-brand-blue via-white to-blue-50 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-brand-blue" />
       </div>
     }>
       <RegisterForm />

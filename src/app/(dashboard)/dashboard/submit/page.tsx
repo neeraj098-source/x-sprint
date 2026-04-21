@@ -25,10 +25,10 @@ const outfit: React.CSSProperties = { fontFamily: "'Outfit', sans-serif" };
 
 const statusColors: Record<string, { bg: string; text: string; label: string }> = {
   pending: { bg: 'bg-amber-50', text: 'text-amber-700', label: 'Pending Review' },
-  under_review: { bg: 'bg-blue-50', text: 'text-blue-700', label: 'Under Review' },
+  under_review: { bg: 'bg-blue-50', text: 'text-brand-blue', label: 'Under Review' },
   approved: { bg: 'bg-green-50', text: 'text-green-700', label: 'Approved' },
   rejected: { bg: 'bg-red-50', text: 'text-red-700', label: 'Needs Resubmission' },
-  resubmitted: { bg: 'bg-purple-50', text: 'text-purple-700', label: 'Resubmitted' },
+  resubmitted: { bg: 'bg-brand-blue/5', text: 'text-brand-blue', label: 'Resubmitted' },
 };
 
 const BRANCH_OPTIONS = [
@@ -100,18 +100,18 @@ function IdentityModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white px-6 pt-6 pb-4 border-b border-gray-100 z-10">
+        <div className="sticky top-0 bg-white px-6 pt-6 pb-4 border-b border-brand-blue/20 z-10">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+              <h2 className="text-xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
                 Identity Verification
               </h2>
-              <p className="text-sm text-gray-500 mt-0.5" style={poppins}>
+              <p className="text-sm text-black mt-0.5" style={poppins}>
                 Required for certificate generation
               </p>
             </div>
-            <button onClick={onClose} className="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
-              <X className="w-4 h-4 text-gray-500" />
+            <button onClick={onClose} className="w-8 h-8 rounded-xl bg-white hover:bg-white flex items-center justify-center transition-colors">
+              <X className="w-4 h-4 text-black" />
             </button>
           </div>
         </div>
@@ -122,13 +122,13 @@ function IdentityModal({
               Full Name <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
               <input
                 type="text"
                 value={form.fullName}
                 onChange={e => set('fullName', e.target.value)}
                 placeholder="As it should appear on certificate"
-                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all ${errors.fullName ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}
+                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all ${errors.fullName ? 'border-red-400 bg-red-50' : 'border-brand-blue/20'}`}
                 style={poppins}
               />
             </div>
@@ -140,13 +140,13 @@ function IdentityModal({
               College / School Name <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
               <input
                 type="text"
                 value={form.collegeName}
                 onChange={e => set('collegeName', e.target.value)}
                 placeholder="Your institution name"
-                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all ${errors.collegeName ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}
+                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all ${errors.collegeName ? 'border-red-400 bg-red-50' : 'border-brand-blue/20'}`}
                 style={poppins}
               />
             </div>
@@ -162,13 +162,13 @@ function IdentityModal({
                 <select
                   value={form.branch}
                   onChange={e => set('branch', e.target.value)}
-                  className={`w-full px-3 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none appearance-none transition-all ${errors.branch ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}
+                  className={`w-full px-3 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none appearance-none transition-all ${errors.branch ? 'border-red-400 bg-red-50' : 'border-brand-blue/20'}`}
                   style={poppins}
                 >
                   <option value="">Select…</option>
                   {BRANCH_OPTIONS.map(b => <option key={b} value={b}>{b}</option>)}
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black pointer-events-none" />
               </div>
               {errors.branch && <p className="text-red-500 text-xs mt-1" style={poppins}>{errors.branch}</p>}
             </div>
@@ -180,13 +180,13 @@ function IdentityModal({
                 <select
                   value={form.graduationYear}
                   onChange={e => set('graduationYear', e.target.value)}
-                  className={`w-full px-3 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none appearance-none transition-all ${errors.graduationYear ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}
+                  className={`w-full px-3 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none appearance-none transition-all ${errors.graduationYear ? 'border-red-400 bg-red-50' : 'border-brand-blue/20'}`}
                   style={poppins}
                 >
                   <option value="">Year…</option>
                   {years.map(y => <option key={y} value={y}>{y}</option>)}
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black pointer-events-none" />
               </div>
               {errors.graduationYear && <p className="text-red-500 text-xs mt-1" style={poppins}>{errors.graduationYear}</p>}
             </div>
@@ -197,18 +197,18 @@ function IdentityModal({
               College ID (Drive Link) <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
               <input
                 type="url"
                 value={form.collegeIdLink}
                 onChange={e => set('collegeIdLink', e.target.value)}
                 placeholder="https://drive.google.com/..."
-                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all ${errors.collegeIdLink ? 'border-red-400 bg-red-50' : 'border-gray-200'}`}
+                className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all ${errors.collegeIdLink ? 'border-red-400 bg-red-50' : 'border-brand-blue/20'}`}
                 style={poppins}
               />
             </div>
             {errors.collegeIdLink && <p className="text-red-500 text-xs mt-1" style={poppins}>{errors.collegeIdLink}</p>}
-            <p className="text-xs text-gray-400 mt-1" style={poppins}>
+            <p className="text-xs text-black mt-1" style={poppins}>
               Upload your college ID photo to Google Drive and paste the link here
             </p>
           </div>
@@ -222,7 +222,7 @@ function IdentityModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white font-semibold hover:shadow-lg disabled:opacity-60 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
+            className="w-full py-3.5 rounded-xl bg-brand-blue text-white font-semibold hover:shadow-lg disabled:opacity-60 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
             style={{ ...poppins, fontWeight: 600 }}
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
@@ -254,19 +254,19 @@ function DriveLinkInput({
         {label}
       </label>
       <div className="relative">
-        <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
         <input
           type="url"
           value={value}
           onChange={e => onChange(e.target.value)}
           placeholder="https://drive.google.com/..."
-          className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all ${error ? 'border-red-400 bg-red-50' : value && !isDriveLink(value) ? 'border-amber-400 bg-amber-50' : 'border-gray-200'}`}
+          className={`w-full pl-9 pr-4 py-3 rounded-xl border text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all ${error ? 'border-red-400 bg-red-50' : value && !isDriveLink(value) ? 'border-amber-400 bg-amber-50' : 'border-brand-blue/20'}`}
           style={poppins}
         />
       </div>
       {error && <p className="text-red-500 text-xs mt-1" style={poppins}>{error}</p>}
       {!error && isValid && <p className="text-amber-500 text-xs mt-1" style={poppins}>Must be a Google Drive or Google Docs link</p>}
-      {!error && !isValid && value && <p className="text-xs text-gray-400 mt-1" style={poppins}>{hint}</p>}
+      {!error && !isValid && value && <p className="text-xs text-black mt-1" style={poppins}>{hint}</p>}
     </div>
   );
 }
@@ -275,7 +275,7 @@ export default function SubmitPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center pt-24">
-        <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
       </div>
     }>
       <SubmitPageContent />
@@ -379,21 +379,21 @@ function SubmitPageContent() {
       )}
 
       <div className="max-w-4xl mx-auto">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-gray-500 hover:text-purple-600 transition-colors text-sm mb-6" style={{ ...poppins, fontWeight: 500 }}>
+        <Link href="/dashboard" className="inline-flex items-center gap-2 text-black hover:text-brand-blue transition-colors text-sm mb-6" style={{ ...poppins, fontWeight: 500 }}>
           <ArrowLeft className="w-4 h-4" /> My Learning
         </Link>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2" style={{ ...outfit, fontWeight: 800 }}>
+        <h1 className="text-3xl md:text-4xl font-bold text-black mb-2" style={{ ...outfit, fontWeight: 800 }}>
           Project Submissions
         </h1>
-        <p className="text-gray-500 mb-8 text-sm" style={poppins}>
+        <p className="text-black mb-8 text-sm" style={poppins}>
           Complete all 7 days and pass every quiz before submitting your project.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-              <Upload className="w-5 h-5 text-purple-600" /> New Submission
+          <div className="bg-white rounded-2xl p-6 md:p-8 border border-brand-blue/20 shadow-sm">
+            <h2 className="text-lg font-bold text-black mb-6 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+              <Upload className="w-5 h-5 text-brand-blue" /> New Submission
             </h2>
 
             {submitSuccess ? (
@@ -404,12 +404,12 @@ function SubmitPageContent() {
                 <h3 className="text-xl font-bold text-green-700 mb-2" style={{ ...outfit, fontWeight: 800 }}>
                   Submitted Successfully!
                 </h3>
-                <p className="text-gray-500 text-sm mb-5" style={poppins}>
+                <p className="text-black text-sm mb-5" style={poppins}>
                   Your project is now under review. We'll notify you when it's graded.
                 </p>
                 <button
                   onClick={() => { setSubmitSuccess(false); setEnrollmentId(enrollmentIdParam); }}
-                  className="text-purple-600 text-sm hover:underline"
+                  className="text-brand-blue text-sm hover:underline"
                   style={{ ...poppins, fontWeight: 500 }}
                 >
                   Submit another
@@ -427,10 +427,10 @@ function SubmitPageContent() {
                     onChange={e => setEnrollmentId(e.target.value)}
                     required
                     placeholder="Your enrollment ID"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm"
+                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none text-sm"
                     style={poppins}
                   />
-                  <p className="text-xs text-gray-400 mt-1" style={poppins}>
+                  <p className="text-xs text-black mt-1" style={poppins}>
                     Find this on your dashboard next to the course name.
                   </p>
                 </div>
@@ -443,8 +443,8 @@ function SubmitPageContent() {
                   error={linkErrors.project}
                 />
 
-                <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                  <p className="text-xs text-blue-700 leading-relaxed" style={poppins}>
+                <div className="bg-blue-50 border border-brand-blue/30 rounded-xl p-4">
+                  <p className="text-xs text-brand-blue leading-relaxed" style={poppins}>
                     <strong>How to share your project:</strong><br />
                     1. Upload your project folder/files to Google Drive<br />
                     2. Click "Share" → "Anyone with the link"<br />
@@ -461,13 +461,13 @@ function SubmitPageContent() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
+                  className="w-full py-3.5 rounded-xl bg-brand-blue text-white hover:shadow-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   <Upload className="w-4 h-4" /> Continue to Submit
                 </button>
 
-                <p className="text-center text-xs text-gray-400" style={poppins}>
+                <p className="text-center text-xs text-black" style={poppins}>
                   You'll be asked for identity details before final submission
                 </p>
               </form>
@@ -475,27 +475,27 @@ function SubmitPageContent() {
           </div>
 
           <div>
-            <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-              <FileText className="w-5 h-5 text-purple-600" /> Your Submissions
+            <h2 className="text-lg font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+              <FileText className="w-5 h-5 text-brand-blue" /> Your Submissions
             </h2>
 
             {loadingSubs ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-6 h-6 text-purple-600 animate-spin" />
+                <Loader2 className="w-6 h-6 text-brand-blue animate-spin" />
               </div>
             ) : submissions.length === 0 ? (
-              <div className="bg-gray-50 rounded-2xl p-8 text-center">
-                <FileText className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-400 text-sm" style={poppins}>No submissions yet</p>
+              <div className="bg-white rounded-2xl p-8 text-center">
+                <FileText className="w-10 h-10 text-black mx-auto mb-3" />
+                <p className="text-black text-sm" style={poppins}>No submissions yet</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {submissions.map(sub => {
                   const status = statusColors[sub.reviewStatus] || statusColors.pending;
                   return (
-                    <div key={sub.id} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
+                    <div key={sub.id} className="bg-white rounded-xl p-5 border border-brand-blue/20 shadow-sm">
                       <div className="flex items-start justify-between mb-2">
-                        <h3 className="text-sm font-semibold text-gray-900" style={poppins}>
+                        <h3 className="text-sm font-semibold text-black" style={poppins}>
                           {sub.courseName}
                         </h3>
                         <span className={`text-xs px-2.5 py-1 rounded-full ${status.bg} ${status.text}`} style={{ ...poppins, fontWeight: 600 }}>
@@ -503,27 +503,27 @@ function SubmitPageContent() {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap gap-3 text-xs text-gray-500" style={poppins}>
+                      <div className="flex flex-wrap gap-3 text-xs text-black" style={poppins}>
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {new Date(sub.submittedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </span>
                         {sub.finalGrade !== null && (
                           <span className="flex items-center gap-1">
-                            <Award className="w-3 h-3 text-purple-500" />
+                            <Award className="w-3 h-3 text-brand-blue" />
                             {sub.finalGrade} / 5 — {sub.gradeCategory}
                           </span>
                         )}
                         {sub.resubmissionCount > 0 && (
-                          <span className="text-gray-400">
+                          <span className="text-black">
                             Resubmissions: {sub.resubmissionCount}/{sub.maxResubmissions}
                           </span>
                         )}
                       </div>
 
                       {sub.adminNotes && (
-                        <div className="mt-3 p-3 bg-gray-50 rounded-lg text-xs text-gray-600" style={poppins}>
-                          <span className="font-semibold text-gray-700">Admin feedback: </span>
+                        <div className="mt-3 p-3 bg-white rounded-lg text-xs text-black" style={poppins}>
+                          <span className="font-semibold text-black">Admin feedback: </span>
                           {sub.adminNotes}
                         </div>
                       )}

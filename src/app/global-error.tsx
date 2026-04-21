@@ -29,14 +29,14 @@ export default function GlobalError({
         </div>
 
         <h2 
-          className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+          className="text-3xl md:text-4xl font-bold text-black mb-4"
           style={{ ...outfit, fontWeight: 800 }}
         >
           Something Went Wrong
         </h2>
         
         <p 
-          className="text-gray-600 mb-8 max-w-sm mx-auto"
+          className="text-black mb-8 max-w-sm mx-auto"
           style={{ ...poppins, fontSize: '16px', lineHeight: 1.6 }}
         >
           We&apos;re sorry, but something unexpected happened. 
@@ -44,7 +44,7 @@ export default function GlobalError({
         </p>
 
         {error.digest && (
-          <p className="text-xs text-gray-400 mb-6" style={poppins}>
+          <p className="text-xs text-black mb-6" style={poppins}>
             Error ID: {error.digest}
           </p>
         )}
@@ -52,7 +52,7 @@ export default function GlobalError({
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={reset}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-blue text-white font-semibold hover:shadow-lg hover:shadow-brand-blue/20 transition-all hover:scale-105"
             style={{ ...poppins, fontWeight: 600 }}
           >
             <RefreshCw className="w-5 h-5" />
@@ -61,7 +61,7 @@ export default function GlobalError({
           
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold hover:border-purple-300 hover:bg-purple-50 transition-all"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border-2 border-brand-blue/20 text-black font-semibold hover:border-brand-blue/30 hover:bg-brand-blue/5 transition-all"
             style={{ ...poppins, fontWeight: 600 }}
           >
             <Home className="w-5 h-5" />
@@ -70,13 +70,13 @@ export default function GlobalError({
         </div>
 
         {/* Contact Support */}
-        <div className="mt-12 pt-8 border-t border-gray-100">
-          <p className="text-sm text-gray-500 mb-4" style={poppins}>
+        <div className="mt-12 pt-8 border-t border-brand-blue/20">
+          <p className="text-sm text-black mb-4" style={poppins}>
             If this keeps happening, please contact support
           </p>
           <a 
             href="mailto:support@sprintern.in?subject=Error Report"
-            className="inline-flex items-center gap-2 text-purple-600 hover:text-purple-700 font-medium"
+            className="inline-flex items-center gap-2 text-brand-blue hover:text-brand-blue font-medium"
             style={poppins}
           >
             <Mail className="w-4 h-4" />

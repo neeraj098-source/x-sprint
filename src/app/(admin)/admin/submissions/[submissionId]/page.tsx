@@ -67,8 +67,8 @@ const METRICS: { key: keyof GradeMetrics; label: string; weight: number; descrip
 ];
 
 function getGradeCategory(grade: number): { label: string; color: string } {
-    if (grade >= 4.5) return { label: 'Distinction', color: 'text-purple-700' };
-    if (grade >= 4.0) return { label: 'First Class', color: 'text-blue-700' };
+    if (grade >= 4.5) return { label: 'Distinction', color: 'text-brand-blue' };
+    if (grade >= 4.0) return { label: 'First Class', color: 'text-brand-blue' };
     if (grade >= 3.0) return { label: 'Pass', color: 'text-green-700' };
     return { label: 'Fail', color: 'text-red-700' };
 }
@@ -93,7 +93,7 @@ function GradeSlider({ value, onChange, disabled }: SliderProps) {
                 value={value}
                 onChange={e => onChange(parseFloat(e.target.value))}
                 disabled={disabled}
-                className="flex-1 accent-purple-600"
+                className="flex-1 accent-brand-blue"
             />
             <span className={`text-sm font-bold w-10 text-right ${value >= 4 ? 'text-green-600' : value >= 2.5 ? 'text-amber-600' : 'text-red-600'
                 }`} style={poppins}>{value.toFixed(1)}</span>
@@ -211,7 +211,7 @@ export default function SubmissionReviewPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-96">
-                <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+                <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
             </div>
         );
     }
@@ -220,8 +220,8 @@ export default function SubmissionReviewPage() {
         return (
             <div className="flex flex-col items-center gap-3 h-96 justify-center">
                 <AlertCircle className="w-10 h-10 text-red-400" />
-                <p className="text-gray-600" style={poppins}>{error || 'Submission not found'}</p>
-                <Link href="/admin/submissions" className="text-purple-600 text-sm hover:underline" style={poppins}>← Back to submissions</Link>
+                <p className="text-black" style={poppins}>{error || 'Submission not found'}</p>
+                <Link href="/admin/submissions" className="text-brand-blue text-sm hover:underline" style={poppins}>← Back to submissions</Link>
             </div>
         );
     }
@@ -235,7 +235,7 @@ export default function SubmissionReviewPage() {
         <div className="p-6 max-w-7xl mx-auto">
             {/* Header */}
             <div className="flex items-center gap-4 mb-6">
-                <Link href="/admin/submissions" className="flex items-center gap-2 text-gray-500 hover:text-purple-600 text-sm transition-colors" style={poppins}>
+                <Link href="/admin/submissions" className="flex items-center gap-2 text-black hover:text-brand-blue text-sm transition-colors" style={poppins}>
                     <ArrowLeft className="w-4 h-4" /> Back to Submissions
                 </Link>
                 <div className="flex items-center gap-2 ml-auto">
@@ -252,26 +252,26 @@ export default function SubmissionReviewPage() {
                 {/* ── LEFT PANEL: Files & Identity ─── */}
                 <div className="lg:col-span-3 space-y-5">
                     {/* Student Info */}
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                        <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-                            <User className="w-5 h-5 text-purple-500" /> Student Information
+                    <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+                        <h2 className="text-lg font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+                            <User className="w-5 h-5 text-brand-blue" /> Student Information
                         </h2>
                         <div className="grid sm:grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Student Name</p>
-                                <p className="font-semibold text-gray-900" style={poppins}>{submission.enrollment.user.name}</p>
+                                <p className="text-black text-xs mb-0.5" style={poppins}>Student Name</p>
+                                <p className="font-semibold text-black" style={poppins}>{submission.enrollment.user.name}</p>
                             </div>
                             <div>
-                                <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Email</p>
-                                <p className="font-semibold text-gray-900" style={poppins}>{submission.enrollment.user.email}</p>
+                                <p className="text-black text-xs mb-0.5" style={poppins}>Email</p>
+                                <p className="font-semibold text-black" style={poppins}>{submission.enrollment.user.email}</p>
                             </div>
                             <div>
-                                <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Course</p>
-                                <p className="font-semibold text-gray-900" style={poppins}>{submission.enrollment.course.courseName}</p>
+                                <p className="text-black text-xs mb-0.5" style={poppins}>Course</p>
+                                <p className="font-semibold text-black" style={poppins}>{submission.enrollment.course.courseName}</p>
                             </div>
                             <div>
-                                <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Submitted</p>
-                                <p className="font-semibold text-gray-900" style={poppins}>
+                                <p className="text-black text-xs mb-0.5" style={poppins}>Submitted</p>
+                                <p className="font-semibold text-black" style={poppins}>
                                     {new Date(submission.submittedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                 </p>
                             </div>
@@ -280,26 +280,26 @@ export default function SubmissionReviewPage() {
 
                     {/* Identity Verification */}
                     {submission.identity && (
-                        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                            <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-                                <GraduationCap className="w-5 h-5 text-purple-500" /> Identity Verification
+                        <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+                            <h2 className="text-lg font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+                                <GraduationCap className="w-5 h-5 text-brand-blue" /> Identity Verification
                             </h2>
                             <div className="grid sm:grid-cols-2 gap-4 text-sm mb-4">
                                 <div>
-                                    <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Full Name (for certificate)</p>
-                                    <p className="font-semibold text-gray-900" style={poppins}>{submission.identity.fullName}</p>
+                                    <p className="text-black text-xs mb-0.5" style={poppins}>Full Name (for certificate)</p>
+                                    <p className="font-semibold text-black" style={poppins}>{submission.identity.fullName}</p>
                                 </div>
                                 <div>
-                                    <p className="text-gray-500 text-xs mb-0.5" style={poppins}>College / School</p>
-                                    <p className="font-semibold text-gray-900" style={poppins}>{submission.identity.collegeName}</p>
+                                    <p className="text-black text-xs mb-0.5" style={poppins}>College / School</p>
+                                    <p className="font-semibold text-black" style={poppins}>{submission.identity.collegeName}</p>
                                 </div>
                                 <div>
-                                    <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Branch</p>
-                                    <p className="font-semibold text-gray-900" style={poppins}>{submission.identity.branch}</p>
+                                    <p className="text-black text-xs mb-0.5" style={poppins}>Branch</p>
+                                    <p className="font-semibold text-black" style={poppins}>{submission.identity.branch}</p>
                                 </div>
                                 <div>
-                                    <p className="text-gray-500 text-xs mb-0.5" style={poppins}>Graduation Year</p>
-                                    <p className="font-semibold text-gray-900" style={poppins}>{submission.identity.graduationYear}</p>
+                                    <p className="text-black text-xs mb-0.5" style={poppins}>Graduation Year</p>
+                                    <p className="font-semibold text-black" style={poppins}>{submission.identity.graduationYear}</p>
                                 </div>
                             </div>
                             {submission.identity.collegeIdUrl && (
@@ -307,7 +307,7 @@ export default function SubmissionReviewPage() {
                                     href={submission.identity.collegeIdUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 text-xs text-purple-600 hover:underline"
+                                    className="inline-flex items-center gap-2 text-xs text-brand-blue hover:underline"
                                     style={poppins}
                                 >
                                     <ExternalLink className="w-3.5 h-3.5" /> View College ID Photo
@@ -317,9 +317,9 @@ export default function SubmissionReviewPage() {
                     )}
 
                     {/* Submission Files */}
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                        <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-                            <FileText className="w-5 h-5 text-purple-500" /> Submitted Files
+                    <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+                        <h2 className="text-lg font-bold text-black mb-4 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+                            <FileText className="w-5 h-5 text-brand-blue" /> Submitted Files
                         </h2>
                         <div className="space-y-3">
                             {submission.projectFileUrl && (
@@ -327,16 +327,16 @@ export default function SubmissionReviewPage() {
                                     href={submission.projectFileUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-purple-200 hover:bg-purple-50 transition-all group"
+                                    className="flex items-center gap-3 p-4 rounded-xl border border-brand-blue/20 hover:border-brand-blue/30 hover:bg-brand-blue/5 transition-all group"
                                 >
                                     <div className="w-10 h-10 rounded-xl bg-blue-100 group-hover:bg-blue-200 flex items-center justify-center transition-colors">
-                                        <Download className="w-5 h-5 text-blue-600" />
+                                        <Download className="w-5 h-5 text-brand-blue" />
                                     </div>
                                     <div className="flex-1">
-                                        <p className="text-sm font-semibold text-gray-800" style={poppins}>Project File</p>
-                                        <p className="text-xs text-gray-400" style={poppins}>ZIP / PDF</p>
+                                        <p className="text-sm font-semibold text-black" style={poppins}>Project File</p>
+                                        <p className="text-xs text-black" style={poppins}>ZIP / PDF</p>
                                     </div>
-                                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-purple-500" />
+                                    <ExternalLink className="w-4 h-4 text-black group-hover:text-brand-blue" />
                                 </a>
                             )}
                             {submission.reportPdfUrl && (
@@ -344,16 +344,16 @@ export default function SubmissionReviewPage() {
                                     href={submission.reportPdfUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-purple-200 hover:bg-purple-50 transition-all group"
+                                    className="flex items-center gap-3 p-4 rounded-xl border border-brand-blue/20 hover:border-brand-blue/30 hover:bg-brand-blue/5 transition-all group"
                                 >
                                     <div className="w-10 h-10 rounded-xl bg-red-100 group-hover:bg-red-200 flex items-center justify-center transition-colors">
                                         <FileText className="w-5 h-5 text-red-600" />
                                     </div>
                                     <div className="flex-1">
-                                        <p className="text-sm font-semibold text-gray-800" style={poppins}>Project Report</p>
-                                        <p className="text-xs text-gray-400" style={poppins}>PDF</p>
+                                        <p className="text-sm font-semibold text-black" style={poppins}>Project Report</p>
+                                        <p className="text-xs text-black" style={poppins}>PDF</p>
                                     </div>
-                                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-purple-500" />
+                                    <ExternalLink className="w-4 h-4 text-black group-hover:text-brand-blue" />
                                 </a>
                             )}
                         </div>
@@ -363,9 +363,9 @@ export default function SubmissionReviewPage() {
                 {/* ── RIGHT PANEL: Grading ── */}
                 <div className="lg:col-span-2 space-y-5">
                     {/* Grade Metrics */}
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                        <h2 className="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
-                            <Award className="w-5 h-5 text-purple-500" /> Grading Metrics
+                    <div className="bg-white rounded-2xl p-6 border border-brand-blue/20 shadow-sm">
+                        <h2 className="text-lg font-bold text-black mb-5 flex items-center gap-2" style={{ ...outfit, fontWeight: 700 }}>
+                            <Award className="w-5 h-5 text-brand-blue" /> Grading Metrics
                         </h2>
 
                         <div className="space-y-5">
@@ -373,8 +373,8 @@ export default function SubmissionReviewPage() {
                                 <div key={key}>
                                     <div className="flex items-center justify-between mb-1.5">
                                         <div>
-                                            <p className="text-sm font-semibold text-gray-800" style={poppins}>{label}</p>
-                                            <p className="text-xs text-gray-400" style={poppins}>{description} · {Math.round(weight * 100)}% weight</p>
+                                            <p className="text-sm font-semibold text-black" style={poppins}>{label}</p>
+                                            <p className="text-xs text-black" style={poppins}>{description} · {Math.round(weight * 100)}% weight</p>
                                         </div>
                                     </div>
                                     <GradeSlider
@@ -387,15 +387,15 @@ export default function SubmissionReviewPage() {
                         </div>
 
                         {/* Final Grade Display */}
-                        <div className="mt-6 pt-5 border-t border-gray-100">
+                        <div className="mt-6 pt-5 border-t border-brand-blue/20">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-xs text-gray-500 mb-0.5" style={poppins}>Final Grade</p>
+                                    <p className="text-xs text-black mb-0.5" style={poppins}>Final Grade</p>
                                     <p className={`text-3xl font-bold ${gradeInfo.color}`} style={{ ...outfit, fontWeight: 800 }}>
-                                        {finalGrade.toFixed(2)} <span className="text-lg text-gray-400">/ 5.00</span>
+                                        {finalGrade.toFixed(2)} <span className="text-lg text-black">/ 5.00</span>
                                     </p>
                                 </div>
-                                <div className={`px-4 py-2 rounded-xl text-sm font-bold ${gradeInfo.color} bg-gray-50`} style={poppins}>
+                                <div className={`px-4 py-2 rounded-xl text-sm font-bold ${gradeInfo.color} bg-white`} style={poppins}>
                                     {gradeInfo.label}
                                 </div>
                             </div>
@@ -403,13 +403,13 @@ export default function SubmissionReviewPage() {
                     </div>
 
                     {/* Admin Notes */}
-                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
                         <button
-                            className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-gray-50 transition-colors"
+                            className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white transition-colors"
                             onClick={() => setNotesOpen(o => !o)}
                         >
-                            <h2 className="text-base font-bold text-gray-900" style={{ ...outfit, fontWeight: 700 }}>Admin Notes / Feedback</h2>
-                            {notesOpen ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+                            <h2 className="text-base font-bold text-black" style={{ ...outfit, fontWeight: 700 }}>Admin Notes / Feedback</h2>
+                            {notesOpen ? <ChevronUp className="w-4 h-4 text-black" /> : <ChevronDown className="w-4 h-4 text-black" />}
                         </button>
                         {notesOpen && (
                             <div className="px-6 pb-5">
@@ -420,10 +420,10 @@ export default function SubmissionReviewPage() {
                                     disabled={isReviewed}
                                     placeholder="Provide detailed feedback for the student. Required before rejecting."
                                     maxLength={2000}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none resize-none transition-all disabled:bg-gray-50 disabled:text-gray-500"
+                                    className="w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-sm text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none resize-none transition-all disabled:bg-white disabled:text-black"
                                     style={poppins}
                                 />
-                                <p className="text-xs text-gray-400 text-right mt-1" style={poppins}>{adminNotes.length}/2000</p>
+                                <p className="text-xs text-black text-right mt-1" style={poppins}>{adminNotes.length}/2000</p>
                             </div>
                         )}
                     </div>
@@ -443,7 +443,7 @@ export default function SubmissionReviewPage() {
                             <button
                                 onClick={handleSaveDraft}
                                 disabled={saving}
-                                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-sm transition-all disabled:opacity-60"
+                                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-brand-blue/20 text-black hover:bg-white text-sm transition-all disabled:opacity-60"
                                 style={{ ...poppins, fontWeight: 600 }}
                             >
                                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -470,7 +470,7 @@ export default function SubmissionReviewPage() {
                                 </button>
                             </div>
                             {!metricsAllFilled && (
-                                <p className="text-xs text-gray-400 text-center" style={poppins}>Fill all 5 metrics to enable approval</p>
+                                <p className="text-xs text-black text-center" style={poppins}>Fill all 5 metrics to enable approval</p>
                             )}
                         </div>
                     )}

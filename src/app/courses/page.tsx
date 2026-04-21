@@ -56,11 +56,11 @@ export default async function CoursesPage({
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-white">
       <Navbar />
       <div className="pt-24">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 to-blue-600 py-16">
+        <div className="bg-brand-blue py-16">
           <div className="max-w-7xl mx-auto px-6">
             <h1
               className="text-4xl font-bold text-white mb-4"

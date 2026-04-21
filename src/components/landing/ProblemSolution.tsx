@@ -12,59 +12,59 @@ const ProblemSolution = () => {
       label: 'FEATURE',
       title: 'Core Engineering Focus',
       description: 'Deep dive into specialized modules including Mechanical, Civil, Electrical, and Chemical Engineering with industry-standard tools.',
-      gradient: 'from-blue-500 to-cyan-500',
-      bgGradient: 'from-blue-50 to-cyan-50',
-      shadow: 'shadow-blue-500/30',
-      neonColor: 'rgba(59, 130, 246, 0.5)',
-      neonRing: 'rgba(59, 130, 246, 0.3)'
+      gradient: 'from-sky-400 to-brand-blue',
+      bgGradient: 'from-sky-50 to-white',
+      shadow: 'shadow-brand-blue/20',
+      neonColor: 'rgba(14, 165, 233, 0.4)',
+      neonRing: 'rgba(14, 165, 233, 0.2)'
     },
     {
       icon: RocketLaunch,
       label: 'FEATURE',
       title: 'Real Startup Internships',
       description: 'Gain hands-on experience by solving actual problems for high-growth startups and established companies.',
-      gradient: 'from-purple-500 to-pink-500',
-      bgGradient: 'from-purple-50 to-pink-50',
-      shadow: 'shadow-purple-500/30',
-      neonColor: 'rgba(168, 85, 247, 0.5)',
-      neonRing: 'rgba(168, 85, 247, 0.3)'
+      gradient: 'from-brand-blue to-sky-600',
+      bgGradient: 'from-sky-50 to-white',
+      shadow: 'shadow-brand-blue/30',
+      neonColor: 'rgba(14, 165, 233, 0.5)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     },
     {
       icon: Psychology,
       label: 'FEATURE',
       title: 'Expert Mentorship',
       description: '1-on-1 sessions with industry leaders from Fortune 500 companies and successful startup founders.',
-      gradient: 'from-orange-500 to-red-500',
-      bgGradient: 'from-orange-50 to-red-50',
-      shadow: 'shadow-orange-500/30',
-      neonColor: 'rgba(249, 115, 22, 0.5)',
-      neonRing: 'rgba(249, 115, 22, 0.3)'
+      gradient: 'from-sky-500 to-sky-700',
+      bgGradient: 'from-sky-50 to-white',
+      shadow: 'shadow-brand-blue/30',
+      neonColor: 'rgba(14, 165, 233, 0.5)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     },
     {
       icon: WorkspacePremium,
       label: 'FEATURE',
       title: 'Global Certification',
       description: 'Receive industry-recognized credentials verified by faculty and accepted globally upon successful completion.',
-      gradient: 'from-emerald-500 to-teal-500',
-      bgGradient: 'from-emerald-50 to-teal-50',
-      shadow: 'shadow-emerald-500/30',
-      neonColor: 'rgba(16, 185, 129, 0.5)',
-      neonRing: 'rgba(16, 185, 129, 0.3)'
+      gradient: 'from-sky-400 to-sky-600',
+      bgGradient: 'from-sky-50 to-white',
+      shadow: 'shadow-brand-blue/30',
+      neonColor: 'rgba(14, 165, 233, 0.5)',
+      neonRing: 'rgba(14, 165, 233, 0.3)'
     }
   ];
 
   return (
-    <section className="relative py-24 bg-gradient-to-b from-white via-purple-50/30 to-white overflow-hidden">
-      {/* Floating Gradient Orbs */}
-      <div className="absolute top-1/4 left-10 w-80 h-80 bg-gradient-to-br from-purple-300 to-blue-300 rounded-full blur-3xl opacity-20 animate-pulse" />
-      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-gradient-to-br from-cyan-300 to-indigo-300 rounded-full blur-3xl opacity-20 animate-pulse animation-delay-1000" />
-      <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-gradient-to-br from-pink-300 to-purple-300 rounded-full blur-3xl opacity-10 animate-pulse animation-delay-2000" />
+    <section className="relative py-24 bg-linear-to-b from-slate-50 via-white to-white overflow-hidden">
+      {/* Floating Gradient Orbs - Softened */}
+      <div className="absolute top-1/4 left-10 w-80 h-80 bg-linear-to-br from-slate-200/20 to-sky-100/20 rounded-full animate-pulse" />
+      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-linear-to-br from-slate-100/30 to-white rounded-full animate-pulse animation-delay-1000" />
+      <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-linear-to-br from-sky-50/20 to-slate-100/20 rounded-full animate-pulse animation-delay-2000" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in">
           <h2
-            className="bg-gradient-to-r from-purple-900 via-blue-900 to-purple-900 bg-clip-text text-transparent mb-4"
+            className="text-slate-900 mb-4"
             style={{ 
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 800,
@@ -75,7 +75,7 @@ const ProblemSolution = () => {
             The Sprintern Advantage
           </h2>
           <p
-            className="text-gray-600 max-w-3xl mx-auto"
+            className="text-slate-600 max-w-3xl mx-auto"
             style={{ 
               fontFamily: "'Poppins', sans-serif",
               fontWeight: 400,
@@ -99,7 +99,7 @@ const ProblemSolution = () => {
                 className="relative transition-all duration-500"
                 style={{ 
                   animationDelay: `${index * 100}ms`,
-                  filter: hoveredCard !== null && hoveredCard !== index ? 'blur(2px) brightness(0.92)' : 'blur(0px) brightness(1)',
+                  filter: hoveredCard !== null && hoveredCard !== index ? 'brightness(0.92)' : 'brightness(1)',
                   opacity: hoveredCard !== null && hoveredCard !== index ? 0.75 : 1
                 }}
                 onMouseEnter={() => setHoveredCard(index)}
@@ -107,10 +107,10 @@ const ProblemSolution = () => {
               >
                 {/* Enhanced 3D Shadow - moves on hover */}
                 <div 
-                  className={`absolute inset-0 bg-gradient-to-br ${feature.bgGradient} rounded-3xl opacity-50 transition-all duration-500 ease-out`}
+                  className={`absolute inset-0 bg-slate-100 rounded-3xl opacity-50 transition-all duration-500 ease-out`}
                   style={{
                     transform: isHovered 
-                      ? 'translate(8px, 8px)' 
+                      ? 'translate(4px, 4px)' 
                       : 'translate(4px, 4px)'
                   }}
                 />
@@ -120,63 +120,39 @@ const ProblemSolution = () => {
                   className="absolute -inset-4 rounded-3xl transition-all duration-700 ease-out"
                   style={{ 
                     background: `radial-gradient(circle at center, ${feature.neonColor}, transparent 70%)`,
-                    opacity: isHovered ? 1 : 0,
-                    filter: 'blur(24px)'
+                    opacity: isHovered ? 0.35 : 0,
                   }}
                 />
                 <div 
                   className="absolute -inset-2 rounded-3xl transition-all duration-500 ease-out"
                   style={{ 
                     background: `radial-gradient(circle at center, ${feature.neonRing}, transparent 70%)`,
-                    opacity: isHovered ? 1 : 0,
-                    filter: 'blur(16px)'
+                    opacity: isHovered ? 0.45 : 0,
                   }}
                 />
                 
-                {/* Enhanced Glassmorphic Card */}
+                {/* Enhanced Card */}
                 <div 
-                  className="relative backdrop-blur-2xl rounded-3xl p-8 border transition-all duration-500 ease-out cursor-pointer"
+                  className="relative rounded-3xl p-8 border transition-all duration-500 ease-out cursor-pointer"
                   style={{ 
-                    borderColor: isHovered ? 'rgba(255, 255, 255, 0.8)' : 'rgba(255, 255, 255, 0.5)',
-                    background: isHovered 
-                      ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%)'
-                      : 'linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.7) 100%)',
+                    borderColor: isHovered ? '#E2E8F0' : '#F1F5F9',
+                    background: '#FFFFFF',
                     boxShadow: isHovered
-                      ? `0 25px 60px ${feature.neonRing}, inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 0 40px rgba(255, 255, 255, 0.5)`
-                      : '0 8px 32px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.3)',
+                      ? `0 14px 32px rgba(76, 174, 241, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1)`
+                      : '0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
                     transform: isHovered 
-                      ? 'translate(-4px, -4px)' 
+                      ? 'translate(-2px, -2px)' 
                       : 'translate(0, 0)'
                   }}
                 >
-                  {/* Enhanced Shine Effect - simple left to right sweep */}
-                  <div 
-                    className="absolute inset-0 rounded-3xl pointer-events-none transition-all duration-700 ease-out overflow-hidden"
-                  >
-                    <div 
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-1000 ease-out"
-                      style={{
-                        transform: isHovered 
-                          ? 'translateX(100%)' 
-                          : 'translateX(-100%)',
-                        width: '200%'
-                      }}
-                    />
-                  </div>
-                  
                   {/* Feature Label with subtle glow */}
                   <span
-                    className="inline-block px-3 py-1 rounded-full backdrop-blur-lg bg-white/70 border text-gray-600 mb-4 transition-all duration-300 relative"
+                    className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-900 mb-4 transition-all duration-300 relative"
                     style={{ 
                       fontFamily: "'Poppins', sans-serif",
                       fontWeight: 600,
                       fontSize: '11px',
                       letterSpacing: '0.5px',
-                      borderColor: isHovered ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.8)',
-                      boxShadow: isHovered 
-                        ? `0 4px 20px ${feature.neonRing}, inset 0 1px 0 rgba(255, 255, 255, 0.9)` 
-                        : '0 4px 12px rgba(0, 0, 0, 0.05)',
-                      transform: isHovered ? 'scale(1.05)' : 'scale(1)'
                     }}
                   >
                     {feature.label}
@@ -186,42 +162,26 @@ const ProblemSolution = () => {
                   <div className="flex items-start gap-4 mb-4">
                     {/* Enhanced 3D Icon with smooth animation */}
                     <div 
-                      className={`flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center shadow-lg ${feature.shadow} relative overflow-hidden transition-all duration-500 ease-out`}
+                      className={`flex-shrink-0 w-16 h-16 rounded-2xl bg-brand-blue flex items-center justify-center shadow-lg relative overflow-hidden transition-all duration-500 ease-out`}
                       style={{ 
                         boxShadow: isHovered 
-                          ? `0 20px 48px ${feature.neonColor}, inset 0 -6px 12px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(255, 255, 255, 0.4)`
-                          : `0 8px 24px ${feature.neonRing}, inset 0 -4px 8px rgba(0, 0, 0, 0.1)`,
+                          ? `0 12px 28px rgba(76, 174, 241, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.35)`
+                          : `0 8px 24px rgba(76, 174, 241, 0.1)`,
                         transform: isHovered 
-                          ? 'scale(1.2) rotate(10deg) translateY(-4px)' 
+                          ? 'scale(1.08) rotate(4deg) translateY(-2px)' 
                           : 'scale(1) rotate(0deg) translateY(0)',
-                        transformStyle: 'preserve-3d'
                       }}
                     >
-                      {/* Icon shine effect */}
-                      <div 
-                        className="absolute inset-0 bg-gradient-to-tr from-white/40 via-transparent to-transparent transition-opacity duration-500"
-                        style={{ opacity: isHovered ? 1 : 0.3 }}
-                      />
-                      
                       <Icon 
                         sx={{ 
                           fontSize: 32, 
                           color: 'white',
-                          transition: 'all 0.5s ease-out',
-                          transform: isHovered ? 'scale(1.15) rotate(-10deg)' : 'scale(1) rotate(0deg)',
-                          position: 'relative',
-                          zIndex: 10
                         }} 
                       />
-                      
-                      {/* Multi-layer inner glow */}
-                      <div className="absolute inset-2 rounded-xl bg-white/20" />
-                      <div className="absolute inset-3 rounded-lg bg-white/10" />
                     </div>
                     
-                    {/* Title with smooth gradient transition */}
                     <h3
-                      className="text-gray-900 pt-2 flex-1 transition-all duration-500"
+                      className="text-slate-900 pt-2 flex-1 transition-all duration-500"
                       style={{ 
                         fontFamily: "'Outfit', sans-serif",
                         fontWeight: 700,
@@ -241,7 +201,7 @@ const ProblemSolution = () => {
                       fontWeight: 400,
                       fontSize: '16px',
                       lineHeight: '1.6',
-                      color: isHovered ? '#1f2937' : '#4b5563'
+                      color: isHovered ? '#0F172A' : '#64748B'
                     }}
                   >
                     {feature.description}
@@ -253,7 +213,7 @@ const ProblemSolution = () => {
                     style={{ 
                       transform: isHovered ? 'scaleX(1)' : 'scaleX(0)',
                       transformOrigin: 'left',
-                      boxShadow: isHovered ? `0 0 24px ${feature.neonColor}, 0 0 48px ${feature.neonRing}` : 'none'
+                      boxShadow: isHovered ? `0 0 10px ${feature.neonColor}, 0 0 18px ${feature.neonRing}` : 'none'
                     }}
                   >
                     {/* Animated shine on border */}

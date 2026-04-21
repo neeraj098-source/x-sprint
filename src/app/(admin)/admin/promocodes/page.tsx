@@ -120,78 +120,78 @@ export default function AdminPromocodesPage() {
   const modalForm = (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center px-6 pt-6 pb-4 border-b border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>
+        <div className="flex justify-between items-center px-6 pt-6 pb-4 border-b border-brand-blue/20">
+          <h2 className="text-xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>
             {mode === 'edit' ? 'Edit Promocode' : 'Create Promocode'}
           </h2>
-          <button onClick={() => setMode(null)} className="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center">
-            <X className="w-4 h-4 text-gray-500" />
+          <button onClick={() => setMode(null)} className="w-8 h-8 rounded-xl bg-white hover:bg-white flex items-center justify-center">
+            <X className="w-4 h-4 text-black" />
           </button>
         </div>
         <form onSubmit={handleSave} className="p-6 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Code *</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Code *</label>
               <input autoFocus type="text" value={formData.code} required
                 onChange={e => setFormData(f => ({ ...f, code: e.target.value.toUpperCase() }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none font-mono uppercase text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none font-mono uppercase text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Type</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Type</label>
               <select value={formData.discountType} onChange={e => setFormData(f => ({ ...f, discountType: e.target.value as any }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins}>
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins}>
                 <option value="percentage">Percentage (%)</option>
                 <option value="fixed">Fixed (₹)</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Discount Value</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Discount Value</label>
               <input type="number" value={formData.discountValue} min={0} required
                 onChange={e => setFormData(f => ({ ...f, discountValue: +e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Max Discount (₹)</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Max Discount (₹)</label>
               <input type="number" value={formData.maxDiscount} min={0}
                 onChange={e => setFormData(f => ({ ...f, maxDiscount: +e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Usage Limit (0 = unlimited)</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Usage Limit (0 = unlimited)</label>
               <input type="number" value={formData.usageLimit} min={0}
                 onChange={e => setFormData(f => ({ ...f, usageLimit: +e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Per User Limit</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Per User Limit</label>
               <input type="number" value={formData.perUserLimit} min={1}
                 onChange={e => setFormData(f => ({ ...f, perUserLimit: +e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Valid From *</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Valid From *</label>
               <input type="date" value={formData.validFrom} required
                 onChange={e => setFormData(f => ({ ...f, validFrom: e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Valid Until *</label>
+              <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Valid Until *</label>
               <input type="date" value={formData.validUntil} required
                 onChange={e => setFormData(f => ({ ...f, validUntil: e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none text-gray-900" style={poppins} />
+                className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none text-black" style={poppins} />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1" style={poppins}>Description</label>
+            <label className="block text-sm font-semibold text-black mb-1" style={poppins}>Description</label>
             <textarea rows={2} value={formData.description}
               onChange={e => setFormData(f => ({ ...f, description: e.target.value }))}
               placeholder="Short note about this promo…"
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500 outline-none resize-none text-gray-900" style={poppins} />
+              className="w-full px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue outline-none resize-none text-black" style={poppins} />
           </div>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={() => setMode(null)} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm hover:bg-gray-50" style={poppins}>Cancel</button>
+            <button type="button" onClick={() => setMode(null)} className="flex-1 py-2.5 rounded-xl border border-brand-blue/20 text-black text-sm hover:bg-white" style={poppins}>Cancel</button>
             <button type="submit" disabled={saving}
-              className="flex-1 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm disabled:opacity-60 flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 rounded-xl bg-brand-blue text-white text-sm disabled:opacity-60 flex items-center justify-center gap-2"
               style={{ ...poppins, fontWeight: 600 }}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               {mode === 'edit' ? 'Save Changes' : 'Create'}
@@ -216,12 +216,12 @@ export default function AdminPromocodesPage() {
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-2" style={{ ...outfit, fontWeight: 800 }}>Delete Promocode?</h2>
-            <p className="text-sm text-gray-500 mb-6" style={poppins}>
+            <h2 className="text-lg font-bold text-black mb-2" style={{ ...outfit, fontWeight: 800 }}>Delete Promocode?</h2>
+            <p className="text-sm text-black mb-6" style={poppins}>
               This will permanently delete <strong className="font-mono">{deleteTarget.code}</strong>. All associated usage records will remain.
             </p>
             <div className="flex gap-3">
-              <button onClick={() => setDeleteTarget(null)} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm hover:bg-gray-50" style={poppins}>Cancel</button>
+              <button onClick={() => setDeleteTarget(null)} className="flex-1 py-2.5 rounded-xl border border-brand-blue/20 text-black text-sm hover:bg-white" style={poppins}>Cancel</button>
               <button onClick={handleDelete} disabled={deleting}
                 className="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm disabled:opacity-60 flex items-center justify-center gap-2 hover:bg-red-700"
                 style={{ ...poppins, fontWeight: 600 }}>
@@ -237,81 +237,81 @@ export default function AdminPromocodesPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Promocodes</h1>
-          <p className="text-gray-500 mt-1 text-sm" style={poppins}>Create discount codes students can apply during course checkout to reduce the course price</p>
+          <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Promocodes</h1>
+          <p className="text-black mt-1 text-sm" style={poppins}>Create discount codes students can apply during course checkout to reduce the course price</p>
         </div>
         <button onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg transition-all text-sm"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-blue text-white hover:shadow-lg transition-all text-sm"
           style={{ ...poppins, fontWeight: 600 }}>
           <Plus className="w-4 h-4" /> Create Promocode
         </button>
       </div>
 
       {/* Search */}
-      <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6">
+      <div className="bg-white rounded-2xl p-4 border border-brand-blue/20 shadow-sm mb-6">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
           <input type="text" placeholder="Search promocodes…" value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm text-gray-900" style={poppins} />
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm text-black" style={poppins} />
         </div>
       </div>
 
       {/* Grid */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6 animate-pulse">
-            {[...Array(6)].map((_, i) => <div key={i} className="h-40 bg-gray-100 rounded-xl" />)}
+            {[...Array(6)].map((_, i) => <div key={i} className="h-40 bg-white rounded-xl" />)}
           </div>
         ) : promocodes.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-400" style={poppins}>No promocodes found</p>
+            <p className="text-black" style={poppins}>No promocodes found</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
             {promocodes.map(promo => (
-              <div key={promo.id} className="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow bg-white group">
+              <div key={promo.id} className="border border-brand-blue/20 rounded-2xl p-5 hover:shadow-md transition-shadow bg-white group">
                 {/* Header row */}
                 <div className="flex items-start justify-between mb-3">
                   <div className="min-w-0">
-                    <p className="font-bold text-lg text-gray-900 font-mono" style={{ ...outfit, fontWeight: 800 }}>{promo.code}</p>
-                    <p className="text-xs text-gray-400 truncate" style={poppins}>{promo.description || 'No description'}</p>
+                    <p className="font-bold text-lg text-black font-mono" style={{ ...outfit, fontWeight: 800 }}>{promo.code}</p>
+                    <p className="text-xs text-black truncate" style={poppins}>{promo.description || 'No description'}</p>
                   </div>
                   <button onClick={() => handleToggle(promo.id, promo.isActive)} className="ml-2 shrink-0 cursor-pointer">
-                    {promo.isActive ? <ToggleRight className="w-7 h-7 text-green-600" /> : <ToggleLeft className="w-7 h-7 text-gray-400" />}
+                    {promo.isActive ? <ToggleRight className="w-7 h-7 text-green-600" /> : <ToggleLeft className="w-7 h-7 text-black" />}
                   </button>
                 </div>
 
                 {/* Discount info */}
-                <div className="bg-purple-50 rounded-xl px-4 py-2.5 mb-3">
-                  <p className="font-bold text-purple-700 text-lg" style={{ ...outfit, fontWeight: 800 }}>
+                <div className="bg-brand-blue/5 rounded-xl px-4 py-2.5 mb-3">
+                  <p className="font-bold text-brand-blue text-lg" style={{ ...outfit, fontWeight: 800 }}>
                     {promo.discountType === 'percentage' ? `${promo.discountValue}%` : `₹${promo.discountValue}`}
                     {promo.discountType === 'percentage' && (promo.maxDiscount ?? 0) > 0 && (
-                      <span className="text-sm font-normal text-purple-500 ml-1">max ₹{promo.maxDiscount}</span>
+                      <span className="text-sm font-normal text-brand-blue ml-1">max ₹{promo.maxDiscount}</span>
                     )}
                   </p>
-                  <p className="text-xs text-purple-400" style={poppins}>{promo.usageCount} / {promo.usageLimit ?? 'Unlimited'} uses</p>
+                  <p className="text-xs text-brand-blue" style={poppins}>{promo.usageCount} / {promo.usageLimit ?? 'Unlimited'} uses</p>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full h-1.5 rounded-full bg-gray-100 mb-3">
+                <div className="w-full h-1.5 rounded-full bg-white mb-3">
                   <div
-                    className="h-1.5 rounded-full bg-linear-to-r from-purple-500 to-blue-500"
+                    className="h-1.5 rounded-full bg-linear-to-r bg-brand-blue"
                     style={{ width: `${promo.usageLimit ? Math.min(100, (promo.usageCount / promo.usageLimit) * 100) : 0}%` }}
                   />
                 </div>
 
                 {/* Validity */}
-                <p className="text-xs text-gray-400 mb-3" style={poppins}>
+                <p className="text-xs text-black mb-3" style={poppins}>
                   {fmt(promo.validFrom)} — {fmt(promo.validUntil)}
                 </p>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-3 border-t border-gray-50 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className={`flex-1 text-center px-2 py-1 rounded-lg text-xs font-semibold ${promo.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`} style={poppins}>
+                <div className="flex items-center gap-2 pt-3 border-t border-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className={`flex-1 text-center px-2 py-1 rounded-lg text-xs font-semibold ${promo.isActive ? 'bg-green-100 text-green-700' : 'bg-white text-black'}`} style={poppins}>
                     {promo.isActive ? 'Active' : 'Inactive'}
                   </span>
-                  <button onClick={() => openEdit(promo)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"><Edit2 className="w-3.5 h-3.5 text-gray-600" /></button>
+                  <button onClick={() => openEdit(promo)} className="p-1.5 rounded-lg hover:bg-white transition-colors"><Edit2 className="w-3.5 h-3.5 text-black" /></button>
                   <button onClick={() => setDeleteTarget(promo)} className="p-1.5 rounded-lg hover:bg-red-100 transition-colors"><Trash2 className="w-3.5 h-3.5 text-red-500" /></button>
                 </div>
               </div>

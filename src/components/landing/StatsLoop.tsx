@@ -12,10 +12,10 @@ interface StatItem {
 
 const StatsLoop = () => {
   const stats: StatItem[] = [
-    { label: 'Total Duration', value: '14 Days', icon: Clock, color: 'from-purple-500 to-violet-600', neon: 'rgba(139, 92, 246, 0.3)' },
-    { label: 'Learning Phases', value: '6 Stages', icon: Target, color: 'from-blue-500 to-cyan-600', neon: 'rgba(59, 130, 246, 0.3)' },
-    { label: 'Active Projects', value: '1 Major', icon: Code, color: 'from-emerald-500 to-teal-600', neon: 'rgba(16, 185, 129, 0.3)' },
-    { label: 'Students Enrolled', value: '15K+', icon: Users, color: 'from-orange-500 to-pink-600', neon: 'rgba(249, 115, 22, 0.3)' },
+    { label: 'Total Duration', value: '14 Days', icon: Clock, color: 'from-sky-400 to-brand-blue', neon: 'rgba(14, 165, 233, 0.3)' },
+    { label: 'Learning Phases', value: '6 Stages', icon: Target, color: 'from-sky-500 to-sky-600', neon: 'rgba(14, 165, 233, 0.3)' },
+    { label: 'Active Projects', value: '1 Major', icon: Code, color: 'from-brand-blue to-sky-700', neon: 'rgba(14, 165, 233, 0.3)' },
+    { label: 'Students Enrolled', value: '15K+', icon: Users, color: 'from-sky-400 to-sky-600', neon: 'rgba(14, 165, 233, 0.3)' },
   ];
 
   const duplicatedStats = [...stats, ...stats, ...stats];
@@ -25,11 +25,11 @@ const StatsLoop = () => {
       {/* Fade edges */}
       <div
         className="absolute left-0 top-0 bottom-0 w-16 md:w-24 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to right, rgba(250, 245, 255, 1), transparent)' }}
+        style={{ background: 'linear-gradient(to right, rgba(255, 255, 255, 1), transparent)' }}
       />
       <div
         className="absolute right-0 top-0 bottom-0 w-16 md:w-24 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to left, rgba(250, 245, 255, 1), transparent)' }}
+        style={{ background: 'linear-gradient(to left, rgba(255, 255, 255, 1), transparent)' }}
       />
 
       {/* Scrolling container */}
@@ -49,7 +49,7 @@ const StatsLoop = () => {
               style={{ width: '180px' }}
             >
               {/* 3D Shadow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-200/30 to-blue-200/30 rounded-2xl transform translate-y-0 translate-x-0 group-hover:translate-y-1 group-hover:translate-x-1 transition-all duration-300 ease-out" />
+              <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/30 to-blue-200/30 rounded-2xl transform translate-y-0 translate-x-0 group-hover:translate-y-1 group-hover:translate-x-1 transition-all duration-300 ease-out" />
 
               {/* Neon Glow Ring */}
               <div
@@ -60,7 +60,7 @@ const StatsLoop = () => {
               {/* Card */}
               <div
                 className="relative backdrop-blur-2xl rounded-2xl p-4 border border-white/60 bg-gradient-to-br from-white/80 to-white/60 hover:from-white/90 hover:to-white/80 transition-all duration-300 hover:-translate-y-1 hover:-translate-x-1 text-center"
-                style={{ boxShadow: '0 4px 16px rgba(139, 92, 246, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)' }}
+                style={{ boxShadow: '0 4px 16px rgba(14, 165, 233, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)' }}
               >
                 {/* Shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-100 transform -translate-x-full group-hover:translate-x-full transition-all duration-700 ease-in-out rounded-2xl" />
@@ -84,7 +84,7 @@ const StatsLoop = () => {
                 </div>
 
                 <div
-                  className="text-gray-600"
+                  className="text-black"
                   style={{
                     fontFamily: "'Poppins', sans-serif",
                     fontWeight: 500,

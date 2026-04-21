@@ -82,7 +82,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
       </div>
     );
   }
@@ -90,28 +90,28 @@ export default function AdminSettingsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Settings</h1>
-        <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>Configure platform settings</p>
+        <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Settings</h1>
+        <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>Configure platform settings</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
           {/* Sidebar */}
           <div className="p-4">
             <nav className="space-y-1">
-              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-purple-50 text-purple-700" style={{ ...poppins, fontWeight: 500 }}>
+              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-brand-blue/5 text-brand-blue" style={{ ...poppins, fontWeight: 500 }}>
                 <Settings className="w-5 h-5" />
                 General
               </button>
-              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50" style={{ ...poppins, fontWeight: 500 }}>
+              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-black hover:bg-white" style={{ ...poppins, fontWeight: 500 }}>
                 <DollarSign className="w-5 h-5" />
                 Payments
               </button>
-              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50" style={{ ...poppins, fontWeight: 500 }}>
+              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-black hover:bg-white" style={{ ...poppins, fontWeight: 500 }}>
                 <Bell className="w-5 h-5" />
                 Notifications
               </button>
-              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50" style={{ ...poppins, fontWeight: 500 }}>
+              <button className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-black hover:bg-white" style={{ ...poppins, fontWeight: 500 }}>
                 <Shield className="w-5 h-5" />
                 Security
               </button>
@@ -123,25 +123,25 @@ export default function AdminSettingsPage() {
             <div className="space-y-6">
               {/* General Settings */}
               <div>
-                <h2 className="text-lg font-bold text-gray-900 mb-4" style={{ ...outfit, fontWeight: 700 }}>General Settings</h2>
+                <h2 className="text-lg font-bold text-black mb-4" style={{ ...outfit, fontWeight: 700 }}>General Settings</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Site Name</label>
+                    <label className="block text-sm font-medium text-black mb-1" style={poppins}>Site Name</label>
                     <input
                       type="text"
                       value={(settings.site_name as string) || 'Sprintern'}
                       onChange={(e) => updateSetting('site_name', e.target.value)}
-                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500"
+                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue"
                       style={poppins}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Support Email</label>
+                    <label className="block text-sm font-medium text-black mb-1" style={poppins}>Support Email</label>
                     <input
                       type="email"
                       value={(settings.support_email as string) || 'support@sprintern.in'}
                       onChange={(e) => updateSetting('support_email', e.target.value)}
-                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500"
+                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue"
                       style={poppins}
                     />
                   </div>
@@ -149,28 +149,28 @@ export default function AdminSettingsPage() {
               </div>
 
               {/* Referral Settings */}
-              <div className="pt-6 border-t border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900 mb-4" style={{ ...outfit, fontWeight: 700 }}>Referral Settings</h2>
+              <div className="pt-6 border-t border-brand-blue/20">
+                <h2 className="text-lg font-bold text-black mb-4" style={{ ...outfit, fontWeight: 700 }}>Referral Settings</h2>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between max-w-md">
                     <div>
-                      <p className="font-medium text-gray-900" style={poppins}>Enable Referrals</p>
-                      <p className="text-sm text-gray-500" style={poppins}>Allow users to refer friends</p>
+                      <p className="font-medium text-black" style={poppins}>Enable Referrals</p>
+                      <p className="text-sm text-black" style={poppins}>Allow users to refer friends</p>
                     </div>
                     <button
                       onClick={() => updateSetting('referrals_enabled', !settings.referrals_enabled)}
-                      className={`w-12 h-6 rounded-full transition-colors ${settings.referrals_enabled ? 'bg-purple-600' : 'bg-gray-300'}`}
+                      className={`w-12 h-6 rounded-full transition-colors ${settings.referrals_enabled ? 'bg-brand-blue' : 'bg-white'}`}
                     >
                       <div className={`w-5 h-5 bg-white rounded-full shadow transform transition-transform ${settings.referrals_enabled ? 'translate-x-6' : 'translate-x-0.5'}`} />
                     </button>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Referral Bonus (₹)</label>
+                    <label className="block text-sm font-medium text-black mb-1" style={poppins}>Referral Bonus (₹)</label>
                     <input
                       type="number"
                       value={(settings.referral_bonus as number) || 50}
                       onChange={(e) => updateSetting('referral_bonus', parseInt(e.target.value))}
-                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500"
+                      className="w-full max-w-md px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue"
                       style={poppins}
                     />
                   </div>
@@ -178,32 +178,32 @@ export default function AdminSettingsPage() {
               </div>
 
               {/* Withdrawal Settings */}
-              <div className="pt-6 border-t border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900 mb-4" style={{ ...outfit, fontWeight: 700 }}>Withdrawal Settings</h2>
+              <div className="pt-6 border-t border-brand-blue/20">
+                <h2 className="text-lg font-bold text-black mb-4" style={{ ...outfit, fontWeight: 700 }}>Withdrawal Settings</h2>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1" style={poppins}>Minimum Withdrawal (₹)</label>
+                  <label className="block text-sm font-medium text-black mb-1" style={poppins}>Minimum Withdrawal (₹)</label>
                   <input
                     type="number"
                     value={(settings.min_withdrawal as number) || 100}
                     onChange={(e) => updateSetting('min_withdrawal', parseInt(e.target.value))}
-                    className="w-full max-w-md px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-purple-500"
+                    className="w-full max-w-md px-4 py-2.5 rounded-xl border border-brand-blue/20 focus:ring-2 focus:ring-brand-blue"
                     style={poppins}
                   />
                 </div>
               </div>
 
               {/* Notification Settings */}
-              <div className="pt-6 border-t border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900 mb-4" style={{ ...outfit, fontWeight: 700 }}>Notification Settings</h2>
+              <div className="pt-6 border-t border-brand-blue/20">
+                <h2 className="text-lg font-bold text-black mb-4" style={{ ...outfit, fontWeight: 700 }}>Notification Settings</h2>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between max-w-md">
                     <div>
-                      <p className="font-medium text-gray-900" style={poppins}>Email Notifications</p>
-                      <p className="text-sm text-gray-500" style={poppins}>Send email notifications to users</p>
+                      <p className="font-medium text-black" style={poppins}>Email Notifications</p>
+                      <p className="text-sm text-black" style={poppins}>Send email notifications to users</p>
                     </div>
                     <button
                       onClick={() => updateSetting('email_notifications', !settings.email_notifications)}
-                      className={`w-12 h-6 rounded-full transition-colors ${settings.email_notifications ? 'bg-purple-600' : 'bg-gray-300'}`}
+                      className={`w-12 h-6 rounded-full transition-colors ${settings.email_notifications ? 'bg-brand-blue' : 'bg-white'}`}
                     >
                       <div className={`w-5 h-5 bg-white rounded-full shadow transform transition-transform ${settings.email_notifications ? 'translate-x-6' : 'translate-x-0.5'}`} />
                     </button>
@@ -212,11 +212,11 @@ export default function AdminSettingsPage() {
               </div>
 
               {/* Save Button */}
-              <div className="pt-6 border-t border-gray-100 flex items-center gap-4">
+              <div className="pt-6 border-t border-brand-blue/20 flex items-center gap-4">
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg disabled:opacity-50"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-blue text-white hover:shadow-lg disabled:opacity-50"
                   style={{ ...poppins, fontWeight: 600 }}
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

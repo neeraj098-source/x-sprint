@@ -160,13 +160,13 @@ export default function OtpVerification() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
-            className="bg-white p-8 rounded-3xl shadow-xl shadow-purple-500/5 border border-purple-100"
+            className="bg-white p-8 rounded-3xl shadow-xl shadow-brand-blue/20 border border-brand-blue/30"
           >
-            <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-6">
-              <Mail className="w-6 h-6 text-purple-600" />
+            <div className="w-12 h-12 bg-brand-blue/5 rounded-2xl flex items-center justify-center mb-6">
+              <Mail className="w-6 h-6 text-brand-blue" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2 font-outfit">Sign in with Email</h2>
-            <p className="text-gray-500 mb-6 font-poppins text-sm">We'll send a secure one-time password to your inbox — no password needed.</p>
+            <h2 className="text-2xl font-bold text-black mb-2 font-outfit">Sign in with Email</h2>
+            <p className="text-black mb-6 font-poppins text-sm">We'll send a secure one-time password to your inbox — no password needed.</p>
             
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
@@ -177,8 +177,8 @@ export default function OtpVerification() {
                   placeholder="Enter your email"
                   required
                   autoFocus
-                  className={`w-full px-4 py-3 rounded-xl bg-gray-50 border transition-all focus:outline-none focus:ring-2 focus:bg-white font-poppins ${
-                    error ? 'border-red-300 focus:ring-red-200' : 'border-gray-200 focus:border-purple-400 focus:ring-purple-100'
+                  className={`w-full px-4 py-3 rounded-xl bg-white border transition-all focus:outline-none focus:ring-2 focus:bg-white font-poppins ${
+                    error ? 'border-red-300 focus:ring-red-200' : 'border-brand-blue/20 focus:border-brand-blue/30 focus:ring-brand-blue'
                   }`}
                 />
               </div>
@@ -193,7 +193,7 @@ export default function OtpVerification() {
               <button
                 type="submit"
                 disabled={loading || !email}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-purple-500/30 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed font-poppins"
+                className="w-full py-3.5 rounded-xl bg-brand-blue text-white font-semibold transition-all hover:shadow-lg hover:shadow-brand-blue/20 flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed font-poppins"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -214,29 +214,29 @@ export default function OtpVerification() {
             key="step2"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white p-8 rounded-3xl shadow-xl shadow-purple-500/5 border border-purple-100 relative overflow-hidden"
+            className="bg-white p-8 rounded-3xl shadow-xl shadow-brand-blue/20 border border-brand-blue/30 relative overflow-hidden"
           >
             {success && (
                <div className="absolute inset-0 bg-white/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
                    <CheckCircle2 className="w-8 h-8 text-green-600" />
                  </motion.div>
-                 <h3 className="text-xl font-bold text-gray-900 font-outfit">Verified Successfully</h3>
-                 <p className="text-gray-500 text-sm mt-2 font-poppins">Redirecting to your dashboard...</p>
+                 <h3 className="text-xl font-bold text-black font-outfit">Verified Successfully</h3>
+                 <p className="text-black text-sm mt-2 font-poppins">Redirecting to your dashboard...</p>
                </div>
             )}
 
             <button 
               onClick={() => { setStep(1); setError(null); }}
-              className="text-sm font-medium text-gray-400 hover:text-purple-600 mb-6 flex items-center gap-1 transition-colors font-poppins"
+              className="text-sm font-medium text-black hover:text-brand-blue mb-6 flex items-center gap-1 transition-colors font-poppins"
             >
               ← Back
             </button>
 
-            <h2 className="text-2xl font-bold text-gray-900 mb-2 font-outfit">Check your email</h2>
-            <p className="text-gray-500 mb-6 font-poppins text-sm leading-relaxed">
+            <h2 className="text-2xl font-bold text-black mb-2 font-outfit">Check your email</h2>
+            <p className="text-black mb-6 font-poppins text-sm leading-relaxed">
               We've sent a 6-digit code to <br/>
-              <span className="font-semibold text-gray-800">{email}</span>
+              <span className="font-semibold text-black">{email}</span>
             </p>
 
             {/* 6-box input */}
@@ -258,8 +258,8 @@ export default function OtpVerification() {
                     error 
                       ? 'border-red-300 text-red-600 focus:border-red-500 bg-red-50/50' 
                       : otp[index] 
-                        ? 'border-purple-600 text-purple-700 bg-purple-50/30 shadow-[0_0_15px_rgba(147,51,234,0.1)]' 
-                        : 'border-gray-200 text-gray-900 bg-gray-50 focus:border-purple-400 focus:bg-white'
+                        ? 'border-brand-blue/30 text-brand-blue bg-brand-blue/5/30 shadow-[0_0_15px_rgba(147,51,234,0.1)]' 
+                        : 'border-brand-blue/20 text-black bg-white focus:border-brand-blue/30 focus:bg-white'
                   }`}
                   style={{ fontFamily: 'var(--font-outfit)' }}
                 />
@@ -275,17 +275,17 @@ export default function OtpVerification() {
 
             {loading && !success && (
               <div className="flex justify-center mb-6">
-                <Loader2 className="w-6 h-6 text-purple-600 animate-spin" />
+                <Loader2 className="w-6 h-6 text-brand-blue animate-spin" />
               </div>
             )}
 
             <div className="text-center">
-              <p className="text-sm text-gray-500 font-poppins">
+              <p className="text-sm text-black font-poppins">
                 Didn't receive the code?{' '}
                 <button
                   onClick={handleSendOtp}
                   disabled={resendTimer > 0 || loading || success}
-                  className="font-medium text-purple-600 hover:text-purple-700 disabled:text-gray-400 disabled:pointer-events-none transition-colors ml-1"
+                  className="font-medium text-brand-blue hover:text-brand-blue disabled:text-black disabled:pointer-events-none transition-colors ml-1"
                 >
                   {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Click to resend'}
                 </button>

@@ -75,15 +75,15 @@ export default function UserManager() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">User Manager</h1>
-          <p className="text-gray-500 text-sm mt-1">Manage enrollments and view student activity.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-black">User Manager</h1>
+          <p className="text-black text-sm mt-1">Manage enrollments and view student activity.</p>
         </div>
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
           <input 
             type="text" 
             placeholder="Search students..." 
-            className="w-full rounded-lg border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none ring-indigo-500 focus:ring-2 transition-all shadow-sm text-gray-900"
+            className="w-full rounded-lg border border-brand-blue/20 py-2.5 pl-10 pr-4 text-sm outline-none ring-indigo-500 focus:ring-2 transition-all shadow-sm text-black"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -91,46 +91,46 @@ export default function UserManager() {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
           </div>
         ) : users.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-gray-400" style={poppins}>No users found</p>
+            <p className="text-black" style={poppins}>No users found</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-100">
+              <thead className="bg-white border-b border-brand-blue/20">
                 <tr>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>User</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Study Level</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Status</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Verified</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Joined</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Actions</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>User</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Study Level</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Status</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Verified</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Joined</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {users.map((user) => (
-                  <tr key={user.id} className="border-b border-gray-50 hover:bg-gray-50">
+                  <tr key={user.id} className="border-b border-brand-blue/20 hover:bg-white">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-bold">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br bg-brand-blue flex items-center justify-center text-white font-bold">
                           {(user.name || user.email).charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="font-semibold text-gray-900" style={poppins}>{user.name || '-'}</p>
-                          <p className="text-xs text-gray-500" style={poppins}>{user.email}</p>
-                          {user.phone && <p className="text-xs text-gray-400" style={poppins}>{user.phone}</p>}
+                          <p className="font-semibold text-black" style={poppins}>{user.name || '-'}</p>
+                          <p className="text-xs text-black" style={poppins}>{user.email}</p>
+                          {user.phone && <p className="text-xs text-black" style={poppins}>{user.phone}</p>}
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-gray-600" style={poppins}>{user.studyLevel?.replace(/_/g, ' ') || '-'}</span>
-                      <div className="text-xs text-gray-400 mt-1" style={poppins}>
+                      <span className="text-black" style={poppins}>{user.studyLevel?.replace(/_/g, ' ') || '-'}</span>
+                      <div className="text-xs text-black mt-1" style={poppins}>
                         {user.enrollmentsCount || 0} enrollments
                       </div>
                     </td>
@@ -138,7 +138,7 @@ export default function UserManager() {
                       <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${user.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`} style={poppins}>
                         {user.status}
                       </span>
-                      <div className="text-xs text-gray-400 mt-1" style={poppins}>
+                      <div className="text-xs text-black mt-1" style={poppins}>
                         ₹{user.walletBalance?.toFixed(2) || '0.00'} balance
                       </div>
                     </td>
@@ -146,16 +146,16 @@ export default function UserManager() {
                       {user.emailVerified ? (
                         <span className="text-green-600"><Shield className="w-4 h-4" /></span>
                       ) : (
-                        <span className="text-gray-400"><ShieldOff className="w-4 h-4" /></span>
+                        <span className="text-black"><ShieldOff className="w-4 h-4" /></span>
                       )}
                     </td>
-                    <td className="px-6 py-4 text-gray-500" style={poppins}>
+                    <td className="px-6 py-4 text-black" style={poppins}>
                       {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <Link href={`/admin/users/${user.id}`} className="p-2 hover:bg-gray-100 rounded-lg">
-                          <Eye className="w-4 h-4 text-gray-600" />
+                        <Link href={`/admin/users/${user.id}`} className="p-2 hover:bg-white rounded-lg">
+                          <Eye className="w-4 h-4 text-black" />
                         </Link>
                         <button
                           onClick={() => handleToggleStatus(user.id, user.status)}

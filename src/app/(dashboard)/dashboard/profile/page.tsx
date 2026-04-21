@@ -154,43 +154,43 @@ export default function ProfilePage() {
       <div className="min-h-screen pt-12 md:pt-24 pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto animate-pulse">
           {/* Page title */}
-          <div className="h-9 w-56 bg-gray-200 rounded-lg mb-2" />
-          <div className="h-4 w-72 bg-gray-100 rounded mb-8" />
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="h-9 w-56 bg-white rounded-lg mb-2" />
+          <div className="h-4 w-72 bg-white rounded mb-8" />
+          <div className="bg-white rounded-2xl shadow-sm border border-brand-blue/20 overflow-hidden">
             {/* Tab bar skeleton */}
-            <div className="flex border-b border-gray-100 px-2 pt-2 gap-2">
-              {[...Array(3)].map((_, i) => <div key={i} className="h-10 w-32 bg-gray-100 rounded-t-lg" />)}
+            <div className="flex border-b border-brand-blue/20 px-2 pt-2 gap-2">
+              {[...Array(3)].map((_, i) => <div key={i} className="h-10 w-32 bg-white rounded-t-lg" />)}
             </div>
             {/* Profile content skeleton */}
             <div className="p-6 md:p-8 space-y-6">
               {/* Avatar */}
               <div className="flex items-center gap-6">
-                <div className="w-24 h-24 rounded-full bg-gray-200 shrink-0" />
+                <div className="w-24 h-24 rounded-full bg-white shrink-0" />
                 <div className="space-y-2">
-                  <div className="h-4 w-32 bg-gray-200 rounded" />
-                  <div className="h-3 w-52 bg-gray-100 rounded" />
+                  <div className="h-4 w-32 bg-white rounded" />
+                  <div className="h-3 w-52 bg-white rounded" />
                   <div className="flex gap-2 mt-2">
-                    <div className="h-8 w-24 bg-gray-100 rounded-lg" />
-                    <div className="h-8 w-20 bg-gray-100 rounded-lg" />
+                    <div className="h-8 w-24 bg-white rounded-lg" />
+                    <div className="h-8 w-20 bg-white rounded-lg" />
                   </div>
                 </div>
               </div>
-              <div className="border-t border-gray-100" />
+              <div className="border-t border-brand-blue/20" />
               {/* Fields */}
               <div className="grid sm:grid-cols-2 gap-5">
                 {[...Array(4)].map((_, i) => (
                   <div key={i} className="space-y-2">
-                    <div className="h-3.5 w-24 bg-gray-200 rounded" />
-                    <div className="h-11 bg-gray-100 rounded-xl" />
+                    <div className="h-3.5 w-24 bg-white rounded" />
+                    <div className="h-11 bg-white rounded-xl" />
                   </div>
                 ))}
                 <div className="sm:col-span-2 space-y-2">
-                  <div className="h-3.5 w-32 bg-gray-200 rounded" />
-                  <div className="h-11 bg-gray-100 rounded-xl" />
+                  <div className="h-3.5 w-32 bg-white rounded" />
+                  <div className="h-11 bg-white rounded-xl" />
                 </div>
               </div>
               <div className="flex justify-end">
-                <div className="h-11 w-36 bg-gray-200 rounded-xl" />
+                <div className="h-11 w-36 bg-white rounded-xl" />
               </div>
             </div>
           </div>
@@ -199,26 +199,26 @@ export default function ProfilePage() {
     );
   }
 
-  const inputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all text-sm";
-  const labelClass = "block text-sm mb-1.5 font-semibold text-gray-700";
+  const inputClass = "w-full px-4 py-3 rounded-xl border border-brand-blue/20 text-black focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all text-sm";
+  const labelClass = "block text-sm mb-1.5 font-semibold text-black";
 
   return (
     <div className="min-h-screen pt-12 md:pt-24 pb-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2" style={{ ...outfit, fontWeight: 800 }}>
+        <h1 className="text-3xl font-bold text-black mb-2" style={{ ...outfit, fontWeight: 800 }}>
           Profile & Settings
         </h1>
-        <p className="text-gray-500 mb-8 text-sm" style={poppins}>
+        <p className="text-black mb-8 text-sm" style={poppins}>
           Manage your personal information, security preferences, and payment details.
         </p>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-brand-blue/20 overflow-hidden">
           {/* Tabs */}
-          <div className="flex border-b border-gray-100 overflow-x-auto scroolbar-hide">
+          <div className="flex border-b border-brand-blue/20 overflow-x-auto scroolbar-hide">
             <button
               onClick={() => setActiveTab('profile')}
               className={`flex items-center gap-2 px-6 py-4 text-sm font-semibold transition-colors whitespace-nowrap ${
-                activeTab === 'profile' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                activeTab === 'profile' ? 'text-brand-blue border-b-2 border-brand-blue/30 bg-brand-blue/5/50' : 'text-black hover:text-black hover:bg-white'
               }`}
               style={poppins}
             >
@@ -227,7 +227,7 @@ export default function ProfilePage() {
             <button
               onClick={() => setActiveTab('security')}
               className={`flex items-center gap-2 px-6 py-4 text-sm font-semibold transition-colors whitespace-nowrap ${
-                activeTab === 'security' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                activeTab === 'security' ? 'text-brand-blue border-b-2 border-brand-blue/30 bg-brand-blue/5/50' : 'text-black hover:text-black hover:bg-white'
               }`}
               style={poppins}
             >
@@ -236,7 +236,7 @@ export default function ProfilePage() {
             <button
               onClick={() => setActiveTab('payment')}
               className={`flex items-center gap-2 px-6 py-4 text-sm font-semibold transition-colors whitespace-nowrap ${
-                activeTab === 'payment' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                activeTab === 'payment' ? 'text-brand-blue border-b-2 border-brand-blue/30 bg-brand-blue/5/50' : 'text-black hover:text-black hover:bg-white'
               }`}
               style={poppins}
             >
@@ -251,13 +251,13 @@ export default function ProfilePage() {
                 {/* Avatar Section */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8">
                   <div className="relative group">
-                    <div className="w-24 h-24 rounded-full overflow-hidden bg-purple-100 border-4 border-purple-50 flex flex-col items-center justify-center relative">
+                    <div className="w-24 h-24 rounded-full overflow-hidden bg-brand-blue border-4 border-brand-blue/30 flex flex-col items-center justify-center relative">
                       {uploadingAvatar ? (
-                        <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+                        <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
                       ) : profile.avatarUrl ? (
                         <img src={profile.avatarUrl} alt="Profile" className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-3xl font-bold text-purple-700" style={outfit}>
+                        <span className="text-3xl font-bold text-brand-blue" style={outfit}>
                           {profile.name?.charAt(0).toUpperCase() || 'U'}
                         </span>
                       )}
@@ -277,15 +277,15 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div className="text-center sm:text-left">
-                    <h3 className="text-lg font-bold text-gray-900" style={outfit}>Profile Picture</h3>
-                    <p className="text-sm text-gray-500 max-w-sm mt-1" style={poppins}>
+                    <h3 className="text-lg font-bold text-black" style={outfit}>Profile Picture</h3>
+                    <p className="text-sm text-black max-w-sm mt-1" style={poppins}>
                       Upload a square image, max 5MB in size. We recommend 512x512px.
                     </p>
                     <div className="flex items-center gap-3 mt-3 justify-center sm:justify-start">
                       <button 
                         onClick={() => fileInputRef.current?.click()}
                         disabled={uploadingAvatar}
-                        className="px-4 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-sm hover:bg-gray-200 transition-colors flex items-center gap-2"
+                        className="px-4 py-1.5 rounded-lg bg-white text-black text-sm hover:bg-white transition-colors flex items-center gap-2"
                         style={{ ...poppins, fontWeight: 500 }}
                       >
                         <Upload className="w-3.5 h-3.5" /> Upload new
@@ -304,7 +304,7 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <div className="border-t border-gray-100 mb-8" />
+                <div className="border-t border-brand-blue/20 mb-8" />
 
                 <form onSubmit={handleProfileSave} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5 mb-2">
@@ -324,12 +324,12 @@ export default function ProfilePage() {
                     <div>
                       <label className={labelClass} style={poppins}>Email Address</label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                         <input 
                           type="text" 
                           value={profile.email} 
                           readOnly 
-                          className="w-full pl-9 pr-24 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600 outline-none text-sm cursor-not-allowed" style={poppins} 
+                          className="w-full pl-9 pr-24 py-3 rounded-xl border border-brand-blue/20 bg-white text-black outline-none text-sm cursor-not-allowed" style={poppins} 
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2">
                           {profile.emailVerified ? (
@@ -349,7 +349,7 @@ export default function ProfilePage() {
                     <div>
                       <label className={labelClass} style={poppins}>Phone Number</label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                         <input 
                           type="text" 
                           placeholder="Your contact number"
@@ -364,7 +364,7 @@ export default function ProfilePage() {
                     <div>
                       <label className={labelClass} style={poppins}>Date of Birth</label>
                       <div className="relative">
-                        <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                         <input 
                           type="date" 
                           value={profileForm.dob ? profileForm.dob.split('T')[0] : ''} 
@@ -401,7 +401,7 @@ export default function ProfilePage() {
                     <button 
                       type="submit" 
                       disabled={savingProfile}
-                      className="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 hover:shadow-lg disabled:opacity-60 flex items-center justify-center gap-2 transition-all"
+                      className="px-6 py-3 rounded-xl bg-brand-blue text-white font-semibold hover:bg-brand-blue hover:shadow-lg disabled:opacity-60 flex items-center justify-center gap-2 transition-all"
                       style={poppins}
                     >
                       {savingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -416,31 +416,31 @@ export default function ProfilePage() {
             {activeTab === 'security' && (
               <div className="animate-fade-in space-y-8">
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-1" style={outfit}>Active Sessions</h3>
-                  <p className="text-sm text-gray-500 mb-5" style={poppins}>
+                  <h3 className="text-lg font-bold text-black mb-1" style={outfit}>Active Sessions</h3>
+                  <p className="text-sm text-black mb-5" style={poppins}>
                     These are the devices that have logged into your account. Revoke any sessions that you do not recognize.
                   </p>
 
                   {sessions.length === 0 ? (
-                    <div className="p-8 text-center bg-gray-50 rounded-2xl border border-gray-100">
-                      <p className="text-gray-500 text-sm" style={poppins}>No active sessions found.</p>
+                    <div className="p-8 text-center bg-white rounded-2xl border border-brand-blue/20">
+                      <p className="text-black text-sm" style={poppins}>No active sessions found.</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
                       {sessions.map(s => (
-                        <div key={s.id} className="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-purple-200 transition-colors bg-white">
+                        <div key={s.id} className="flex items-center justify-between p-4 rounded-xl border border-brand-blue/20 hover:border-brand-blue/30 transition-colors bg-white">
                           <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center border border-gray-100">
-                              <Shield className="w-5 h-5 text-gray-400" />
+                            <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center border border-brand-blue/20">
+                              <Shield className="w-5 h-5 text-black" />
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <p className="text-sm font-semibold text-gray-900" style={poppins}>{s.device || 'Unknown Device'}</p>
+                                <p className="text-sm font-semibold text-black" style={poppins}>{s.device || 'Unknown Device'}</p>
                                 {s.isCurrent && (
                                   <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase" style={outfit}>This Device</span>
                                 )}
                               </div>
-                              <p className="text-xs text-gray-500" style={poppins}>
+                              <p className="text-xs text-black" style={poppins}>
                                 IP: {s.ip} • Last active: {new Date(s.lastActive).toLocaleDateString()} {new Date(s.lastActive).toLocaleTimeString()}
                               </p>
                             </div>
@@ -467,11 +467,11 @@ export default function ProfilePage() {
             {/* 3. PAYMENT TAB */}
             {activeTab === 'payment' && (
               <div className="animate-fade-in">
-                <div className="bg-purple-50 border border-purple-100 p-5 rounded-2xl mb-8 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                <div className="bg-brand-blue/5 border border-brand-blue/30 p-5 rounded-2xl mb-8 flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-brand-blue flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-bold text-purple-900 mb-1" style={outfit}>Why do we need this?</h4>
-                    <p className="text-xs text-purple-700 leading-relaxed" style={poppins}>
+                    <h4 className="text-sm font-bold text-brand-blue mb-1" style={outfit}>Why do we need this?</h4>
+                    <p className="text-xs text-brand-blue leading-relaxed" style={poppins}>
                       Your UPI ID is required so we can transfer your wallet balance (earned via referrals) directly to your bank account when you request a withdrawal. Make sure it is accurate.
                     </p>
                   </div>
@@ -481,7 +481,7 @@ export default function ProfilePage() {
                   <div>
                     <label className={labelClass} style={poppins}>UPI Virtual Payment Address (VPA)</label>
                     <div className="relative mb-2">
-                      <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                      <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
                       <input 
                         type="text" 
                         placeholder="e.g. yourname@okicici, mobile@paytm"
@@ -504,7 +504,7 @@ export default function ProfilePage() {
                     <button 
                       type="submit" 
                       disabled={savingUpi}
-                      className="px-6 py-3 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-700 hover:shadow-lg disabled:opacity-60 flex items-center gap-2 transition-all"
+                      className="px-6 py-3 rounded-xl bg-brand-blue text-white font-semibold hover:bg-brand-blue hover:shadow-lg disabled:opacity-60 flex items-center gap-2 transition-all"
                       style={poppins}
                     >
                       {savingUpi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

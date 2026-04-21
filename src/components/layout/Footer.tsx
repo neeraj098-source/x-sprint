@@ -5,28 +5,28 @@ import Link from 'next/link';
 
 const footerLinks = {
   product: [
-    { name: 'Courses', href: '#courses' },
-    { name: 'How It Works', href: '#how-it-works' },
-    { name: 'Pricing', href: '#pricing' },
-    { name: 'Verify Certificate', href: '#verify' }
+    { name: 'Courses', href: '/courses' },
+    { name: 'How It Works', href: '/#roadmap' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'Verify Certificate', href: '/verify' }
   ],
   company: [
-    { name: 'About Us', href: '#about' },
-    { name: 'Careers', href: '#careers' },
-    { name: 'Blog', href: '#blog' },
-    { name: 'Press Kit', href: '#press' }
+    { name: 'About Us', href: '/about' },
+    { name: 'Careers', href: '/careers' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Press Kit', href: '/press' }
   ],
   support: [
-    { name: 'Help Center', href: '#support' },
-    { name: 'Contact Us', href: '#contact' },
-    { name: 'FAQ', href: '#faq' },
-    { name: 'Community', href: '#community' }
+    { name: 'Help Center', href: '/help-center' },
+    { name: 'Contact Us', href: '/contact' },
+    { name: 'FAQ', href: '/faq' },
+    { name: 'Community', href: '/community' }
   ],
   legal: [
-    { name: 'Terms of Service', href: '#terms' },
-    { name: 'Privacy Policy', href: '#privacy' },
-    { name: 'Cookie Policy', href: '#cookies' },
-    { name: 'Refund Policy', href: '#refund' }
+    { name: 'Terms of Service', href: '/terms' },
+    { name: 'Privacy Policy', href: '/privacy' },
+    { name: 'Cookie Policy', href: '/cookies' },
+    { name: 'Refund Policy', href: '/refund' }
   ]
 };
 
@@ -39,14 +39,14 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-linear-to-br from-gray-900 via-purple-900 to-gray-900 text-white overflow-hidden">
+    <footer className="relative bg-linear-to-br from-black via-blue-950 to-black text-white overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div
-          className="absolute top-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-blob"
+          className="absolute top-0 left-0 w-96 h-96 bg-brand-blue/20 rounded-full filter blur-3xl opacity-30 animate-blob"
         />
         <div
-          className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-blob animation-delay-2000"
+          className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/20 rounded-full filter blur-3xl opacity-30 animate-blob animation-delay-2000"
         />
       </div>
 
@@ -57,15 +57,15 @@ export function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6 animate-fade-in">
               <img
-                src="/images/logo.png"
-                alt="Logo"
-                className="h-12 w-auto"
+                src="/images/mainlogo1-C1oyx5qb1.png"
+                alt="Sprintern Logo"
+                className="h-14 w-auto"
               />
             </div>
 
             <p
-              className="text-gray-400 mb-6 animate-fade-in animation-delay-100"
-              style={{ 
+              className="text-white mb-6 animate-fade-in animation-delay-100"
+              style={{
                 fontFamily: "'Poppins', sans-serif",
                 fontWeight: 400,
                 fontSize: '15px',
@@ -98,7 +98,7 @@ export function Footer() {
             >
               <h4
                 className="mb-6 text-white"
-                style={{ 
+                style={{
                   fontFamily: "'Outfit', sans-serif",
                   fontWeight: 700,
                   fontSize: '16px',
@@ -112,15 +112,15 @@ export function Footer() {
                   <li key={index}>
                     <a
                       href={link.href}
-                      className="text-gray-400 hover:text-white transition-all inline-block relative group hover:translate-x-1"
-                      style={{ 
+                      className="text-white/80 hover:text-white transition-all inline-block relative group hover:translate-x-1"
+                      style={{
                         fontFamily: "'Poppins', sans-serif",
                         fontWeight: 400,
                         fontSize: '14px'
                       }}
                     >
                       {link.name}
-                      <span className="absolute bottom-0 left-0 w-0 h-px bg-linear-to-r from-purple-500 to-blue-500 group-hover:w-full transition-all duration-300" />
+                      <span className="absolute bottom-0 left-0 w-0 h-px bg-linear-to-r bg-brand-blue group-hover:w-full transition-all duration-300" />
                     </a>
                   </li>
                 ))}
@@ -140,13 +140,13 @@ export function Footer() {
               key={index}
               className="flex items-center gap-4 transition-transform duration-200 hover:translate-x-1"
             >
-              <div className="w-12 h-12 rounded-xl bg-linear-to-br from-purple-600 to-blue-600 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-linear-to-br bg-brand-blue flex items-center justify-center shrink-0">
                 <contact.icon className="w-6 h-6 text-white" />
               </div>
               <div>
                 <div
-                  className="text-gray-400 mb-1"
-                  style={{ 
+                  className="text-white/70 mb-1"
+                  style={{
                     fontFamily: "'Poppins', sans-serif",
                     fontWeight: 400,
                     fontSize: '12px'
@@ -156,7 +156,7 @@ export function Footer() {
                 </div>
                 <div
                   className="text-white"
-                  style={{ 
+                  style={{
                     fontFamily: "'Poppins', sans-serif",
                     fontWeight: 600,
                     fontSize: '14px'
@@ -173,8 +173,8 @@ export function Footer() {
         <div className="pt-8 border-t border-white/10 animate-fade-in">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p
-              className="text-gray-400 text-center md:text-left"
-              style={{ 
+              className="text-white/60 text-center md:text-left"
+              style={{
                 fontFamily: "'Poppins', sans-serif",
                 fontWeight: 400,
                 fontSize: '14px'
@@ -186,8 +186,8 @@ export function Footer() {
             <div className="flex items-center gap-6">
               <a
                 href="#"
-                className="text-gray-400 hover:text-white transition-all hover:-translate-y-0.5"
-                style={{ 
+                className="text-white/60 hover:text-white transition-all hover:-translate-y-0.5"
+                style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 400,
                   fontSize: '14px'
@@ -197,8 +197,8 @@ export function Footer() {
               </a>
               <a
                 href="#"
-                className="text-gray-400 hover:text-white transition-all hover:-translate-y-0.5"
-                style={{ 
+                className="text-white/60 hover:text-white transition-all hover:-translate-y-0.5"
+                style={{
                   fontFamily: "'Poppins', sans-serif",
                   fontWeight: 400,
                   fontSize: '14px'
