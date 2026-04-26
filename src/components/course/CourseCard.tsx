@@ -8,6 +8,7 @@ interface CourseCardProps {
   course: Course;
   index?: number;
   popular?: boolean;
+  purchased?: boolean;
 }
 
 const getBranchGradient = (branch: string): string => {
@@ -30,7 +31,8 @@ const formatPrice = (price: number): string => {
   }).format(price);
 };
 
-export function CourseCard({ course, index = 0, popular = false }: CourseCardProps) {
+export function CourseCard({ course, index = 0, popular = false, purchased = false }: CourseCardProps) {
+  const [isHovered, setIsHovered] = useState(false);
   const router = useRouter();
   const gradient = getBranchGradient(course.affiliatedBranch);
   const tags = Array.isArray(course.tags) ? course.tags : [];
@@ -299,6 +301,14 @@ export function CourseCard({ course, index = 0, popular = false }: CourseCardPro
                   </span>
                 )}
               </div>
+              {purchased && (
+                <span
+                  className="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  Already Purchased
+                </span>
+              )}
             </div>
 
             {/* Enhanced 3D CTA Button */}
@@ -342,8 +352,8 @@ export function CourseCard({ course, index = 0, popular = false }: CourseCardPro
                   fontSize: '16px'
                 }}
               >
-                <Award className="w-5 h-5" />
-                Enroll Now
+                <Award className="w-5 h-5 group-hover/btn:rotate-12 transition-transform duration-300" />
+                {purchased ? 'Open Course' : 'Enroll Now'}
               </span>
             </button>
           </div>
@@ -358,3 +368,11 @@ export function CourseCard({ course, index = 0, popular = false }: CourseCardPro
     </Link>
   );
 }
+function useState(initial: boolean): [boolean, (value: boolean) => void] {
+  let state = initial;
+  const setState = (value: boolean) => {
+    state = value;
+  };
+  return [state, setState];
+}
+

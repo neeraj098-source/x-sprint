@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Wallet, Users, Gift, Star, TrendingUp, CheckCircle2, Zap, Rocket, Target, Award, ArrowRight, Share2, Clock, Shield } from 'lucide-react';
 
 const ReferralSection = () => {
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const router = useRouter();
 
   const steps = [
     {
@@ -249,6 +250,54 @@ const ReferralSection = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Enhanced CTA Button */}
+        <div className="text-center animate-fade-in animation-delay-800">
+          <button
+            onClick={() => router.push('/dashboard/referrals')}
+            className="group relative px-12 py-5 rounded-2xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 inline-block"
+            style={{
+              fontFamily: "'Poppins', sans-serif",
+              fontWeight: 700,
+              fontSize: '18px'
+            }}
+          >
+            {/* 3D Shadow layers */}
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl transform translate-y-2 group-hover:translate-y-3 transition-all duration-300 ease-out" />
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl transform translate-y-1 opacity-70" />
+
+            {/* Neon glow on hover */}
+            <div className="absolute -inset-2 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
+              style={{ background: 'radial-gradient(circle at center, rgba(251, 146, 60, 0.6), transparent 70%)' }}
+            />
+
+            {/* Button gradient */}
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-yellow-300 to-orange-400" />
+
+            {/* Shine Effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+
+            {/* Inner highlight */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent rounded-2xl" />
+
+            <span className="relative text-purple-900 z-10 flex items-center justify-center gap-3">
+              Get Your Referral Link
+              <TrendingUp className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </span>
+          </button>
+
+          <p
+            className="text-white/70 mt-4 animate-fade-in animation-delay-1000"
+            style={{
+              fontFamily: "'Poppins', sans-serif",
+              fontWeight: 400,
+              fontSize: '14px'
+            }}
+          >
+            Join 2,500+ students already earning credits
+          </p>
         </div>
       </div>
 

@@ -1,20 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  AlertCircle,
   BookOpen,
+  Sparkles,
+  Calendar,
   Clock,
+  TrendingUp,
   Award,
   CheckCircle2,
-  Loader2,
-  AlertCircle,
   ArrowRight,
-  Calendar,
-  TrendingUp,
-  Sparkles
 } from 'lucide-react';
-import { getEnrollments, Enrollment } from '@/lib/api';
+import { CourseCatalog } from '@/components/landing/CourseCatalog';
+import { getEnrollments, getCourses, getBranches, type Enrollment } from '@/lib/api';
 
 const poppins: React.CSSProperties = { fontFamily: "'Poppins', sans-serif" };
 const outfit: React.CSSProperties = { fontFamily: "'Outfit', sans-serif" };
@@ -33,22 +33,43 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<'all' | 'in_progress' | 'completed'>('all');
+  const [initialCourses, setInitialCourses] = useState<any[]>([]);
+  const [initialBranches, setInitialBranches] = useState<any[]>([]);
+  const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>([]);
 
   useEffect(() => {
-    const fetchEnrollments = async () => {
+    const fetchData = async () => {
       setLoading(true);
       setError(null);
       try {
-        const response = await getEnrollments({ limit: 50 });
+        const [enrollmentsRes, coursesRes, branchesRes] = await Promise.all([
+          getEnrollments({ limit: 50 }),
+          getCourses({ page: 1, limit: 12 }),
+          getBranches(),
+        ]);
 
-        if (response.success && response.data) {
-          setEnrollments(response.data.enrollments);
+        if (enrollmentsRes.success && enrollmentsRes.data) {
+          setEnrollments(enrollmentsRes.data.enrollments || []);
+          setEnrolledCourseIds(
+            (enrollmentsRes.data.enrollments || []).map((e) => e.courseId || '')
+          );
         } else {
-          if (response.error?.message?.includes('log in') || response.error?.code === 'AUTH_SESSION_EXPIRED') {
+          if (
+            enrollmentsRes.error?.message?.includes('log in') ||
+            enrollmentsRes.error?.code === 'AUTH_SESSION_EXPIRED'
+          ) {
             setError('Please log in to view your dashboard.');
           } else {
-            setError(response.error?.message || 'Failed to load enrollments');
+            setError(enrollmentsRes.error?.message || 'Failed to load enrollments');
           }
+        }
+
+        if (coursesRes.success && coursesRes.data) {
+          setInitialCourses(coursesRes.data.courses || []);
+        }
+
+        if (branchesRes.success && branchesRes.data) {
+          setInitialBranches(branchesRes.data.branches || []);
         }
       } catch (err: any) {
         setError(err.message || 'Something went wrong');
@@ -56,7 +77,8 @@ export default function DashboardPage() {
         setLoading(false);
       }
     };
-    fetchEnrollments();
+
+    fetchData();
   }, []);
 
   const filtered = tab === 'all' ? enrollments : enrollments.filter(e => e.status === tab);
@@ -140,6 +162,7 @@ export default function DashboardPage() {
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-6">
@@ -264,6 +287,12 @@ export default function DashboardPage() {
           })}
         </div>
       </div>
+
+      <CourseCatalog
+        initialCourses={initialCourses}
+        initialBranches={initialBranches}
+        enrolledCourseIds={enrolledCourseIds}
+      />
     </div>
-  );
+  )
 }

@@ -8,7 +8,6 @@ import {
   BookOpen,
   Wallet,
   Users,
-  Bell,
   Award,
   ChevronDown,
   LogOut,
@@ -22,6 +21,7 @@ import {
   Loader2,
   ArrowRight,
   Sparkles,
+  Bell
 } from 'lucide-react';
 import {
   getFirebaseAuth,
@@ -86,8 +86,9 @@ function parseApiError(data: any, httpStatus: number): { message: string; fields
 }
 
 function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
-  const { user, status, unreadCount } = useSession();
+  const { user, status } = useSession();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [unreadCount] = useState(0);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,12 +102,10 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
   }, []);
 
   const navItems = [
-    { href: '/dashboard', icon: BookOpen, label: 'My Courses' },
-    { href: '/dashboard/submit', icon: FileCheck, label: 'Submissions' },
-    // { href: '/dashboard/certificates', icon: Award, label: 'Certificates' },
+    { href: '/dashboard', icon: Sparkles, label: 'Explore' },
+    { href: '/dashboard/my-learning', icon: BookOpen, label: 'My Learning' },
     { href: '/dashboard/referrals', icon: Users, label: 'Refer & Earn' },
     { href: '/dashboard/wallet', icon: Wallet, label: 'Wallet' },
-    // { href: '/dashboard/profile', icon: User, label: 'Profile & Settings' },
   ];
 
   return (
@@ -225,7 +224,7 @@ function DashboardNavbar({ onShowAuth }: { onShowAuth: (view: View) => void }) {
                       onClick={async () => {
                         setUserMenuOpen(false);
                         await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
-                        window.location.href = '/';
+                        window.location.href = '/login';
                       }}
                       className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
                     >
@@ -334,8 +333,8 @@ function AuthModal({ show, onClose, view, setView, onLogin }: { show: boolean; o
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
-        setSuccessMessage('Account created! Please log in.');
-        setTimeout(() => { onClose(); setView('login'); }, 1500);
+        setSuccessMessage('Account created! Redirecting to your dashboard.');
+        setTimeout(() => { onLogin(); onClose(); }, 1000);
       } else {
         const parsed = parseApiError(data, res.status);
         setError(parsed.message);
@@ -779,7 +778,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
-    window.location.href = '/';
+    window.location.href = '/login';
   };
 
   const handleLoginSuccess = () => {
@@ -821,7 +820,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
 
   // Unauthenticated — redirect to landing page
   if (status === 'unauthenticated') {
-    if (typeof window !== 'undefined') window.location.href = '/';
+    if (typeof window !== 'undefined') window.location.href = '/login';
     return null;
   }
 

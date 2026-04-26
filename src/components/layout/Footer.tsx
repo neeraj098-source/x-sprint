@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
 const footerLinks = {
@@ -31,10 +31,10 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Instagram, href: '#', color: 'from-pink-500 to-rose-500' },
-  { icon: Linkedin, href: '#', color: 'from-blue-600 to-blue-700' },
-  { icon: Twitter, href: '#', color: 'from-sky-400 to-blue-500' },
-  { icon: Youtube, href: '#', color: 'from-red-500 to-red-600' }
+  { icon: Instagram, href: 'https://www.instagram.com/idi01_insta?igsh=c2ljZzNkYmpyMm55', color: 'from-pink-500 to-rose-500' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/company/sprintern/', color: 'from-blue-600 to-blue-700' },
+  // { icon: Twitter, href: '#', color: 'from-sky-400 to-blue-500' },
+  // { icon: Youtube, href: '#', color: 'from-red-500 to-red-600' }
 ];
 
 export function Footer() {
@@ -81,6 +81,8 @@ export function Footer() {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all group hover:scale-110 hover:-translate-y-0.5 active:scale-95"
                 >
                   <social.icon className="w-5 h-5 text-white" />
@@ -110,7 +112,7 @@ export function Footer() {
               <ul className="space-y-3">
                 {links.map((link, index) => (
                   <li key={index}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-white/80 hover:text-white transition-all inline-block relative group hover:translate-x-1"
                       style={{
@@ -121,7 +123,7 @@ export function Footer() {
                     >
                       {link.name}
                       <span className="absolute bottom-0 left-0 w-0 h-px bg-linear-to-r bg-brand-blue group-hover:w-full transition-all duration-300" />
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

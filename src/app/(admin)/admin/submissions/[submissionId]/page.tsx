@@ -172,7 +172,17 @@ export default function SubmissionReviewPage() {
                 method: 'PUT',
                 body: JSON.stringify({ metrics, adminNotes }),
             });
-            const res = await approveSubmission(submissionId);
+            const res = await approveSubmission(submissionId, {
+                certificateStudentName: submission!.identity?.fullName || submission!.enrollment.user.name,
+                certificateCollegeName: submission!.identity?.collegeName || '',
+                fullName: submission!.identity?.fullName || submission!.enrollment.user.name,
+                dob: null,
+                collegeName: submission!.identity?.collegeName || '',
+                branch: submission!.identity?.branch || '',
+                graduationYear: submission!.identity?.graduationYear || new Date().getFullYear(),
+                collegeIdLink: submission!.identity?.collegeIdUrl || '',
+                certificatePdfUrl: '',
+            });
             if (res.success) {
                 setActionMsg({ type: 'success', text: 'Submission approved! Certificate will be generated.' });
                 setTimeout(() => router.push('/admin/submissions'), 2000);

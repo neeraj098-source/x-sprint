@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import {
-  User, Shield, CreditCard, Camera, Loader2, Link as LinkIcon,
-  CheckCircle2, XCircle, AlertCircle, Save, LogOut, Mail, Phone, Calendar, Upload
+  User, Shield, CreditCard, Loader2, Link as LinkIcon,
+  CheckCircle2, XCircle, AlertCircle, Save, LogOut, Mail, Phone, Calendar, Camera, Upload
 } from 'lucide-react';
 import {
   getUserProfile, updateUserProfile,
@@ -39,16 +40,17 @@ export default function ProfilePage() {
   // States
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingUpi, setSavingUpi] = useState(false);
+  const [revokingSession, setRevokingSession] = useState<string | null>(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [removingAvatar, setRemovingAvatar] = useState(false);
-  const [revokingSession, setRevokingSession] = useState<string | null>(null);
+  
+  // Refs
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   // Feedback
   const [profileMsg, setProfileMsg] = useState({ type: '', text: '' });
   const [upiMsg, setUpiMsg] = useState({ type: '', text: '' });
   
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     fetchData();
   }, []);
@@ -125,15 +127,6 @@ export default function ProfilePage() {
     }
   };
 
-  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    alert('Avatar upload not available in MVP');
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
-  const handleRemoveAvatar = async () => {
-    alert('Avatar removal not available in MVP');
-  };
-
   const handleRevokeSession = async (sessionId: string) => {
     if (!confirm('Are you sure you want to sign out from this device?')) return;
     setRevokingSession(sessionId);
@@ -146,6 +139,63 @@ export default function ProfilePage() {
       console.error(err);
     } finally {
       setRevokingSession(null);
+    }
+  };
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setProfileMsg({ type: 'error', text: 'File size must be less than 5MB' });
+      return;
+    }
+
+    setUploadingAvatar(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/user/avatar', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include',
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        setProfile(prev => prev ? { ...prev, avatarUrl: data.data?.avatarUrl } : null);
+        setProfileMsg({ type: 'success', text: 'Profile picture updated!' });
+      } else {
+        setProfileMsg({ type: 'error', text: 'Failed to upload image' });
+      }
+    } catch (err) {
+      setProfileMsg({ type: 'error', text: 'Upload failed' });
+    } finally {
+      setUploadingAvatar(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleRemoveAvatar = async () => {
+    if (!confirm('Remove your profile picture?')) return;
+    setRemovingAvatar(true);
+    try {
+      const res = await fetch('/api/user/avatar', {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+
+      if (res.ok) {
+        setProfile(prev => prev ? { ...prev, avatarUrl: '' } : null);
+        setProfileMsg({ type: 'success', text: 'Profile picture removed!' });
+      } else {
+        setProfileMsg({ type: 'error', text: 'Failed to remove image' });
+      }
+    } catch (err) {
+      setProfileMsg({ type: 'error', text: 'Failed to remove image' });
+    } finally {
+      setRemovingAvatar(false);
     }
   };
 
@@ -212,7 +262,25 @@ export default function ProfilePage() {
           Manage your personal information, security preferences, and payment details.
         </p>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-brand-blue/20 overflow-hidden">
+        <div className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-blue-900" style={{ ...outfit, fontWeight: 700 }}>Certificate Verification</h2>
+              <p className="mt-1 text-sm text-blue-700" style={poppins}>
+                Verify any certificate ID using the public verification page and view the issued certificate details.
+              </p>
+            </div>
+            <Link
+              href="/verify"
+              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              style={poppins}
+            >
+              Verify Certificate
+            </Link>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {/* Tabs */}
           <div className="flex border-b border-brand-blue/20 overflow-x-auto scroolbar-hide">
             <button

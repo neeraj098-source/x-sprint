@@ -2,127 +2,145 @@
 
 export const dynamic = 'force-dynamic';
 
-import { useState, useEffect } from 'react';
-import { Search, Loader2, Download, Award, FileText } from 'lucide-react';
-import { getAdminCertificates, AdminCertificate } from '@/lib/api';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, Award, Ban, FileText, Loader2, Search, ShieldCheck } from 'lucide-react';
+import { AdminCertificate, getAdminCertificates } from '@/lib/api';
 
 const poppins: React.CSSProperties = { fontFamily: "'Poppins', sans-serif" };
 const outfit: React.CSSProperties = { fontFamily: "'Outfit', sans-serif" };
 
+type StatusFilter = 'all' | 'valid' | 'revoked';
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
 export default function AdminCertificatesPage() {
   const [certificates, setCertificates] = useState<AdminCertificate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [status, setStatus] = useState<StatusFilter>('all');
 
   useEffect(() => {
-    fetchCertificates();
-  }, [search]);
+    const timeout = setTimeout(() => {
+      void fetchCertificates();
+    }, 250);
+
+    return () => clearTimeout(timeout);
+  }, [search, status]);
 
   async function fetchCertificates() {
     setLoading(true);
-    const res = await getAdminCertificates();
-    if (res.success && res.data) {
-      let items = res.data.certificates;
-      if (search) {
-        const q = search.toLowerCase();
-        items = items.filter(c =>
-          c.studentName.toLowerCase().includes(q) ||
-          c.studentEmail.toLowerCase().includes(q) ||
-          c.courseName.toLowerCase().includes(q) ||
-          c.certificateId.toLowerCase().includes(q)
-        );
+    setError(null);
+    try {
+      const response = await getAdminCertificates({ search: search || undefined, status });
+      if (!response.success || !response.data) {
+        setCertificates([]);
+        setError(response.error?.message || 'Failed to load certificates');
+        return;
       }
-      setCertificates(items);
+      setCertificates(Array.isArray(response.data.certificates) ? response.data.certificates : []);
+    } catch (loadError) {
+      console.error(loadError);
+      setCertificates([]);
+      setError('Failed to load certificates');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
 
-  const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const counts = useMemo(() => ({
+    total: certificates.length,
+    valid: certificates.filter((certificate) => !certificate.isRevoked).length,
+    revoked: certificates.filter((certificate) => certificate.isRevoked).length,
+  }), [certificates]);
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-black" style={{ ...outfit, fontWeight: 800 }}>Certificates</h1>
-          <p className="text-black mt-1" style={{ ...poppins, fontSize: '14px' }}>View all issued course completion certificates</p>
+          <h1 className="text-2xl font-bold text-gray-900" style={{ ...outfit, fontWeight: 800 }}>Certificates</h1>
+          <p className="text-gray-500 mt-1" style={{ ...poppins, fontSize: '14px' }}>View all issued course completion certificates</p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-brand-blue/5 rounded-xl">
-          <Award className="w-5 h-5 text-brand-blue" />
-          <span className="text-brand-blue font-semibold" style={poppins}>{certificates.length} issued</span>
+        <div className="flex items-center gap-2 px-4 py-2 bg-purple-50 rounded-xl">
+          <Award className="w-5 h-5 text-purple-600" />
+          <span className="text-purple-700 font-semibold" style={poppins}>{certificates.length} issued</span>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 border border-brand-blue/20 shadow-sm mb-6">
+      <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
             placeholder="Search by student, course, or certificate ID..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-blue/20 focus:outline-none focus:ring-2 focus:ring-brand-blue"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
             style={poppins}
           />
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-brand-blue/20 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
+            <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
           </div>
         ) : certificates.length === 0 ? (
           <div className="text-center py-16">
-            <FileText className="w-12 h-12 text-black mx-auto mb-3" />
-            <p className="text-black" style={poppins}>No certificates issued yet</p>
+            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+            <p className="text-gray-400" style={poppins}>No certificates issued yet</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-white border-b border-brand-blue/20">
+              <thead className="bg-gray-50 border-b border-gray-100">
                 <tr>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Certificate ID</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Student</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Course</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Branch</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Issue Date</th>
-                  <th className="text-left px-6 py-4 text-sm font-semibold text-black" style={poppins}>Actions</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Certificate ID</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Student</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Course</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Branch</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Issue Date</th>
+                  <th className="text-left px-6 py-4 text-sm font-semibold text-gray-600" style={poppins}>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {certificates.map((cert) => (
-                  <tr key={cert.id} className="border-b border-brand-blue/20 hover:bg-white">
+                  <tr key={cert.id} className="border-b border-gray-50 hover:bg-gray-50">
                     <td className="px-6 py-4">
-                      <span className="font-mono text-sm text-brand-blue" style={poppins}>{cert.certificateId}</span>
+                      <span className="font-mono text-sm text-purple-600" style={poppins}>{cert.certificateId}</span>
                     </td>
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-semibold text-black" style={poppins}>{cert.studentName}</p>
-                        <p className="text-xs text-black" style={poppins}>{cert.studentEmail}</p>
+                        <p className="font-semibold text-gray-900" style={poppins}>{cert.studentName}</p>
+                        <p className="text-xs text-gray-500" style={poppins}>{cert.studentEmail}</p>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="text-black" style={poppins}>{cert.courseName}</p>
-                      <p className="text-xs text-black" style={poppins}>{cert.courseId}</p>
+                      <p className="text-gray-900" style={poppins}>{cert.courseName}</p>
+                      <p className="text-xs text-gray-400" style={poppins}>{cert.courseId}</p>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-brand-blue" style={poppins}>
+                      <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700" style={poppins}>
                         {cert.branch || 'N/A'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-black" style={poppins}>
-                      {fmt(cert.issueDate)}
+                    <td className="px-6 py-4 text-gray-600" style={poppins}>
+                      {formatDate(cert.issueDate)}
                     </td>
                     <td className="px-6 py-4">
                       <a
                         href={`/certificate/${cert.certificateId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-blue/5 hover:bg-brand-blue text-brand-blue text-sm font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 text-sm font-medium transition-colors"
                         style={poppins}
                       >
-                        <Download className="w-3.5 h-3.5" />
-                        View
+                        {cert.isRevoked ? <Ban className="h-3.5 w-3.5" /> : <Award className="h-3.5 w-3.5" />}
+                        View Record
                       </a>
                     </td>
                   </tr>
